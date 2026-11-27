@@ -21,9 +21,9 @@ import { edgeFragment, edgeVertex, nodeFragment, nodeVertex } from "@/lib/world/
 const DISTANCE = 6;
 const FOV = 45;
 const NODES = { high: 180, medium: 140, low: 96 } as const;
-/** Raw sRGB: cobalt ink and the one live blue. */
-const INK = new Vector3(6 / 255, 43 / 255, 138 / 255);
-const LIVE = new Vector3(61 / 255, 107 / 255, 255 / 255);
+/** Raw sRGB: marfil nodes and the one turquoise pulse (the hero sits on Negro Piano). */
+const INK = new Vector3(238 / 255, 227 / 255, 204 / 255);
+const LIVE = new Vector3(0 / 255, 194 / 255, 181 / 255);
 
 function buildGeometries(count: number) {
   const graph = buildNeuralGraph(count, 3);
@@ -175,8 +175,12 @@ export function NeuralCore() {
 
     const dpr = gl.getPixelRatio();
     const bufferH = state.size.height * dpr;
-    const bottom = bufferH - (frame.y + frame.h) * dpr;
-    uniforms.uFade.value.set(bottom + frame.h * 0.18 * dpr, frame.h * 0.3 * dpr);
+    // Fade with the lit panel that holds the anchor (the hero frame may be the whole section).
+    const panelEl = anchor?.parentElement;
+    const pr = panelEl ? panelEl.getBoundingClientRect() : null;
+    const panel = pr ? { y: pr.top, h: pr.height } : { y: frame.y, h: frame.h };
+    const bottom = bufferH - (panel.y + panel.h) * dpr;
+    uniforms.uFade.value.set(bottom + panel.h * 0.18 * dpr, panel.h * 0.3 * dpr);
     uniforms.uTime.value = state.clock.elapsedTime;
     uniforms.uPointer.value.lerp(pointerLocal.current, Math.min(1, delta * 8));
     uniforms.uPointerOn.value = s.on;

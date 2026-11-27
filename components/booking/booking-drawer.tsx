@@ -83,7 +83,7 @@ export function BookingDrawer() {
                 <WhatsAppIcon className="size-5 text-primary" aria-hidden="true" />
                 <span className="text-base">{siteConfig.author.whatsappDisplay}</span>
               </a>
-              <a href={`/${locale}#contacto`} onClick={closeBooking} className="link mt-2 self-start">
+              <a href={`/${locale}/contacto`} onClick={closeBooking} className="link mt-2 self-start">
                 {t.fallbackForm}
               </a>
             </div>

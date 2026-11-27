@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { classify, processTransaction, SAMPLES } from "@/lib/sandbox";
 import { filterCommands } from "@/lib/palette";
 import { buildJsonLdGraph, PORTRAIT_URL } from "@/lib/seo/json-ld";
+import { units } from "@/lib/data/units";
 import { es } from "@/lib/i18n/dictionaries/es";
 import { en } from "@/lib/i18n/dictionaries/en";
 import { POST } from "@/app/api/sandbox/route";
@@ -52,7 +53,7 @@ describe("command palette search", () => {
 });
 
 describe("JSON-LD graph", () => {
-  it("has the agency, the service with both tracks, the founder with 15 certifications and the new portrait", () => {
+  it("has the firm, the service with the nine-unit catalogue, the founder with 15 certifications and the portrait", () => {
     const graph = buildJsonLdGraph("es")["@graph"] as Record<string, unknown>[];
     expect(graph.map((n) => n["@type"])).toEqual(["Organization", "ProfessionalService", "Person", "WebSite"]);
     const person = graph[2] as { image: { url: string }; hasCredential: { credentialCategory: string }[] };
@@ -60,6 +61,7 @@ describe("JSON-LD graph", () => {
     expect(PORTRAIT_URL).toMatch(/\/images\/ivan-zuniga\.jpg$/);
     expect(person.hasCredential.filter((c) => c.credentialCategory === "certificate")).toHaveLength(15);
     const service = graph[1] as { hasOfferCatalog: { itemListElement: unknown[] } };
-    expect(service.hasOfferCatalog.itemListElement).toHaveLength(es.tracks.items.length);
+    expect(service.hasOfferCatalog.itemListElement).toHaveLength(units.length);
+    expect(units).toHaveLength(9);
   });
 });

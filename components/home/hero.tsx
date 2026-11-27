@@ -1,7 +1,9 @@
+import Link from "next/link";
+
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
 import { fibonacciSphere } from "@/lib/world/neural";
-import { BookingButton } from "@/components/booking/booking-button";
 import { OpsWindow } from "@/components/home/ops-window";
 import { TelemetryBar } from "@/components/home/telemetry-bar";
 
@@ -14,53 +16,57 @@ function NeuralFallback() {
       {pts.map(([x, y, z], i) => (
         <circle key={i} cx={x} cy={-y} r={0.012 + z * 0.012} fill="currentColor" opacity={0.25 + z * 0.6} />
       ))}
-      <circle r="0.05" fill="var(--c-live)" />
+      <circle r="0.05" fill="var(--c-turquesa)" />
     </svg>
   );
 }
 
 /**
- * Centred hero on ivory with the architectural grid: h1, lead, the main
- * action, a fact line, then a lit frame where the IA-ZR Control window floats
- * beside the WebGL neural core. The core never sits behind the words. The live
- * telemetry strip closes the screen.
+ * Section 1, the corporate hero on Negro Piano. The whole section is the
+ * WebGL frame: the canvas paints it piano (data-world-clear) and draws the
+ * neural core beside the IA-ZR Control window, never behind the words. Until
+ * WebGL is ready (or without it) the section paints itself.
  */
 export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
-  const t = dict.hero;
+  const t = getSiteCopy(locale);
   return (
     <section
       id="inicio"
       data-world-section="hero"
-      className="g-ivory arch-grid relative flex h-[100svh] bg-transparent min-h-[700px] flex-col overflow-hidden pt-[calc(var(--nav)+48px)] max-sm:h-auto max-sm:min-h-0 max-sm:pt-[calc(var(--nav)+32px)]"
+      data-world-frame="hero"
+      data-world-clear="#151515"
+      className="hero-ground g-night arch-grid relative flex h-[100svh] min-h-[720px] flex-col overflow-hidden pt-[calc(var(--nav)+48px)] max-sm:h-auto max-sm:min-h-0 max-sm:pt-[calc(var(--nav)+32px)]"
     >
       <div className="wrap flex min-h-0 flex-1 flex-col items-center text-center">
-        <h1 className="enter t-h1 max-w-[16ch]">{t.title}</h1>
-        <p className="enter t-lead mt-5 max-w-[58ch]" style={{ "--d": "80ms" } as React.CSSProperties}>
-          {t.lead}
+        <p className="enter font-mono text-[13px] uppercase tracking-[0.1em] text-[var(--c-turquesa)]">{t.home.heroEyebrow}</p>
+        <h1 className="enter t-h1 mt-4 max-w-[20ch]" style={{ "--d": "40ms" } as React.CSSProperties}>
+          {t.home.heroTitle}
+        </h1>
+        <p className="enter t-lead mt-5 max-w-[62ch]" style={{ "--d": "80ms" } as React.CSSProperties}>
+          {t.home.heroLead}
         </p>
         <div className="enter btn-row btn-row--stack mt-7 w-full justify-center sm:w-auto" style={{ "--d": "160ms" } as React.CSSProperties}>
-          <BookingButton source="hero">
-            {t.ctaBook}
+          <Link href={`/${locale}/diagnostico`} className="btn btn--primary">
+            {t.nav.cta}
             <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
               <path className="m-arrow__stem" d="M1 6h8" />
               <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
             </svg>
-          </BookingButton>
-          <a href="#roi" className="btn btn--secondary">
-            {t.ctaRoi}
-          </a>
+          </Link>
+          <Link href={`/${locale}/servicios`} className="btn btn--secondary">
+            {t.nav.explore}
+          </Link>
         </div>
         <p className="enter mt-4 text-[14px] text-muted-foreground" style={{ "--d": "200ms" } as React.CSSProperties}>
-          {t.pill}
+          {t.home.heroFact}
         </p>
 
         <div
-          data-world-frame="hero"
-          className="enter lit-frame relative mt-8 w-full min-h-[260px] flex-1 overflow-hidden max-sm:mt-6 max-sm:h-[340px] max-sm:flex-none"
+          className="enter lit-frame relative mt-8 w-full min-h-[240px] flex-1 overflow-hidden max-sm:mt-6 max-sm:h-[340px] max-sm:flex-none"
           style={{
             "--d": "240ms",
-            maskImage: "linear-gradient(to bottom, var(--c-cobalt) 82%, transparent)",
-            WebkitMaskImage: "linear-gradient(to bottom, var(--c-cobalt) 82%, transparent)",
+            maskImage: "linear-gradient(to bottom, var(--c-piano) 82%, transparent)",
+            WebkitMaskImage: "linear-gradient(to bottom, var(--c-piano) 82%, transparent)",
           } as React.CSSProperties}
         >
           <div data-neural-anchor className="hero-core" aria-hidden="true">
@@ -70,7 +76,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           </div>
           <div className="hero-window">
             <div className="float-card">
-              <OpsWindow t={t.window} />
+              <OpsWindow t={dict.hero.window} />
             </div>
           </div>
         </div>

@@ -9,6 +9,9 @@ import type { Locale } from "@/lib/i18n/config";
 import { getActiveModelConfig } from "@/lib/ai/model-config";
 import { chatLimiter, getClientIp } from "@/lib/security/rate-limit";
 import { parseChatRequest } from "@/lib/validations/chat";
+import { units } from "@/lib/data/units";
+import { siteConfig } from "@/lib/data/site";
+import { formatPrice, recurringPlans, tariffById } from "@/lib/data/pricingCatalog";
 
 // Identificador estable del "parte de texto" del stream simulado.
 const DEMO_TEXT_ID = "demo-text-1";
@@ -44,24 +47,31 @@ const groq = createGroq({
 });
 
 /**
- * Reply used when no GROQ_API_KEY is configured (or Groq fails before streaming).
- * Written for visitors: real IA-ZR facts and the human channels, no technical
- * jargon and no invented prices. One version per language.
+ * Reply used when no GROQ_API_KEY is configured (or Groq fails before
+ * streaming). Built from the published catalogue, so it never shows a price
+ * that is not on the site, and it always offers the human channels.
  */
-const DEMO_REPLY: Record<Locale, string> = {
-  es: [
-    "Ahora mismo el asistente en vivo no está conectado, pero te dejo lo esencial de IA-ZR:\n\n",
-    "• Vía 01, Ecosistema IA-ZR Control: agente de IA en WhatsApp 24/7, agenda y recordatorios, tarjetas y stands NFC, QR para reseñas en Google, landing y mini-CRM. Funciona en días.\n",
-    "• Vía 02, sistemas a medida: automatización con n8n, integraciones con SAP y Siigo Nube, tableros en Power BI y SQL, y plataformas web o SaaS.\n\n",
-    "El precio se cotiza después de un diagnóstico de 30 minutos, según el alcance. Escríbenos por WhatsApp al +57 322 913 2643 o pulsa «Agendar diagnóstico» y te respondemos en menos de 24 horas hábiles.",
-  ].join(""),
-  en: [
-    "The live assistant isn't connected right now, but here is what IA-ZR offers:\n\n",
-    "• Track 01, IA-ZR Control Ecosystem: a 24/7 WhatsApp AI agent, booking and reminders, NFC cards and stands, a QR code for Google reviews, a landing page and a mini-CRM. Live in days.\n",
-    "• Track 02, custom systems: n8n automation, SAP and Siigo Nube integrations, Power BI and SQL dashboards, and web or SaaS platforms.\n\n",
-    "Pricing is quoted after a 30-minute diagnosis, based on scope. Message us on WhatsApp at +57 322 913 2643 or press “Book a diagnosis” and we'll reply within 24 business hours.",
-  ].join(""),
-};
+function demoReply(lang: Locale): string {
+  const fmt = (cop: number) => formatPrice(cop, "COP", lang);
+  const control = tariffById("chatbot-basico")?.fromCop ?? 0;
+  const monthly = recurringPlans.find((p) => p.id === "soporte-automatizaciones")?.fromCop ?? 0;
+  const list = units.map((u) => `${u.code} ${u.name[lang]}`).join(" · ");
+  return lang === "es"
+    ? [
+        "Ahora mismo el asistente en vivo no está conectado, pero te dejo lo esencial de IA-ZR:\n\n",
+        `• Nueve líneas de servicio: ${list}.\n`,
+        `• IA-ZR Control (agente de IA en WhatsApp, agenda, CRM, NFC y reseñas): implementación desde ${fmt(control)} + plan mensual desde ${fmt(monthly)}.\n`,
+        "• Precios de referencia en el tarifario y cotizador en el Lab; el valor final se confirma tras el diagnóstico y los costos de terceros van aparte.\n\n",
+        `Escríbenos por WhatsApp al ${siteConfig.author.whatsappDisplay}, al correo ${siteConfig.author.email} o solicita el diagnóstico en ${siteConfig.url}/es/diagnostico y te respondemos en menos de 24 horas hábiles.`,
+      ].join("")
+    : [
+        "The live assistant isn't connected right now, but here is what IA-ZR offers:\n\n",
+        `• Nine service lines: ${list}.\n`,
+        `• IA-ZR Control (WhatsApp AI agent, booking, CRM, NFC and reviews): implementation from ${fmt(control)} + a monthly plan from ${fmt(monthly)}.\n`,
+        "• Reference prices are on the price list and in the Lab's quote builder; the final value is confirmed after the diagnosis and third-party costs are separate.\n\n",
+        `Message us on WhatsApp at ${siteConfig.author.whatsappDisplay}, email ${siteConfig.author.email} or request the diagnosis at ${siteConfig.url}/en/diagnostico and we'll reply within 24 business hours.`,
+      ].join("");
+}
 
 /**
  * Construye un modelo simulado que emite la respuesta demo en fragmentos.
@@ -77,7 +87,7 @@ const DEMO_REPLY: Record<Locale, string> = {
  * efecto de "streaming" se perciba igual que con el modelo real.
  */
 function buildDemoModel(lang: Locale) {
-  const reply = DEMO_REPLY[lang];
+  const reply = demoReply(lang);
   // Los chunks se tipan explícitamente como LanguageModelV4StreamPart para que
   // el literal no amplíe "stop" a string ni omita campos del usage (v4 exige
   // inputTokens/outputTokens con cacheRead/cacheWrite).
@@ -138,7 +148,7 @@ export async function POST(req: Request) {
   const lastUser = [...parsed.messages].reverse().find((m) => m.role === "user");
   const lastText = lastUser?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ") ?? "";
   const lang = detectLanguage(lastText) ?? parsed.locale;
-  const system = buildSystemPrompt(lang) + describeActions(parsed.actions, lang) + languageDirective(lang);
+  const system = buildSystemPrompt(lang, lastText) + describeActions(parsed.actions, lang) + languageDirective(lang);
   const { provider, model: modelId } = getActiveModelConfig();
   const messages = await convertToModelMessages(parsed.messages);
 

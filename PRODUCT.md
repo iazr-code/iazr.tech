@@ -8,93 +8,77 @@ web
 
 ## Users
 
-The site has two buyers with equal weight. It must convince both, and each one has to find its own track quickly.
+The site moved from a two-track agency portfolio to a consulting firm with nine business units. It serves four kinds of client, each with its own path (`/soluciones#…`):
 
-- **Local business owners in LATAM**: clinics, medical and professional offices, shops. Their messages on WhatsApp and Instagram go unanswered, their bookings are handled by hand, and they collect no reviews at the point of sale. They buy **Track 01, a ready-made product**.
-- **Mid-size companies and startups in the US and LATAM**: operations, IT and management leads. Their processes are manual and their data sits apart in Excel, ERP, email and calendars. They buy **Track 02, custom engineering**.
+- **SMEs and entrepreneurs**: serve faster, sell on WhatsApp, show up on Google and organise operations without an IT department. Natural entry: IA-ZR Control or the "Negocio Inteligente" package.
+- **Mid-size and large companies**: integrate systems, automate processes, centralise data and govern security and transformation.
+- **Public bodies and municipalities**: MGA project formulation, development plans, STI projects, institutional portals and management analytics.
+- **Professionals and students**: professional presence, technical mentoring and methodological guidance that respects academic authorship.
 
-Secondary audiences: recruiters, institutions and academic partners who are checking the founder's background (CV and career timeline).
+Secondary audience: anyone checking the founder's background (`/fundador`, CV and 15 verifiable certifications).
 
 ## Product Purpose
 
-IA-ZR (iazr.tech) designs and implements AI systems, process automation and high-performance web platforms. These systems run a business's operations 24/7: less manual work, every lead answered in seconds, and the data in one place.
+IA-ZR — Soluciones Digitales Inteligentes designs digital solutions, integrates artificial intelligence and optimises processes for companies, institutions and professionals, from strategy to implementation.
 
-The site has two jobs: explain both tracks clearly and turn visits into a booked consultation or a contact (WhatsApp, form, booking). Success means a qualified lead books or writes in after they:
-- understand which track fits them;
-- see real deployments;
-- try the AI chat.
-
-Tagline: "Transformamos ideas y operaciones manuales en sistemas inteligentes que funcionan solos."
+The site has one job: help each visitor find the unit and service that fits, show the published reference price, and turn the visit into a diagnosis request (`/diagnostico`), a quote from the Lab or a WhatsApp conversation.
 
 ## Positioning
 
-- The client speaks directly to the person who designs and builds the system, Iván Andrés Zúñiga Romo, who brings proven engineering, business and teaching credentials.
-- IA-ZR covers the whole chain in one place: the physical point of sale (NFC/QR), conversation (WhatsApp AI), operations (booking, CRM, ERP, n8n) and management (Power BI/SQL dashboards).
-- Its 9 deployments are real and in production.
+- One firm for strategy, technology, data, security, project formulation and training, led personally by the founder with specialised partners per project.
+- Published reference prices ("desde"), with scope, exclusions, cost variables and third-party costs on every service sheet. The final value is confirmed in a written proposal after the diagnosis.
+- Proof first: nine real projects in production, and tools that run in the browser (the IAZR Lab), each labelled with what it really is.
 
 ## Operating Context
 
-- **Track 01, "Ecosistema IA-ZR Control & Presencia Inteligente"**: turnkey, live in days. It includes:
-  - a WhatsApp AI agent, 24/7;
-  - booking and reminders;
-  - NFC business cards and stands;
-  - a QR code that collects 5★ Google reviews;
-  - a high-conversion landing page;
-  - a mini-CRM.
-- **Track 02, "Sistemas Empresariales a medida"**:
-  - process automation with n8n;
-  - integration with ERP and accounting software (SAP, Siigo Nube);
-  - executive Power BI and SQL dashboards;
-  - custom full-stack SaaS and web platforms (Next.js 15, React 19, Supabase, Node.js, Python).
-- **Reference flow, end to end with no manual step**:
-  1. The client contacts the business on WhatsApp or scans an NFC tag or QR code.
-  2. The AI agent answers and qualifies them.
-  3. The appointment is confirmed and a reminder is sent.
-  4. The client is registered in the CRM (Supabase) and a 5★ review is posted on Google.
-- **Channels**: Instagram @iazr.tech · LinkedIn /in/iazr96 · GitHub /andreszuniga96 · WhatsApp +57 322 913 2643 · iazr.code@gmail.com.
+- **Nine business units** (`lib/data/units.ts`): U01 Inteligencia Artificial y Automatización Inteligente · U02 Desarrollo de Software y Soluciones Digitales · U03 Analítica de Datos e Inteligencia de Negocios · U04 Ciberseguridad y Seguridad de la Información · U05 Infraestructura, Computación en la Nube e IoT · U06 Presencia Digital y Crecimiento · U07 Consultoría Empresarial y Transformación Organizacional · U08 Formulación, Dirección y Gestión de Proyectos · U09 Formación, Mentorías y Acompañamiento Académico.
+- **Catalogue**: 190 service sheets (25 by custom quote), each with problem, approach, benefits, outcomes, ideal client, use cases, scope, deliverables, inclusions, exclusions, cost variables, third-party costs, estimated time, payment terms and FAQ.
+- **Commercial models**:
+  - **A · IA-ZR Control** (product): Control Esencial, Control Pro and Control Negocio Inteligente, each an initial implementation plus a monthly plan. Modules: WhatsApp AI agent, booking and reminders, CRM and lead capture, sales automation, NFC cards and stands with dynamic QR, Google reviews and integrations.
+  - **B · Projects and services to measure**: per project, per hour or per unit, quoted after a diagnosis.
+  - **C · Recurring plans**: Mantenimiento web (from COP 300,000/month), Soporte de automatizaciones (450,000), Administración de agentes IA (550,000), SEO y analítica (850,000), Acompañamiento tecnológico empresarial (1,200,000).
+- **Packages**: IA-ZR Presencia Digital (from COP 1,900,000), IA-ZR Negocio Inteligente (4,900,000), IA-ZR Business Intelligence (2,800,000), IA-ZR Transformación 360 (custom quote).
+- **Price list**: 41 reference lines in COP; a site-wide COP/USD switch converts at `NEXT_PUBLIC_USD_COP_RATE` (default 4000).
+- **Method**: diagnosis → solution design → development and implementation → validation → support and improvement, each with a named deliverable.
+- **IAZR Lab** (`/lab`), 11 modules: solution advisor, quote builder (PDF, WhatsApp, diagnosis hand-off), security posture checker (public headers only, 0-100 score), Smart NFC 3D viewer, ROI simulator, architecture sandbox, IA-ZR Control CRM flow, executive BI dashboard (sample data), camera vision scanner, passkey sign-in demo with the client-portal architecture, and four business assessments (digital maturity, AI readiness, basic security, data analytics).
+- **Sales assistant**: a floating chat on every page, grounded in the catalogue (units, price list, plans, packages, IA-ZR Control, method, FAQ, plus the service sheets that match each question). It can take the visitor to the ROI calculator, the quote builder, a project sheet, the scanner or the passkey demo. Without a provider key it answers with a fixed summary and the human channels.
+- **Channels**: WhatsApp +57 322 913 2643 · iazr.code@gmail.com · Instagram @iazr.tech · LinkedIn /in/iazr96 · GitHub /andreszuniga96.
 
 ## Capabilities and Constraints
 
-- **Existing site**: Next.js 15 App Router, React 19 and Tailwind v4, with an immersive R3F/WebGL world (adaptive quality tiers), ES/EN with no reload (`/[locale]`), a Groq AI chat, a booking drawer (`NEXT_PUBLIC_BOOKING_URL`), and a contact form with per-IP rate limiting. Deployed on Vercel.
-- **Languages**: Spanish and English. English is the fallback; Spanish is chosen from Accept-Language.
-- **Team**: the founder plus occasional collaborators. "We" means the IA-ZR brand, and direct contact with the founder is a selling point. Never present a large permanent team.
-- **Open decisions**:
-  - The canonical domain is **iazr.tech** (decided 2026-11-14); `NEXT_PUBLIC_SITE_URL` overrides it while the domain is not yet pointed to Vercel.
-  - Track 01 prices are not published.
+- Next.js 15.5 App Router (SSG per locale, 496 prerendered pages), React 19, Tailwind v4, R3F world, Vercel AI SDK with Groq, Resend, PostHog. Deployed on Vercel.
+- Spanish and English on every route (`/es`, `/en`); English is the fallback and Spanish is chosen from Accept-Language.
+- Team: the founder plus specialised partners per project, coordinated by him. Never present a large permanent team.
+- **Needs the owner's validation**: the USD rate (4000), payment terms, duration tiers, the quote builder's ×1.5 upper factor, the composition of the three IA-ZR Control plans, and the partners named in proposals.
+- **Needs legal review**: the consent text of the diagnosis form (Ley 1581 de 2012) and the privacy wording.
+- **Needs credentials**: `GROQ_API_KEY` (live assistant), `RESEND_API_KEY` (diagnosis delivered by email), a real `NEXT_PUBLIC_BOOKING_URL`, `NEXT_PUBLIC_CHECKOUT_*` links.
+- **Not built**: the client portal is a documented architecture (passkeys, PostgreSQL with RLS, roles, audit log, roadmap); no portal views with simulated data are shown.
 
 ## Brand Commitments
 
-- Trade name: **IA-ZR (iazr.tech)**.
-- Founder: Iván Andrés Zúñiga Romo, Systems and Telecommunications Engineer; MBA with honours; Specialist in Senior Management; Specialist in AI (UNIR).
-- Voice: corporate authority in the first person plural, B2B. The founder section speaks about Iván.
+- Trade name: **IA-ZR — Soluciones Digitales Inteligentes (iazr.tech)**.
+- Founder and director: Iván Andrés Zúñiga Romo, Systems and Telecommunications Engineer; MBA with honours; Specialist in Senior Management; Specialization in AI (UNIR) in progress.
+- Voice: corporate, clear and first person plural. The founder page speaks about Iván.
 
 ## Evidence on Hand
 
-- **9 production deployments** (`lib/data/projects.ts`, screenshots in `public/proyectos/`): Emssanar EPS, SST MedSys, Zolaris Ingeniería, La Campana, Dozurcol Pasto, Método Sonora, Paisajes Sonoros, Portafolio SST, Panini 2026.
-- **Zolaris Ingeniería (flagship, verified metrics):** over 80% less time to first response with the AI assistant on WhatsApp (24/7); 100% of operational traceability centralised in the custom CRM and HR platform; 99.9% uptime for the full-stack corporate site wired into n8n.
-- **Metrics for the other 8 projects** have not been supplied. Do not show figures for them.
-- **Track 01 clients (may be named):**
-  - Zolaris Ingeniería: WhatsApp AI sales assistant, CRM and corporate site.
-  - Gloria Marina Romo's ontological coaching practice: automated booking (Calendly, Google Meet, Supabase), conversion landing and review capture.
-  - Businesses in Pasto (Dozurcol Pasto, La Campana): B2B web presence, local SEO and quick contact through NFC and QR cards and stands.
-- **Founder** (`lib/data/experience.ts`): 7+ years of experience, 500+ people trained in national programmes (Talento TECH, Universidad de Antioquia) with 100% of MVPs delivered, a sales response SLA under 24 business hours, and a downloadable CV.
-- **15 international certifications** (`certifications` in `lib/data/experience.ts`, which drives every count):
-  - 8 Coursera Professional Certificates from 2025, each with a public verification URL: Power BI PL-300, Google Cybersecurity, AWS Cloud Support, SAP Technology Consultant, Microsoft Front-End, Tableau BI, Adobe Marketing, Google Digital Marketing & E-commerce.
-  - 4 Huawei HCIA: AI, Cloud, IoT, 5G.
-  - 3 from Google and Microsoft: Google Data Analytics, Google IT Support, Azure Fundamentals.
-  - Plus executive diplomas in BPM Modelling, Human Talent Management (Universidad Mariana, 2026) and CRM Administration.
-- **Absences**: there are no publishable testimonials. Never invent testimonials, clients, figures or reviews.
+- **9 real projects in production** (`lib/data/projects.ts`, classified in `projectsCatalog.ts` by unit and sector): Zolaris Ingeniería, La Campana, Dozurcol Pasto, Emssanar EPS, SST MedSys, Paisajes Sonoros, Panini 2026, Portafolio SST (Sandra Gómez), Método Sonora.
+- **Zolaris Ingeniería (verified metrics)**: over 80% less time to first response with the WhatsApp AI assistant (24/7); 100% of operational traceability centralised in the custom CRM and HR platform; 99.9% uptime of the corporate site wired into n8n. No other project shows figures.
+- **19 reference cases** (17 "Caso demostrativo", 2 "Prototipo funcional"), at least two per unit together with the real projects. They are labelled on every card and sheet, state an expected impact, and never claim a client.
+- **Founder**: 7+ years of experience, 500+ people trained (Talento TECH, Universidad de Antioquia), 15 international certifications (`lib/data/experience.ts` drives every count), executive diplomas, downloadable CV.
+- **Absences**: no publishable testimonials or named partners. Never invent testimonials, clients, figures, reviews or partners.
 
 ## Product Principles
 
-1. **Two clear tracks**: each buyer must know within seconds whether they need Track 01 or Track 02.
-2. **Show it working**: real flows, real deployments and the live AI chat beat any promise.
-3. **Verifiable truth**: every figure, client and credential comes from the record above.
-4. **A person behind the system**: the founder's direct accountability is part of the offer.
-5. **Every visit ends in a next step**: booking, WhatsApp or the form.
+1. **Find your fit fast**: every visitor reaches their unit or client path within one click from the home.
+2. **Price in the open**: every sheet shows its reference price, unit, inclusions, exclusions and third-party costs.
+3. **Show it working**: real projects and live tools beat promises; each tool says whether it is a working demo, a simulation, a product or a concept.
+4. **Verifiable truth**: every figure, client and credential comes from the record above.
+5. **Every visit ends in a next step**: diagnosis, quote or WhatsApp.
 
 ## Accessibility & Inclusion
 
-- The site must honour `prefers-reduced-motion`; it then shows a static tier with no WebGL.
-- The site must be fully keyboard accessible.
-- Text must stay legible on top of the 3D scene.
+- WCAG 2.2 AA on every page; text pairs are verified per ground (`DESIGN.md`).
+- Fully keyboard accessible, with visible focus (turquoise on dark grounds).
+- `prefers-reduced-motion` stops entrance and loop animations and the NFC auto-rotation; the WebGL world shows its static fallback.
+- No horizontal overflow from 360px; charts have a table view.

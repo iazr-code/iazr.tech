@@ -12,6 +12,8 @@ import { LocaleSync } from "@/components/i18n/locale-sync";
 import { WorldMount } from "@/components/world/world-mount";
 import { BookingDrawer } from "@/components/booking/booking-drawer";
 import { PwaBoot } from "@/components/pwa/install-button";
+import { FloatingAssistant } from "@/components/chat/floating-assistant";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 
 import "./globals.css";
 
@@ -52,7 +54,7 @@ const jetbrainsMono = localFont({
  *   previniendo títulos duplicados o genéricos ante Googlebot.
  */
 export const viewport: Viewport = {
-  themeColor: "#f7f4ed",
+  themeColor: "#eee3cc",
   colorScheme: "light",
 };
 
@@ -146,6 +148,10 @@ export default function RootLayout({
              * "missing-suspense-with-csr-bailout").
              */}
             <BookingDrawer />
+            <FloatingAssistant
+              dicts={{ es: getDictionary("es").chat, en: getDictionary("en").chat }}
+              labels={{ es: { open: "Asistente", close: "Cerrar asistente" }, en: { open: "Assistant", close: "Close assistant" } }}
+            />
             <PwaBoot />
             <Suspense fallback={null}>
               <PostHogPageView />

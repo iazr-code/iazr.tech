@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/es?source=pwa",
     scope: "/",
     display: "standalone",
-    background_color: "#f7f4ed",
-    theme_color: "#062b8a",
+    background_color: "#eee3cc",
+    theme_color: "#151515",
     lang: "es",
     categories: ["business", "productivity", "technology"],
     icons: [
@@ -21,7 +21,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/pwa/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Calculadora de ROI", url: "/es#roi" },
+      { name: "Calculadora de ROI", url: "/es/lab#roi" },
       { name: "Asistente de IA", url: "/es#asistente" },
     ],
   };

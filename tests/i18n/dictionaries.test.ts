@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import { getDictionary } from "@/lib/i18n/get-dictionary";
-import { services } from "@/lib/data/services";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
+import { services } from "@/lib/data/servicesCatalog";
+import { units } from "@/lib/data/units";
+import { projectsCatalog } from "@/lib/data/projectsCatalog";
 import { featuredProjects } from "@/lib/data/projects";
 import { certifications, education, experience } from "@/lib/data/experience";
-import { skills } from "@/lib/data/skills";
-import { contactSchema } from "@/lib/validations/contact";
+import { diagnosisSchema } from "@/lib/validations/diagnosis";
 import { buildSystemPrompt } from "@/lib/ai/system-prompt";
 
 function keyPaths(value: unknown, prefix = ""): string[] {
@@ -48,7 +50,7 @@ describe("dictionaries", () => {
 });
 
 describe("localized data", () => {
-  const sources = { services, featuredProjects, experience, education, certifications, skills };
+  const sources = { services, units, projectsCatalog, featuredProjects, experience, education, certifications };
 
   it("has 9 projects", () => {
     expect(featuredProjects).toHaveLength(9);
@@ -66,20 +68,24 @@ describe("localized data", () => {
   }
 });
 
-describe("contact error keys", () => {
-  it("every schema error key exists in both dictionaries", () => {
-    const bad = contactSchema.safeParse({ name: "", email: "x", company: "c".repeat(200), service: "nope", message: "", website: "spam" });
+describe("site copy", () => {
+  it("has the same key paths in both languages", () => {
+    expect(keyPaths(getSiteCopy("en")).sort()).toEqual(keyPaths(getSiteCopy("es")).sort());
+  });
+  it("contains no empty strings", () => {
+    for (const s of [...strings(getSiteCopy("es")), ...strings(getSiteCopy("en"))]) expect(s.trim()).not.toBe("");
+  });
+});
+
+describe("diagnosis error keys", () => {
+  it("every schema error key exists in both languages", () => {
+    const bad = diagnosisSchema.safeParse({ firstName: "", lastName: "", email: "x", phone: "12", service: "nope", description: "", website: "spam" });
     expect(bad.success).toBe(false);
     const keys = bad.success ? [] : bad.error.issues.map((i) => i.message);
-    expect(keys.length).toBeGreaterThanOrEqual(5);
-    const long = contactSchema.safeParse({ name: "n".repeat(100), email: "a@b.co", service: "otro", message: "m".repeat(2100) });
-    if (!long.success) keys.push(...long.error.issues.map((i) => i.message));
+    expect(keys.length).toBeGreaterThanOrEqual(8);
     for (const locale of ["es", "en"] as const) {
-      const errors = getDictionary(locale).contact.errors as Record<string, string>;
-      for (const key of keys) expect(errors[key], `${locale}:${key}`).toBeTruthy();
-    }
-    for (const locale of ["es", "en"] as const) {
-      expect(getDictionary(locale).contact.errors.rate_limited).toBeTruthy();
+      const errors = getSiteCopy(locale).diagnosis.errors as Record<string, string>;
+      for (const key of [...keys, "rate_limited", "delivery_failed", "invalid"]) expect(errors[key], `${locale}:${key}`).toBeTruthy();
     }
   });
 });

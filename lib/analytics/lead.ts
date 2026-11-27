@@ -4,7 +4,7 @@
  *
  *  Registra cada lead válido del formulario de contacto como evento
  *  `lead_submitted` para medir conversión (plan gratuito: 1M eventos/mes).
- *  Mismo patrón que Resend en `app/actions/contact.ts`: fetch directo a la
+ *  Mismo patrón que Resend en `lib/email.ts`: fetch directo a la
  *  API de ingesta, sin SDK.
  *
  *  Privacidad por diseño:
@@ -19,13 +19,15 @@
  */
 
 import { createHash } from "node:crypto";
-import { budgetLabels, serviceLabels } from "@/lib/validations/contact";
 
 export type LeadEvent = {
   email: string;
   company?: string;
   service: string;
   budget?: string;
+  /** Human-readable labels (optional), sent as properties. */
+  serviceLabel?: string;
+  budgetLabel?: string;
 };
 
 /** Host de ingesta. Default: nube US de PostHog (us.i.posthog.com). */
@@ -50,10 +52,8 @@ export async function trackLead(lead: LeadEvent): Promise<void> {
   if (!apiKey) return; // modo demo: sin clave no hay telemetría
 
   const now = new Date();
-  const serviceLabel = serviceLabels[lead.service as keyof typeof serviceLabels];
-  const budgetLabel = lead.budget
-    ? budgetLabels[lead.budget as keyof typeof budgetLabels]
-    : undefined;
+  const serviceLabel = lead.serviceLabel;
+  const budgetLabel = lead.budgetLabel;
 
   const payload = JSON.stringify({
     api_key: apiKey,

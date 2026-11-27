@@ -81,18 +81,26 @@ function FrameRenderer() {
     frameState.vh = vh;
 
     gl.setScissorTest(false);
+    gl.setClearColor(0x000000, 0);
     gl.clear(true, true, false);
-    const union = visibleFrame(
-      frames.map((f) => f.rect),
-      vw,
-      vh
-    );
-    if (!union) return;
     const dpr = gl.getPixelRatio();
-    const box = scissorBox(union, vh, dpr, Math.round(size.width * dpr), Math.round(size.height * dpr));
-    gl.setScissor(box.x / dpr, box.y / dpr, box.w / dpr, box.h / dpr);
-    gl.setScissorTest(true);
-    gl.render(scene, camera);
+    const bufferW = Math.round(size.width * dpr);
+    const bufferH = Math.round(size.height * dpr);
+    // One pass per visible frame, scissored to it. A frame with data-world-clear
+    // gets that colour as its ground (the dark hero); the others stay transparent
+    // over the page. The renderer's autoClear clears inside the scissor.
+    for (const f of frames) {
+      const visible = visibleFrame([f.rect], vw, vh);
+      if (!visible) continue;
+      const box = scissorBox(visible, vh, dpr, bufferW, bufferH);
+      gl.setScissor(box.x / dpr, box.y / dpr, box.w / dpr, box.h / dpr);
+      gl.setScissorTest(true);
+      const ground = f.el.dataset.worldClear;
+      if (ground) gl.setClearColor(ground, 1);
+      else gl.setClearColor(0x000000, 0);
+      gl.render(scene, camera);
+    }
+    gl.setClearColor(0x000000, 0);
     gl.setScissorTest(false);
   }, 1);
   return null;

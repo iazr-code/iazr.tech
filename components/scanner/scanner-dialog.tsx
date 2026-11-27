@@ -17,7 +17,7 @@ const SAMPLE_H = 120;
 
 /** Corner brackets, the sweep line and an optional box, drawn over the frame. */
 function drawHud(ctx: CanvasRenderingContext2D, w: number, h: number, t: number, box: FrameStats["box"], locked: boolean) {
-  const ink = locked ? "#8fb0ff" : "rgba(247,244,237,0.85)";
+  const ink = locked ? "#00c2b5" : "rgba(238,227,204,0.85)";
   ctx.strokeStyle = ink;
   ctx.lineWidth = 2;
   const m = Math.min(w, h) * 0.12;
@@ -37,14 +37,14 @@ function drawHud(ctx: CanvasRenderingContext2D, w: number, h: number, t: number,
   }
   const sweep = m + ((Math.sin(t / 700) + 1) / 2) * (h - m * 2);
   const grad = ctx.createLinearGradient(0, sweep - 24, 0, sweep);
-  grad.addColorStop(0, "rgba(143,176,255,0)");
-  grad.addColorStop(1, "rgba(143,176,255,0.35)");
+  grad.addColorStop(0, "rgba(0,194,181,0)");
+  grad.addColorStop(1, "rgba(0,194,181,0.35)");
   ctx.fillStyle = grad;
   ctx.fillRect(m, sweep - 24, w - m * 2, 24);
-  ctx.fillStyle = "#8fb0ff";
+  ctx.fillStyle = "#00c2b5";
   ctx.fillRect(m, sweep, w - m * 2, 1.5);
   if (box) {
-    ctx.strokeStyle = "#8fb0ff";
+    ctx.strokeStyle = "#00c2b5";
     ctx.setLineDash([6, 4]);
     ctx.strokeRect(box.x * w, box.y * h, box.w * w, box.h * h);
     ctx.setLineDash([]);
@@ -168,9 +168,9 @@ export function ScannerDialog({ t, onClose }: { t: T; onClose: () => void }) {
         return;
       }
       // Simulation: a counter top, the IA-ZR card sliding in toward the reader.
-      ctx.fillStyle = "#0b2159";
+      ctx.fillStyle = "#1f1f1f";
       ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = "rgba(247,244,237,0.06)";
+      ctx.strokeStyle = "rgba(238,227,204,0.06)";
       ctx.lineWidth = 1;
       for (let x = 0; x < w; x += 24) {
         ctx.beginPath();
@@ -185,14 +185,14 @@ export function ScannerDialog({ t, onClose }: { t: T; onClose: () => void }) {
       const ch = cw / 1.585;
       const cx = w / 2 - cw / 2;
       const cy = h * (0.95 - ease * 0.45) - ch / 2 + Math.sin(now / 900) * 3;
-      ctx.fillStyle = "#0a3299";
+      ctx.fillStyle = "#262626";
       ctx.beginPath();
       ctx.roundRect(cx, cy, cw, ch, 14);
       ctx.fill();
-      ctx.fillStyle = "#f7f4ed";
+      ctx.fillStyle = "#eee3cc";
       ctx.font = "500 18px system-ui, sans-serif";
       ctx.fillText("IA-ZR", cx + 18, cy + 32);
-      ctx.strokeStyle = "#8fb0ff";
+      ctx.strokeStyle = "#00c2b5";
       ctx.lineWidth = 1.6;
       for (let i = 0; i < 3; i += 1) {
         ctx.beginPath();
@@ -250,10 +250,10 @@ export function ScannerDialog({ t, onClose }: { t: T; onClose: () => void }) {
       </div>
 
       <div className="grid gap-0 md:grid-cols-[1fr_260px]">
-        <div className="relative aspect-[4/3] bg-[#05153f]">
+        <div className="relative aspect-[4/3] bg-[#151515]">
           <canvas ref={canvas} className="absolute inset-0 size-full" aria-label={mode === "camera" ? t.cameraLabel : t.simLabel} role="img" />
           <video ref={video} className="pointer-events-none absolute left-0 top-0 size-px opacity-0" playsInline muted aria-hidden="true" />
-          <span className="absolute left-3 top-3 rounded-full bg-[rgba(5,21,63,0.72)] px-2.5 py-1 font-mono text-[13px] text-[var(--c-ivory)]">
+          <span className="absolute left-3 top-3 rounded-full bg-[rgba(21,21,21,0.72)] px-2.5 py-1 font-mono text-[13px] text-[var(--c-ivory)]">
             {mode === "camera" ? t.liveTag : t.simTag}
           </span>
         </div>

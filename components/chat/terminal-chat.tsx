@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useChat } from "@ai-sdk/react";
 import { Eraser, Mic, Send, Square, Volume2, VolumeX, Zap } from "lucide-react";
 
@@ -10,7 +11,7 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { siteConfig } from "@/lib/data/site";
 import { detectActions, type AgentAction } from "@/lib/agent/actions";
-import { runAction, scrollToSection } from "@/lib/agent/run";
+import { runAction } from "@/lib/agent/run";
 import { on, PAGE_EVENTS } from "@/lib/events";
 import { telemetryStore } from "@/lib/telemetry-store";
 import { useVoice } from "@/components/chat/use-voice";
@@ -33,7 +34,9 @@ import { VoiceWave } from "@/components/chat/voice-wave";
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-export function TerminalChat({ dict, locale }: { dict: Dictionary["chat"]; locale: Locale }) {
+export function TerminalChat({ dict, locale, listenOnMount = false }: { dict: Dictionary["chat"]; locale: Locale; listenOnMount?: boolean }) {
+  const router = useRouter();
+  const pathname = usePathname();
   const {
     messages,
     sendMessage,
@@ -132,7 +135,7 @@ export function TerminalChat({ dict, locale }: { dict: Dictionary["chat"]; local
     const actions = detectActions(clean);
     if (actions.length) {
       setNotes((n) => ({ ...n, [messages.length]: actions.map(actionLabel) }));
-      window.setTimeout(() => actions.forEach(runAction), 350);
+      window.setTimeout(() => actions.forEach((a) => runAction(a, { locale, pathname, push: (href) => router.push(href) })), 350);
     }
     voice.silence();
     sentAt.current = performance.now();
@@ -142,16 +145,16 @@ export function TerminalChat({ dict, locale }: { dict: Dictionary["chat"]; local
 
   const submitSuggestion = (text: string) => submit(text);
 
-  // Command palette: "talk to the assistant" scrolls here and opens the microphone.
+  // Command palette: "talk to the assistant" opens the microphone (the floating panel opens itself).
   const { listen } = voice;
-  useEffect(
-    () =>
-      on(PAGE_EVENTS.voice, () => {
-        scrollToSection("asistente");
-        void listen();
-      }),
-    [listen]
-  );
+  useEffect(() => on(PAGE_EVENTS.voice, () => void listen()), [listen]);
+  // Opened from the palette while closed: start dictation once mounted.
+  const listenRef = useRef(listenOnMount);
+  useEffect(() => {
+    if (!listenRef.current) return;
+    listenRef.current = false;
+    void listen();
+  }, [listen]);
 
   // Measured first response (telemetry), then the spoken reply once the stream ends.
   const { speak } = voice;

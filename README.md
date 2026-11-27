@@ -1,49 +1,80 @@
 # IA-ZR · iazr.tech
 
-**IA-ZR** is an engineering, AI and automation agency for B2B clients in the US and LATAM.
-*"Transformamos ideas y operaciones manuales en sistemas inteligentes que funcionan solos."*
+**IA-ZR — Soluciones Digitales Inteligentes** is a consulting firm for engineering, artificial
+intelligence, data, security and management. It serves companies, public bodies and professionals
+in Colombia, the US and Latin America, from strategy to implementation. Founder and director:
+Iván Andrés Zúñiga Romo.
 
-This repository is the agency's bilingual site (`/es`, `/en`). It sells two service tracks and
-shows them working in the browser: a WhatsApp AI agent flow, a live ROI calculator with a PDF
-proposal, a vision scanner, an AI assistant you can talk to, a passkey client-portal demo and a
-live architecture sandbox. Founder: Iván Andrés Zúñiga Romo.
+This repository is the firm's bilingual site (`/es`, `/en`): nine business units, a typed catalogue
+of 190 services with published reference prices, a filterable portfolio, the IAZR Innovation Lab and
+a sales assistant grounded in the catalogue.
 
-## What the site offers
+## Business structure
 
-| Track | For | What it includes |
+| Code | Business unit |
+| --- | --- |
+| U01 | Inteligencia Artificial y Automatización Inteligente |
+| U02 | Desarrollo de Software y Soluciones Digitales |
+| U03 | Analítica de Datos e Inteligencia de Negocios |
+| U04 | Ciberseguridad y Seguridad de la Información |
+| U05 | Infraestructura, Computación en la Nube e IoT |
+| U06 | Presencia Digital y Crecimiento |
+| U07 | Consultoría Empresarial y Transformación Organizacional |
+| U08 | Formulación, Dirección y Gestión de Proyectos |
+| U09 | Formación, Mentorías y Acompañamiento Académico |
+
+- **Catalogue:** 190 service sheets (25 by custom quote), each with scope, deliverables, inclusions, exclusions, cost variables, third-party costs, estimated time, payment terms and FAQ.
+- **Pricing:** 41 reference lines, 5 monthly plans and 4 packages in COP, with a site-wide COP/USD switch (`NEXT_PUBLIC_USD_COP_RATE`). Every price is a "desde" value with the standard note.
+- **Commercial models:** A · IA-ZR Control (implementation + monthly plan) · B · projects and services to measure · C · recurring plans.
+- **Portfolio:** 9 real projects in production and 19 labelled reference cases (17 demonstrative, 2 working prototypes) with SVG covers.
+
+Data lives in `lib/data/` (`units.ts`, `servicesCatalog.ts`, `pricingCatalog.ts`, `projectsCatalog.ts`, `content.ts`); `lib/data/views.ts` builds the light views client components receive.
+
+## Routes
+
+| Route | Content |
+| --- | --- |
+| `/[locale]` | Home: hero, credentials, needs, nine units, IA-ZR Control, client paths, projects, Lab, method, pricing, founder, FAQ and diagnosis form |
+| `/[locale]/servicios`, `/servicios/[unidad]`, `/servicios/[unidad]/[slug]` | Searchable catalogue, the nine unit pages and the 190 service sheets |
+| `/[locale]/soluciones`, `/soluciones/iazr-control` | Solutions by client type; the flagship product with plans, requirements and the portal architecture |
+| `/[locale]/proyectos`, `/proyectos/[slug]` | Filterable portfolio (unit, sector, real or reference) with the WebGL viewer of the real projects; one sheet per case |
+| `/[locale]/tarifario` | Packages, monthly plans and the 41-line price list |
+| `/[locale]/lab` | IAZR Innovation Lab (11 modules) |
+| `/[locale]/sectores`, `/nosotros`, `/metodologia`, `/fundador`, `/faq`, `/contacto`, `/diagnostico` | Sectors, the firm, method, founder (14 blocks), FAQ, channels and the diagnosis form |
+| `/api/chat`, `/api/chat/model` | Sales assistant (Groq, streamed) and the active model |
+| `/api/security-check` | Public security-header check, anti-SSRF |
+| `/api/sandbox`, `/api/health` | Architecture sandbox and measured latency |
+
+`/[locale]/about` redirects to `/fundador` and `/[locale]/recursos` to `/lab`. The build prerenders 496 static pages.
+
+## IAZR Lab
+
+| Module | Status shown | How it works |
 | --- | --- | --- |
-| **01 · Ecosistema IA-ZR Control** (ready-made) | Clinics, offices, shops | WhatsApp AI agent 24/7, booking and reminders, NFC cards and stands, QR for Google reviews, landing page, mini-CRM |
-| **02 · Sistemas a medida** (custom) | Companies and institutions | n8n automation, SAP and Siigo Nube integrations, Power BI and SQL dashboards, full-stack SaaS |
+| Solution advisor | Working demo | Six questions, a deterministic score per unit, reasons and services within budget |
+| Quote builder | Working demo | Categories → price-list lines → preliminary range in COP/USD; PDF, WhatsApp or the diagnosis form |
+| Security posture checker | Working demo | `POST /api/security-check`: public headers only, 0-100 radial score, per-header advice |
+| Smart NFC 3D viewer | Available product | R3F card with four reference finishes and a name/company preview, QR on the back |
+| ROI simulator | Simulation | Visible assumptions, 12-month chart, PDF proposal, follows the COP/USD switch |
+| Architecture sandbox | Working demo | A sample contact through ingest → AI → orchestration → reports with measured timings |
+| IA-ZR Control CRM flow | Simulation | The four-step customer journey |
+| Executive BI dashboard | Simulation | Fictional sample data, filters, KPI tiles, two charts and a table view |
+| Camera vision scanner | Working demo | `getUserMedia` analysis in the browser; nothing is uploaded |
+| Passkey sign-in | Working demo | A real WebAuthn ceremony on the device (local), plus the client-portal architecture (concept) |
+| Business assessments | Working demo | Digital maturity, AI readiness, basic security and analytics, scored 0-100 with advice |
 
-Nine production deployments (`lib/data/projects.ts`) and fifteen verifiable certifications
-(`lib/data/experience.ts`) back it. Figures shown on the site are only verified ones.
-
-## Interactive modules
-
-| Module | Where | How it works |
-| --- | --- | --- |
-| Neural core (WebGL) | Hero | One fixed R3F canvas, drawn only inside DOM frames (scissor); spring lean to pointer or phone tilt |
-| Live telemetry | Hero | Measured site latency (`/api/health`), assistant model and first response, verified uptime, the visitor's ROI estimate |
-| NFC card (CSS 3D) | Track 01 | Leans to pointer / gyroscope, flips to the antenna |
-| Architecture sandbox | Track 02 | `POST /api/sandbox` runs a sample contact through ingest → AI intent → n8n/ERP/Supabase → Power BI/CRM, with real measured stage timings |
-| Vision scanner | Flow | `getUserMedia` + canvas analysis (brightness, contrast, motion, edges) + `BarcodeDetector` QR; simulation fallback; nothing uploaded |
-| ROI calculator + PDF | Calculator | Visible, editable assumptions; one-page PDF written in the browser (`lib/pdf`), no prices; reservation via booking, checkout links or WhatsApp |
-| AI assistant | Assistant | Groq via the Vercel AI SDK, streamed; dictation (`SpeechRecognition`), spoken replies (`speechSynthesis`), on-page actions (booking, ROI prefill, cases, scanner, portal) |
-| Passkey portal | Contact | Real WebAuthn ceremony on the device, labelled as a local demo (no server, nothing sent) |
-| Command centre | Nav, `Ctrl+K` / `⌘K` | Searchable palette for every action above, CV, certifications, language and WhatsApp |
-| PWA | Everywhere | `app/manifest.ts`, production-only service worker (`public/sw.js`), install button when the browser offers it |
+The floating assistant (every page) answers from the catalogue and can take the visitor to the ROI calculator, the quote builder, a project sheet, the scanner or the passkey demo. `Ctrl+K` / `⌘K` opens the command palette.
 
 ## Stack
 
-Next.js 15.5 (App Router, SSG per locale) · React 19 · Tailwind CSS v4 (tokens in `app/globals.css`) ·
-three / @react-three/fiber · Vercel AI SDK + Groq · Zod · Resend · PostHog · Vitest · ESLint · TypeScript strict.
+Next.js 15.5 (App Router, SSG per locale) · React 19 · Tailwind CSS v4 (tokens in `app/globals.css`) · three / @react-three/fiber · Vercel AI SDK + Groq · Zod · Resend · PostHog · Vitest · ESLint · TypeScript strict. No `src/` directory.
 
 ```
-app/            routes: /[locale], /[locale]/about, api/{chat,health,sandbox}, manifest, icons, OG images, sitemap, robots
-components/     home sections, chat (voice), roi, scanner, passkey, palette, pwa, world (WebGL), hud, brand
-lib/            data, i18n dictionaries, ai prompt, agent actions, roi, pdf writer, sandbox, vision, voice, seo, stores
-public/         images (founder portrait), icons, pwa icons, project screenshots, textures, sw.js
-scripts/        patch-next-dev-manifest (postinstall), build-icons, build-textures
+app/            routes, API routes, server actions, sitemap, robots, manifest, OG images
+components/     site (blocks, catalogue, showcase, pricing, forms), lab, home, hud, chat, roi, world (WebGL)…
+lib/            data catalogues and views, i18n, ai prompt, agent actions, lab logic, security, seo, pdf
+public/         images (founder, project covers), icons, project screenshots, textures, sw.js
+scripts/        patch-next-dev-manifest (postinstall), build-icons, build-textures, build-project-covers
 tests/          Vitest suites
 ```
 
@@ -61,47 +92,40 @@ npm run dev          # http://localhost:3000 → /es or /en
 | `npm test` | Unit tests (Vitest) |
 | `npm run lint` · `npm run typecheck` | ESLint · TypeScript |
 | `node scripts/build-icons.mjs` | Re-renders favicon, Apple and PWA icons from `app/icon.svg` |
-
-The install button and offline mode only appear in a production build (`npm run build && npm start`).
+| `node scripts/build-project-covers.mjs` | Rewrites the 19 reference-case SVG covers |
 
 ## Environment variables
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | No | Canonical origin for metadata, sitemap and JSON-LD. If unset, Vercel's production domain is used (`VERCEL_PROJECT_PRODUCTION_URL`: `iazr-tech.vercel.app` today, `iazr.tech` once attached). Never set a domain that does not answer yet |
-| `GOOGLE_SITE_VERIFICATION` | No | Google Search Console "HTML tag" token |
-| `GROQ_API_KEY` | For the live assistant | Without it the assistant answers in demo mode |
-| `GROQ_MODEL` | No | Model override (default `openai/gpt-oss-20b`) |
-| `RESEND_API_KEY`, `RESEND_FROM` | For the contact form | Without them the form runs in demo mode |
-| `NEXT_PUBLIC_BOOKING_URL` | No | https Cal.com / Calendly link for the booking drawer |
-| `NEXT_PUBLIC_CHECKOUT_CARD_URL`, `NEXT_PUBLIC_CHECKOUT_PSE_URL`, `NEXT_PUBLIC_CHECKOUT_CRYPTO_URL` | No | https payment links; without them each option opens WhatsApp. No card data ever passes through the site |
-| `NEXT_PUBLIC_POSTHOG_KEY`, `POSTHOG_KEY`, hosts | No | Analytics |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical origin (`https://iazr-tech.vercel.app`, later `https://iazr.tech`). Only the origin is used. If unset, Vercel's production domain is used |
+| `NEXT_PUBLIC_USD_COP_RATE` | No | COP per USD for the currency switch (default 4000) |
+| `GROQ_API_KEY`, `GROQ_MODEL` | For the live assistant | Without the key the assistant answers in demo mode with the human channels; default model `openai/gpt-oss-20b` |
+| `RESEND_API_KEY`, `RESEND_FROM` | For email delivery | Without them the diagnosis form says it was not sent and offers WhatsApp with the brief |
+| `NEXT_PUBLIC_BOOKING_URL` | No | External https Cal.com / Calendly link; empty or same-origin values show email and WhatsApp |
+| `NEXT_PUBLIC_CHECKOUT_CARD_URL`, `…_PSE_URL`, `…_CRYPTO_URL` | No | https payment links; without them each option opens WhatsApp. No card data passes through the site |
+| `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `POSTHOG_KEY`, `POSTHOG_HOST` | No | Analytics; the host also feeds the CSP |
+| `GOOGLE_SITE_VERIFICATION` | No | Search Console "HTML tag" token |
 
 ## Deploy (Vercel)
 
-1. Import the GitHub repository in Vercel (framework preset: Next.js).
-2. Add the variables above under *Settings → Environment Variables*.
+1. Import the repository in Vercel (framework preset: Next.js).
+2. Add the variables above under *Settings → Environment Variables* (`NEXT_PUBLIC_*` values are inlined at build time: redeploy after changing them).
 3. Point `iazr.tech` to the project under *Settings → Domains*, then set `NEXT_PUBLIC_SITE_URL=https://iazr.tech`.
-4. Every push to `main` deploys.
-
-Response headers (`next.config.ts`): `X-Content-Type-Options: nosniff`,
-`Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN` and a
-`Permissions-Policy` that allows camera, microphone and passkeys for this origin only.
-
-## SEO
-
-Per-locale metadata with `hreflang` (`es`, `en`, `x-default`), generated share images
-(`app/[locale]/opengraph-image.tsx`), `sitemap.xml`, `robots.txt` and a JSON-LD graph:
-Organization, ProfessionalService (both tracks), Person (founder, 15 certifications, portrait) and WebSite.
+4. Every push to `main` deploys; other branches get preview URLs.
 
 ## Security
 
-- `/api/chat`: 20 requests / 10 min per IP, validated messages, page actions sent as fixed codes only.
-- `/api/sandbox`: 30 requests / 10 min per IP, validated sample input.
-- Contact form: 3 submissions / 10 min per IP plus a honeypot.
-- Rate-limit store is in memory per instance (best effort on serverless); `RateLimitStore` accepts a shared store.
+- Headers (`next.config.ts`): Content-Security-Policy (self plus the PostHog and booking origins in use; `'unsafe-inline'` scripts remain because static pages cannot carry nonces), Strict-Transport-Security, Cross-Origin-Opener-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and a Permissions-Policy that allows camera, microphone and passkeys for this origin only.
+- Zod validation and per-IP rate limits: `/api/chat` 20 / 10 min · `/api/sandbox` 30 / 10 min · `/api/security-check` 10 / 10 min · diagnosis form 20 attempts and 3 valid submissions / 10 min, plus a honeypot. The store is in memory per instance (best effort on serverless).
+- `/api/security-check` accepts public http(s) targets on ports 80/443 only, requires every DNS answer to be public, pins the socket to the validated address, revalidates each redirect (max 3), reads headers only and times out after 6 s.
+- Keys and credentials live only in server environment variables.
+
+## SEO and GEO
+
+Per-locale metadata with canonical and `hreflang` (`es`, `en`, `x-default`), generated share images, `sitemap.xml` (482 URLs: every route in both languages), `robots.txt`, and JSON-LD: Organization, ProfessionalService with the nine-unit OfferCatalog, Person (founder, 15 certifications), WebSite, BreadcrumbList on inner pages, Service and Offer on each sheet, OfferCatalog on `/servicios` and `/tarifario`, FAQPage on the home and `/faq`.
 
 ## Notes for contributors
 
 Project rules live in `CLAUDE.md`, product context in `PRODUCT.md`, the design system in `DESIGN.md`.
-Never invent figures, clients or reviews. Never use violet.
+Never invent figures, clients, reviews or partners. Never use violet.

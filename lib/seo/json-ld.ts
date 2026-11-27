@@ -3,12 +3,15 @@ import type { Locale } from "@/lib/i18n/config";
 import { certifications, education } from "@/lib/data/experience";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { localize } from "@/lib/i18n/localized";
+import { units } from "@/lib/data/units";
+import { servicesByUnit } from "@/lib/data/servicesCatalog";
+import type { ServiceSheet } from "@/lib/types/iazr";
 
 const LANGUAGE_TAG: Record<Locale, string> = { es: "es-CO", en: "en-US" };
 
 /**
- * Schema.org graph for the home page, rendered on the server: the agency
- * (Organization), the service it sells (ProfessionalService with both tracks),
+ * Schema.org graph for the home page, rendered on the server: the firm
+ * (Organization), the service it sells (ProfessionalService with the nine-unit catalogue),
  * its founder (Person, with the 15 verifiable certifications and the current
  * portrait) and the WebSite. Every value comes from the site's own data.
  */
@@ -42,7 +45,41 @@ export function buildOrganizationSchema(locale: Locale) {
   };
 }
 
-export function buildServiceSchema(locale: Locale) {
+/** Offer for one service sheet, with its reference price when there is one. */
+function serviceOffer(locale: Locale, sheet: ServiceSheet) {
+  return {
+    "@type": "Offer",
+    url: `${siteConfig.url}/${locale}/servicios/${sheet.unitId}/${sheet.slug}`,
+    ...(sheet.startingPriceCop > 0
+      ? {
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "COP",
+            minPrice: sheet.startingPriceCop,
+            ...(sheet.pricingUnit === "Por mes" ? { unitText: "MON" } : sheet.pricingUnit === "Por hora" ? { unitText: "HUR" } : {}),
+          },
+        }
+      : {}),
+    itemOffered: { "@type": "Service", name: sheet.name[locale], description: sheet.shortDescription[locale] },
+  };
+}
+
+/** The catalogue: nine units, each an OfferCatalog of its services (or, light, a link to the unit page). */
+export function buildOfferCatalog(locale: Locale, full = true) {
+  return {
+    "@type": "OfferCatalog",
+    name: locale === "es" ? "Servicios de IA-ZR" : "IA-ZR services",
+    itemListElement: units.map((u) => ({
+      "@type": "OfferCatalog",
+      name: `${u.code} · ${u.name[locale]}`,
+      ...(full
+        ? { itemListElement: servicesByUnit(u.id).map((sheet) => serviceOffer(locale, sheet)) }
+        : { url: `${siteConfig.url}/${locale}/servicios/${u.slug}`, description: u.summary[locale] }),
+    })),
+  };
+}
+
+export function buildProfessionalServiceSchema(locale: Locale) {
   const dict = getDictionary(locale);
   return {
     "@type": "ProfessionalService",
@@ -53,21 +90,33 @@ export function buildServiceSchema(locale: Locale) {
     description: dict.meta.description,
     telephone: siteConfig.author.whatsappDisplay,
     email: siteConfig.author.email,
+    priceRange: "$$",
     address: { "@type": "PostalAddress", addressCountry: "CO" },
     areaServed: ["US", "Latin America"],
     parentOrganization: { "@id": ORG_ID },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: dict.tracks.title,
-      itemListElement: dict.tracks.items.map((track) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: `${track.tag}: ${track.title}`,
-          description: `${track.audience} ${track.features.map((f) => f.text).join(", ")}.`,
-        },
-      })),
-    },
+    knowsAbout: units.map((u) => u.name[locale]),
+    // Light on the home page: the full priced catalogue lives on /servicios.
+    hasOfferCatalog: buildOfferCatalog(locale, false),
+  };
+}
+
+/** The /servicios page: the catalogue with the provider. */
+export function buildCatalogSchema(locale: Locale) {
+  return { "@context": "https://schema.org", ...buildOfferCatalog(locale), provider: { "@id": ORG_ID } };
+}
+
+/** One service sheet as a Service with its offer. */
+export function buildServiceSchema(locale: Locale, sheet: ServiceSheet) {
+  const unit = units.find((u) => u.id === sheet.unitId);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: sheet.name[locale],
+    description: sheet.fullDescription[locale],
+    serviceType: unit?.name[locale],
+    provider: { "@type": "Organization", "@id": ORG_ID, name: "IA-ZR", url: siteConfig.url },
+    areaServed: ["US", "Latin America"],
+    offers: serviceOffer(locale, sheet),
   };
 }
 
@@ -79,7 +128,7 @@ export function buildPersonSchema(locale: Locale) {
     givenName: siteConfig.author.givenName,
     familyName: "Zúñiga Romo",
     jobTitle: locale === "es" ? "Fundador de IA-ZR" : "Founder of IA-ZR",
-    url: `${siteConfig.url}/${locale}/about`,
+    url: `${siteConfig.url}/${locale}/fundador`,
     image: { "@type": "ImageObject", url: PORTRAIT_URL, width: 800, height: 800 },
     sameAs: [siteConfig.author.linkedin, siteConfig.author.github],
     email: siteConfig.author.email,
@@ -124,7 +173,7 @@ export function buildWebSiteSchema(locale: Locale) {
 export function buildJsonLdGraph(locale: Locale) {
   return {
     "@context": "https://schema.org",
-    "@graph": [buildOrganizationSchema(locale), buildServiceSchema(locale), buildPersonSchema(locale), buildWebSiteSchema(locale)],
+    "@graph": [buildOrganizationSchema(locale), buildProfessionalServiceSchema(locale), buildPersonSchema(locale), buildWebSiteSchema(locale)],
   };
 }
 

@@ -28,7 +28,7 @@ export function PortalButton({
   useEffect(() => {
     if (!listen) return;
     return on(PAGE_EVENTS.portal, () => {
-      scrollToSection("contacto");
+      scrollToSection("portal");
       setOpen(true);
     });
   }, [listen]);

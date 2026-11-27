@@ -4,9 +4,9 @@
  */
 export const es = {
   meta: {
-    title: "IA-ZR | Ingeniería, IA & Automatización Empresarial",
+    title: "IA-ZR — Soluciones Digitales Inteligentes | Ingeniería, IA y gestión",
     description:
-      "IA-ZR (IAZR tech) diseña e implementa agentes de IA en WhatsApp, agendamiento, CRM, automatización con n8n e integraciones con ERP para negocios y empresas en EE. UU. y LATAM.",
+      "IA-ZR (IAZR tech): ingeniería de software, inteligencia artificial, datos, ciberseguridad, consultoría y formulación de proyectos para empresas, instituciones y profesionales en Colombia, EE. UU. y Latinoamérica. Precios de referencia publicados.",
     aboutTitle: "Fundador",
     aboutDescription:
       "Trayectoria, formación y certificaciones de Iván Andrés Zúñiga Romo, fundador de IA-ZR: ingeniero de sistemas, MBA y especialista en IA.",
@@ -380,19 +380,20 @@ export const es = {
   chat: {
     title: "Pregúntale a nuestro asistente de IA",
     description:
-      "Responde en tiempo real sobre los dos servicios, plazos y tecnología, con la información de IA-ZR.",
+      "Responde en tiempo real sobre las nueve líneas de servicio, los precios de referencia, IA-ZR Control y la metodología.",
     knowsTitle: "Puede responderte sobre",
-    knows: ["Qué incluye cada servicio y para quién es", "Plazos, forma de trabajo y siguientes pasos", "Tecnologías y los nueve casos en producción"],
+    knows: ["Qué incluye cada servicio y su precio de referencia", "Plazos, metodología y siguientes pasos", "IA-ZR Control y los proyectos en producción"],
     human: "¿Prefieres hablar con una persona?",
     humanCta: "Escríbenos por WhatsApp",
     capabilities: ["Voz bidireccional", "Acciones en la página", "Respuestas en tiempo real"],
     actions: {
       booking: "Abrí la agenda de diagnóstico",
-      roi: "Te llevé a la calculadora de ROI",
-      roiPrefilled: "Prellené la calculadora con tus cifras",
-      case: "Te mostré el caso en producción",
-      flow: "Te llevé al escáner de visión",
-      portal: "Te llevé al portal biométrico",
+      roi: "Te llevé a la calculadora de ROI del Lab",
+      quote: "Te llevé al cotizador del Lab",
+      roiPrefilled: "Prellené la calculadora del Lab con tus cifras",
+      case: "Te llevé a la ficha del proyecto",
+      flow: "Te llevé al escáner de visión del Lab",
+      portal: "Te llevé a la demostración de acceso biométrico",
     },
     voice: {
       mic: "Hablar por micrófono",
@@ -411,12 +412,12 @@ export const es = {
     },
     loading: "Cargando asistente",
     intro:
-      "Pregunta por el Ecosistema IA-ZR Control, una automatización a medida o los plazos de un proyecto.",
+      "Pregunta por un servicio, su precio de referencia, IA-ZR Control o cómo empezar un proyecto.",
     suggestions: [
-      "¿Qué incluye el Ecosistema IA-ZR Control?",
+      "¿Cuánto cuesta un agente de IA para WhatsApp?",
+      "¿Qué incluye IA-ZR Control?",
       "Calcula mi ROI con 60 mensajes al día y 20 horas semanales",
-      "Muéstrame el caso Zolaris",
-      "Quiero agendar un diagnóstico",
+      "Quiero solicitar un diagnóstico",
     ],
     placeholder: "Escribe tu pregunta…",
     inputLabel: "Mensaje para el asistente de IA-ZR",

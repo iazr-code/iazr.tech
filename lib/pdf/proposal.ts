@@ -1,11 +1,11 @@
 import type { RoiInputs, RoiResult } from "@/lib/roi";
 import { PdfPage, renderPdf, textWidth, type RGB } from "@/lib/pdf/writer";
 
-const COBALT: RGB = [6, 43, 138];
-const MUTED: RGB = [38, 63, 142];
-const LIVE: RGB = [61, 107, 255];
-const IVORY: RGB = [247, 244, 237];
-const LINE: RGB = [214, 220, 236];
+const PIANO: RGB = [21, 21, 21];
+const MUTED: RGB = [74, 67, 54];
+const TURQUESA: RGB = [0, 194, 181];
+const MARFIL: RGB = [238, 227, 204];
+const LINE: RGB = [216, 201, 170];
 
 export type ProposalLabels = {
   docTitle: string;
@@ -50,21 +50,21 @@ function drawMark(page: PdfPage, x: number, y: number, size: number) {
     [4.74, 22.5],
     [4.74, 9.5],
   ];
-  page.polygon(nodes.map(([a, b]) => P(a, b)), { stroke: COBALT, width: 2 * s });
+  page.polygon(nodes.map(([a, b]) => P(a, b)), { stroke: PIANO, width: 2 * s });
   for (const [a, b] of nodes) {
     const dx = a - 16;
     const dy = b - 16;
     const k = 4.6 / Math.hypot(dx, dy);
     const [x1, y1] = P(16 + dx * k, 16 + dy * k);
     const [x2, y2] = P(a, b);
-    page.line(x1, y1, x2, y2, { color: COBALT, width: 1.2 * s });
+    page.line(x1, y1, x2, y2, { color: PIANO, width: 1.2 * s });
   }
   nodes.forEach(([a, b], i) => {
     const [cx, cy] = P(a, b);
-    page.circle(cx, cy, (i % 2 === 0 ? 2.2 : 1.5) * s, COBALT);
+    page.circle(cx, cy, (i % 2 === 0 ? 2.2 : 1.5) * s, PIANO);
   });
   const [cx, cy] = P(16, 16);
-  page.circle(cx, cy, 3 * s, LIVE);
+  page.circle(cx, cy, 3 * s, TURQUESA);
 }
 
 /** Composes the one-page technical proposal and returns the PDF file as a string. */
@@ -82,7 +82,7 @@ export function buildProposalPdf(d: ProposalData): string {
   page.text(title, page.width - M - textW(title, 13, true), 60, { size: 13, font: "bold" });
   const dateLine = `${L.date}: ${d.date}`;
   page.text(dateLine, page.width - M - textW(dateLine, 9), 76, { size: 9, color: MUTED });
-  page.rect(M, 92, W, 2, { fill: COBALT });
+  page.rect(M, 92, W, 2, { fill: PIANO });
 
   let y = 120;
   page.text(`${L.preparedFor}: ${d.client || L.anonymous}`, M, y, { size: 11, font: "bold" });
@@ -125,9 +125,9 @@ export function buildProposalPdf(d: ProposalData): string {
   const tw = (W - 3 * 10) / 4;
   tiles.forEach(([value, label], i) => {
     const x = M + i * (tw + 10);
-    page.rect(x, y, tw, 70, { fill: COBALT });
-    page.text(value, x + 12, y + 30, { size: value.length > 12 ? 13 : 16, font: "bold", color: IVORY });
-    page.paragraph(label, x + 12, y + 47, tw - 24, { size: 8, color: [201, 211, 236], leading: 10 });
+    page.rect(x, y, tw, 70, { fill: PIANO });
+    page.text(value, x + 12, y + 30, { size: value.length > 12 ? 13 : 16, font: "bold", color: MARFIL });
+    page.paragraph(label, x + 12, y + 47, tw - 24, { size: 8, color: [179, 170, 150], leading: 10 });
   });
   y += 96;
 
@@ -138,7 +138,7 @@ export function buildProposalPdf(d: ProposalData): string {
   y = page.paragraph(d.track.reason, M, y + 16, W, { size: 9.5, color: MUTED });
   y += 4;
   for (const item of d.track.items) {
-    page.circle(M + 3, y - 3, 1.8, LIVE);
+    page.circle(M + 3, y - 3, 1.8, TURQUESA);
     y = page.paragraph(item, M + 12, y, W - 12, { size: 9.5 }) + 1;
   }
   y += 14;
@@ -151,12 +151,12 @@ export function buildProposalPdf(d: ProposalData): string {
     y = page.paragraph(step, M + 16, y, W - 16, { size: 9.5 }) + 2;
   });
   y += 6;
-  page.rect(M, y, W, 28, { fill: [239, 233, 220] });
+  page.rect(M, y, W, 28, { fill: [238, 227, 204] });
   page.text(L.price, M + 12, y + 18, { size: 9.5, font: "bold" });
 
   // Footer: contact and disclaimer.
   const fy = page.height - 86;
-  page.rect(M, fy, W, 0.8, { fill: COBALT });
+  page.rect(M, fy, W, 0.8, { fill: PIANO });
   page.text(L.contactTitle, M, fy + 18, { size: 9, font: "bold" });
   page.text(`${d.contact.email}  ·  WhatsApp ${d.contact.whatsapp}  ·  Instagram ${d.contact.instagram}  ·  ${d.contact.site}`, M, fy + 32, { size: 9 });
   page.paragraph(L.disclaimer, M, fy + 48, W, { size: 7.5, color: MUTED, leading: 10 });

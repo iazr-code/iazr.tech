@@ -37,7 +37,7 @@ export function Founder({ dict, locale }: { dict: Dictionary; locale: Locale }) 
       ),
       label: t.certsLabel.replace("{certs}", certs),
       meta: t.certsMeta,
-      href: `/${locale}/about#credenciales`,
+      href: `/${locale}/fundador#certificaciones`,
       external: false,
     },
   ];
@@ -101,7 +101,7 @@ export function Founder({ dict, locale }: { dict: Dictionary; locale: Locale }) 
         <div className="mt-14 max-lg:mt-10">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h3 className="t-label text-[var(--c-cobalt)]">{t.rolesTitle}</h3>
-            <Link href={`/${locale}/about`} className="link text-[var(--c-cobalt)]">
+            <Link href={`/${locale}/fundador`} className="link text-[var(--c-cobalt)]">
               {t.ctaAbout}
               <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
                 <path className="m-arrow__stem" d="M1 6h8" />

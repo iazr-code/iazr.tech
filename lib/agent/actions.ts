@@ -6,18 +6,19 @@
  * receives the action codes so the model can mention what already happened.
  */
 
-export type ActionCode = "booking" | "roi" | "case" | "flow" | "portal";
+export type ActionCode = "booking" | "roi" | "quote" | "case" | "flow" | "portal";
 
 export type RoiPrefill = { daily?: number; hours?: number; value?: number; currency?: "USD" | "COP" };
 
 export type AgentAction =
   | { code: "booking" }
   | { code: "roi"; prefill: RoiPrefill }
+  | { code: "quote" }
   | { code: "case"; id: string }
   | { code: "flow" }
   | { code: "portal" };
 
-export const ACTION_CODES: readonly ActionCode[] = ["booking", "roi", "case", "flow", "portal"];
+export const ACTION_CODES: readonly ActionCode[] = ["booking", "roi", "quote", "case", "flow", "portal"];
 
 const CASES: [RegExp, string][] = [
   [/zolaris/, "zolaris"],
@@ -68,9 +69,11 @@ export function detectActions(text: string): AgentAction[] {
   const actions: AgentAction[] = [];
   const prefill = parseRoiPrefill(text);
   const wantsRoi =
-    /\broi\b|retorno|calcul|cotiz|ahorr|cuanto (?:me )?(?:cuesta|ahorro|gano)|propuesta|return on|calculat|estimate|savings|quote|proposal/.test(t) ||
+    /\broi\b|retorno|calcul|ahorr|cuanto (?:me )?(?:ahorro|gano)|return on|calculat|savings/.test(t) ||
     (Object.keys(prefill).length >= 2);
+  // "How much does X cost?" is a price question the assistant answers; it opens nothing.
   if (wantsRoi) actions.push({ code: "roi", prefill });
+  else if (/cotiz|presupuesto|\bquote\b|estimate/.test(t)) actions.push({ code: "quote" });
   if (/agend|\bcita\b|reserv|diagnostico|llamada|reunion|\bbook|schedul|appointment|\bcall\b|meeting/.test(t)) actions.push({ code: "booking" });
   const hit = CASES.find(([re]) => re.test(t));
   if (hit) actions.push({ code: "case", id: hit[1] });

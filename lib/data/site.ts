@@ -7,22 +7,32 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+/** The origin of a URL (scheme + host); the official domain when the value is not a URL. */
+function siteOrigin(raw: string): string {
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return "https://iazr.tech";
+  }
+}
+
 export const siteConfig = {
   /** Marca visible y apéndice del patrón title.template de SEO */
   name: "IA-ZR",
   /** Título por defecto de la landing (sin plantilla aplicada) */
-  title: "IA-ZR | Ingeniería, IA & Automatización Empresarial",
+  title: "IA-ZR — Soluciones Digitales Inteligentes",
   description:
-    "IA-ZR (IAZR tech) diseña e implementa agentes de IA en WhatsApp, agendamiento, CRM, automatización con n8n e integraciones con ERP para negocios y empresas en EE. UU. y LATAM.",
+    "IA-ZR (IAZR tech) — Soluciones Digitales Inteligentes: ingeniería de software, inteligencia artificial, datos, ciberseguridad, consultoría y formulación de proyectos para empresas, instituciones y profesionales en Colombia, EE. UU. y Latinoamérica.",
   /** metadataBase: todas las URLs relativas de SEO/OG se resuelven contra este origen */
   // 1) NEXT_PUBLIC_SITE_URL if set; 2) Vercel's production domain (VERCEL_PROJECT_PRODUCTION_URL:
   //    iazr-tech.vercel.app today, iazr.tech by itself once that domain is attached); 3) the official domain.
   // Share images and canonical URLs must resolve, so never point at a domain that does not answer yet.
-  url: (
+  // Only the origin is kept: a path in the variable (for example ".../es") would double the locale in every canonical URL.
+  url: siteOrigin(
     process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
-    "https://iazr.tech"
-  ).replace(/\/$/, ""),
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+      "https://iazr.tech"
+  ),
   locale: "es_CO",
   // Cast explícito: `as const` (del objeto contenedor) haría el tuple readonly
   // e incompatible con el tipo string[] que exige la API de Metadatos de Next.

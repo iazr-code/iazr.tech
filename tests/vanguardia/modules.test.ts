@@ -61,8 +61,14 @@ describe("AI agent page actions", () => {
     expect(detectActions("¿Cómo funciona el acceso con passkey?").map((a) => a.code)).toContain("portal");
   });
 
-  it("does nothing for a plain question", () => {
+  it("does nothing for a plain question, including a price question", () => {
     expect(detectActions("¿Trabajan con empresas en Estados Unidos?")).toEqual([]);
+    expect(detectActions("¿Cuánto cuesta un agente de WhatsApp?")).toEqual([]);
+  });
+
+  it("takes a quote request to the quote builder, never to the ROI calculator", () => {
+    expect(detectActions("Quiero cotizar una tienda virtual").map((a) => a.code)).toEqual(["quote"]);
+    expect(detectActions("Necesito un presupuesto para una landing page").map((a) => a.code)).toEqual(["quote"]);
   });
 
   it("sends codes only and the prompt describes them from fixed text", () => {

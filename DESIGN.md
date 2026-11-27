@@ -1,46 +1,30 @@
 ---
 name: IA-ZR
-description: AI and automation agency site, cobalt ink across six section grounds (ivory, night, white, sand, engine, cobalt), proving its systems working.
+description: Consulting firm site on a 60-30-10 palette. Marfil Antiguo grounds, Negro Piano structure and dark bands, Turquesa Surf for actions and highlights, alternating section grounds.
 colors:
-  ivory-ground: "#f7f4ed"
-  ivory-surface: "#efe9dc"
-  ivory-paper: "#fcfaf6"
-  white-ground: "#faf8f5"
-  white-surface: "#f1ece3"
-  sand-ground: "#eae2d3"
-  sand-surface: "#f3eee4"
-  sand-paper: "#faf7f1"
-  night-ground: "#05153f"
-  night-surface: "#0b2159"
-  night-paper: "#0e2763"
-  engine-ground: "#081c4a"
-  engine-surface: "#0d2558"
-  engine-paper: "#102b63"
-  cobalt-surface: "#0f3596"
-  cobalt-paper: "#153a90"
-  signal: "#8fb0ff"
-  signal-dot: "#5b8cff"
-  live: "#3d6bff"
-  cobalt-ink: "#062b8a"
-  cobalt-muted: "#263f8e"
-  slate-ground: "#071330"
-  deep-ground: "#040d24"
-  slate-ink: "#1e3a8a"
-  chip-gold-light: "#d8c79a"
-  chip-gold-dark: "#b39a5c"
-  soft-sand: "#f4efe6"
-  dark-destructive: "#ffb4a6"
-  dark-success: "#8fd3a8"
-  white: "#ffffff"
-  cobalt-tint: "color-mix(in oklab, #062b8a 8%, #e6dbc7)"
-  hairline: "color-mix(in oklab, #062b8a 14%, transparent)"
-  hairline-strong: "color-mix(in oklab, #062b8a 28%, transparent)"
-  input-stroke: "color-mix(in oklab, #062b8a 24%, transparent)"
-  inverse-ink: "#f7f4ed"
-  inverse-muted: "#b8c2dc"
-  cobalt-band-muted: "#c9d3ec"
+  marfil: "#eee3cc"
+  marfil-up: "#f7f1e3"
+  marfil-deep: "#e4d7bc"
+  marfil-line: "#d8c9aa"
+  paper-ivory: "#fbf7ee"
+  paper-white: "#fffdf8"
+  piano: "#151515"
+  piano-up: "#1f1f1f"
+  piano-deep: "#101010"
+  paper-dark: "#262626"
+  engine-surface: "#2a2a2a"
+  turquesa: "#00c2b5"
+  turquesa-ink: "#005c56"
+  muted-light: "#4a4336"
+  muted-dark: "#b3aa96"
+  hairline: "color-mix(in oklab, var(--p-ink) 14%, transparent)"
+  hairline-strong: "color-mix(in oklab, var(--p-ink) 28%, transparent)"
+  input-stroke: "color-mix(in oklab, var(--p-ink) 24%, transparent)"
   destructive: "#9f2a1c"
+  destructive-dark: "#ffb4a6"
   success: "#1c6a3e"
+  success-dark: "#8fd3a8"
+  warning: "#8a5a00"
 typography:
   display:
     fontFamily: "Host Grotesk, ui-sans-serif, system-ui, sans-serif"
@@ -102,260 +86,184 @@ spacing:
   btn-height: "44px"
 components:
   button-primary:
-    backgroundColor: "{colors.cobalt-ink}"
-    textColor: "{colors.sand-ground}"
+    backgroundColor: "{colors.turquesa}"
+    textColor: "{colors.piano}"
     rounded: "{rounded.btn}"
     padding: "0 24px"
     height: "{spacing.btn-height}"
     typography: "{typography.body}"
   button-primary-hover:
-    backgroundColor: "color-mix(in oklab, #062b8a 86%, #e6dbc7)"
+    backgroundColor: "color-mix(in oklab, #00c2b5 86%, #eee3cc)"
   button-secondary:
-    backgroundColor: "{colors.cobalt-tint}"
-    textColor: "{colors.cobalt-ink}"
+    backgroundColor: "color-mix(in oklab, var(--foreground) 8%, transparent)"
+    textColor: "var(--foreground)"
     rounded: "{rounded.btn}"
     padding: "0 24px"
     height: "{spacing.btn-height}"
-  button-primary-inverse:
-    backgroundColor: "{colors.inverse-ink}"
-    textColor: "{colors.cobalt-ink}"
-    rounded: "{rounded.btn}"
-    padding: "0 24px"
-    height: "{spacing.btn-height}"
+  nav:
+    backgroundColor: "{colors.piano}"
+    textColor: "{colors.marfil}"
+    height: "{spacing.nav}"
   card:
-    backgroundColor: "{colors.sand-surface}"
+    backgroundColor: "var(--p-paper)"
+    border: "1px {colors.hairline}"
     rounded: "{rounded.lg}"
-    padding: "32px"
-  card-on-surface:
-    backgroundColor: "{colors.sand-ground}"
-    rounded: "{rounded.lg}"
-  window:
-    backgroundColor: "{colors.sand-paper}"
-    textColor: "{colors.cobalt-ink}"
-    rounded: "{rounded.lg}"
-  window-bar:
-    textColor: "{colors.cobalt-muted}"
+    padding: "24px"
+  status-pill-accent:
+    backgroundColor: "{colors.turquesa}"
+    textColor: "{colors.piano}"
+    rounded: "{rounded.pill}"
     typography: "{typography.label}"
-    height: "44px"
-    padding: "0 16px"
-  icon-tile:
-    backgroundColor: "{colors.sand-paper}"
-    rounded: "10px"
-    size: "40px"
+  segmented-on:
+    backgroundColor: "{colors.turquesa}"
+    textColor: "{colors.piano}"
+    rounded: "{rounded.pill}"
   input:
-    backgroundColor: "{colors.sand-paper}"
-    textColor: "{colors.cobalt-ink}"
+    backgroundColor: "var(--p-paper)"
+    textColor: "var(--foreground)"
     rounded: "{rounded.sm}"
     padding: "12px 16px"
     height: "48px"
-  chip:
-    backgroundColor: "{colors.cobalt-tint}"
-    textColor: "{colors.cobalt-ink}"
-    rounded: "{rounded.pill}"
-    padding: "2px 10px"
-    typography: "{typography.label}"
-  nav:
-    backgroundColor: "{colors.sand-ground}"
-    textColor: "{colors.cobalt-ink}"
-    height: "{spacing.nav}"
-  inverse-band:
-    backgroundColor: "{colors.cobalt-ink}"
-    textColor: "{colors.inverse-ink}"
+  chart-mark:
+    backgroundColor: "{colors.turquesa-ink}"
+    rounded: "{rounded.data}"
 ---
 
 # Design System: IA-ZR
 
 ## Overview
 
-**Creative North Star: "The Working Ledger"**
+**Creative North Star: "The Consulting Ledger"**
 
-A two-tone page printed in one cobalt ink on warm sand. Everything that is not text is either a hairline, a tonal surface one step darker or lighter than the ground, or a real product window showing operations happening. The page sells by showing its systems running, so the most elaborate objects on it are UI windows (the IA-ZR Control feed, the four-step flow window, the assistant chat) and the case screens, never decoration.
+A warm marfil page with Negro Piano structure and one turquoise signal. The site sells a firm, so its most elaborate objects are information made legible: service sheets with prices and exclusions, a filterable portfolio, a price table, and tools in the Lab that run in the browser. Decoration never competes with that.
 
-Density is calm and editorial: one section per screen, generous top air, headlines in a medium-weight grotesk with tight tracking, lists ruled by 1px ink hairlines instead of boxed. Colour does almost no work beyond the single ink; hierarchy comes from size, weight, and the 100% / muted-cobalt split. Depth is mostly tonal; only windows carry a soft cobalt-tinted shadow. WebGL exists, but it is held inside two DOM frames and drawn in the same cobalt ink, so it reads as part of the print rather than a glowing layer over it.
+Density is calm and editorial: one idea per section, generous top air, medium-weight grotesk headlines with tight tracking, lists ruled by hairlines instead of boxed. Dark Negro Piano bands (the hero, IA-ZR Control, the Lab, inner-page headers) give rhythm and authority; turquoise marks the one primary action, active states and chart highlights.
 
-The world explicitly refuses the dark neon AI-agency default: no glow, no glass, no gradient text, no dark-only ground.
-
-**Key Characteristics:**
-- One ink (cobalt) on one ground (sand), with a single full inverse band at the close.
-- Opaque surfaces only; tonal steps instead of borders on cards.
-- 1px ink hairlines at 14% rule every list, bar and frame.
-- Host Grotesk at weight 500 for display, 400 for text; JetBrains Mono only for data inside UI windows.
-- Soft radius scale (8 / 12 / 20), tonal buttons, real full-colour tool logos on paper tiles.
-- WebGL drawn only inside `[data-world-frame]` boxes, in cobalt, normal blending, no bloom.
+**Key characteristics:**
+- 60-30-10: marfil grounds, piano text and dark bands, turquoise accents.
+- Every section names its ground; neighbours never share one.
+- Host Grotesk 500 for display, 400 for text; JetBrains Mono for codes (U01…), numbers in tables and data inside windows.
+- Soft radius scale (8 / 12 / 20), tonal secondary buttons, a turquoise primary with piano text.
+- WebGL only inside `[data-world-frame]` boxes (hero and the cases viewer); no glow, no bloom, no glass.
 
 ## Colors
 
-A strict two-tone: warm sand grounds and a deep cobalt that is ink, accent and action at once.
+### Roles (60-30-10)
+- **Marfil Antiguo #EEE3CC (60%)**: page and section grounds; its steps are marfil-up #F7F1E3 (white ground), marfil-deep #E4D7BC (sand and poster grounds) and the papers #FBF7EE / #FFFDF8 inside cards.
+- **Negro Piano #151515 (30%)**: all text on light grounds, the nav, the dark bands (night #151515, engine #1F1F1F, deep #101010) and the featured package card on light grounds.
+- **Turquesa Surf #00C2B5 (10%)**: the primary button fill (with piano text), active states (segmented controls, active nav underline, accent pills), chart and score highlights, focus outline on dark grounds, the assistant button ring.
+- **Turquesa texto #005C56**: accent text on light grounds (eyebrows, unit codes, links that need colour, check icons). It replaces the brief's #00857C, which fails AA on marfil.
 
-### Primary
-- **Press Cobalt** (cobalt-ink): all text, headings, the filled primary button, selection, focus ring, the active flow-step disc, outgoing chat bubbles, and the ground of the inverse band. It is the only chromatic colour on the page.
-- **Faded Cobalt** (cobalt-muted): leads, secondary text, inactive list rows and tabs, window-bar captions, labels above lists.
+### Verified contrast (WCAG 2.x)
 
-### Neutral
-- **Sand Ground** (sand-ground): the page background, the nav, inputs-on-card contrast, and cards placed on a surface band.
-- **Kraft Surface** (sand-surface): the alternating section band (`ground-surface`), cards on the ground, the founder portrait mount.
-- **Paper** (sand-paper): the inside of every UI window, icon tiles, form inputs, incoming chat bubbles, the form success panel. The lightest step, used for "screen" surfaces.
-- **Cobalt Tint** (cobalt-tint, ink 8% into sand): the secondary button, chips, the language switch track.
-- **Hairline** (hairline, ink 14%): every border, rule and list separator. **Strong Hairline** (28%) is the input hover stroke; **Input Stroke** (24%) is the resting input border.
-
-### Inverse
-- **Sand on Cobalt** (inverse-ink on cobalt-ink): the closing band's text and its primary button fill. **Mist** (inverse-muted): secondary text inside the band. Hairlines inside the band are sand at 18% (32% strong).
+| Pair | Ratio | Level |
+| --- | --- | --- |
+| Piano #151515 on marfil #EEE3CC | 14.34:1 | AAA |
+| Piano on marfil-up #F7F1E3 | 16.21:1 | AAA |
+| Piano on marfil-deep #E4D7BC | 12.82:1 | AAA |
+| Muted #4A4336 on marfil | 7.68:1 | AAA |
+| Muted on marfil-deep | 6.87:1 | AA |
+| #005C56 on marfil | 6.19:1 | AA (AAA for large text) |
+| #005C56 on marfil-up | 7.00:1 | AAA |
+| Marfil on piano | 14.34:1 | AAA |
+| Muted-dark #B3AA96 on piano | 7.92:1 | AAA |
+| Turquoise #00C2B5 on piano | 8.16:1 | AAA |
+| Piano on turquoise (primary button) | 8.16:1 | AAA |
+| Brick #9F2A1C on marfil (errors) | 5.84:1 | AA |
+| Brief #00857C on marfil | 3.55:1 | fails AA (not used) |
+| Turquoise on marfil | 1.76:1 | never as text |
 
 ### Status
-- **Brick** (destructive): field errors and error panels (on a 10% tint). **Ledger Green** (success): the "operating" dot in window bars and the form success state. Neither is ever a decorative accent.
+Brick (destructive) for field errors, green (success) for "operating" dots and success states, amber (warning) for partial results. On dark grounds they switch to #FFB4A6 / #8FD3A8. Status always ships with an icon and a label, never colour alone.
 
-### Named Rules
-**The One Ink Rule.** Cobalt is the only hue. A second accent is never introduced; emphasis is weight, size, or the inverse band. Full-colour brand logos inside icon tiles are content, not palette.
+### Named rules
+**The One Signal Rule.** Turquoise is the only hue. It fills, underlines and highlights, but it is never a text colour on marfil. Violet is never used.
 
-**The Opaque Rule.** Surfaces are solid sand steps. No transparency, blur or glass on the ground; the only translucent fills are the tint mixes defined above.
+**The Piano Text Rule.** On a turquoise fill the label is always Negro Piano.
 
 ### Section grounds
 
-Every home section names its own ground and no two neighbours share one. Each text pair is AAA (7:1 or more).
+Every section declares its ground class; the shared rule in `app/globals.css` turns each ground's `--p-*` values into the semantic tokens (`--background`, `--foreground`, `--muted-foreground`, `--accent-text`, `--line`…), so a component reads correctly on any ground.
 
-| # | Section | Ground | Text | Secondary | Notes |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Hero | ivory #f7f4ed (transparent, body paints it) | cobalt #062b8a | #263f8e | architectural 48px grid; WebGL frame |
-| 2 | Problem | night #05153f | ivory #f7f4ed | #b8c2dc | glass cards #0b2159, signal #8fb0ff |
-| 3 | Tracks | white #faf8f5 | cobalt | #263f8e | Track 01 card with a 2px cobalt border |
-| 4 | Flow | sand #eae2d3 | cobalt | #263f8e | cards #f3eee4 |
-| 5 | ROI | engine #081c4a | ivory | #b8c2dc | chart bars signal #8fb0ff |
-| 6 | Cases | ivory (transparent) | cobalt | #263f8e | WebGL frame |
-| 7 | Assistant | slate #071330 | ivory | #b8c2dc | technical grid; console with a luminous edge |
-| 8 | Founder poster | soft sand #f4efe6 | cobalt #062b8a | slate blue #1e3a8a | giant name (IVÁN outline, ZÚÑIGA solid, 800), spotlight portrait, ivory pills #faf8f5 |
-| 9 | Contact | white #faf8f5 | cobalt | #263f8e | form shell #f4efe6 with a border; passkey card engine #081c4a |
-| 10 | Footer | deep night #040d24 | ivory | #b8c2dc | wordmark in sand #eae2d3 |
+| Ground | Background | Text | Secondary | Accent text |
+| --- | --- | --- | --- | --- |
+| `g-ivory` | #EEE3CC | #151515 | #4A4336 | #005C56 |
+| `g-white` | #F7F1E3 | #151515 | #4A4336 | #005C56 |
+| `g-sand`, `g-poster` | #E4D7BC | #151515 | #4A4336 | #005C56 |
+| `g-night`, `g-slate`, `g-cobalt` | #151515 | #EEE3CC | #B3AA96 | #00C2B5 |
+| `g-engine` | #1F1F1F | #EEE3CC | #B3AA96 | #00C2B5 |
+| `g-deep` (footer) | #101010 | #EEE3CC | #B3AA96 | #00C2B5 |
+
+Home order: hero night → authority ivory → needs white → units ivory → IA-ZR Control night → client paths white → projects ivory → Lab night → method white → pricing ivory → founder poster → FAQ + diagnosis white → footer deep. Inner pages open with a night header (breadcrumbs, eyebrow, h1, lead) and then alternate light grounds with at most one dark band. The cases viewer section stays transparent so the WebGL canvas shows through.
 
 ## Typography
 
-**Display Font:** Host Grotesk (with ui-sans-serif, system-ui)
-**Body Font:** Host Grotesk (with ui-sans-serif, system-ui)
-**Data Font:** JetBrains Mono (with ui-monospace, SF Mono, Consolas)
+**Display and body:** Host Grotesk (ui-sans-serif, system-ui). **Data:** JetBrains Mono.
 
-**Character:** One grotesk carries the whole page, set medium and tight for headlines and plain for text, so the voice stays corporate and even. The mono appears only where a machine would print: timestamps, event meta, step numerals inside product windows.
+- **Display** (500, clamp 40–72px, 1.02, −0.04em): one h1 per page.
+- **Headline** (500, clamp 30–48px, 1.08): section h2.
+- **Title** (500, clamp 22–28px, 1.2): card and block titles.
+- **Lead** (400, clamp 18–20px, 1.5, muted): the paragraph under each h2, max 64ch.
+- **Body** (400, 16px, 1.6); **Small** (14px) for secondary lines; **Label** (500, 13px, sentence case) above lists.
+- **Mono** (13px): unit codes (U01…), lab numbering, numbers in tables and window data. Eyebrows on dark headers use mono 13px uppercase with 0.08em tracking.
 
-### Hierarchy
-- **Display** (500, clamp 40 to 72px, 1.02, -0.04em): the hero h1 only, centred, max 16ch.
-- **Statement** (500, clamp(36px, 4.6vw + 8px, 80px), 1.02, -0.045em): the problem section's word-highlight statement, max 19ch. One per page.
-- **Headline** (500, clamp 30 to 48px, 1.08, -0.035em): every section h2, balanced wrap.
-- **Title** (500, clamp 22 to 28px, 1.2, -0.02em): card and form titles. Problem items use a fixed 20px / -0.015em variant.
-- **Lead** (400, clamp 18 to 20px, 1.5, muted): the paragraph under each h2; hero lead max 58ch, prose blocks max 62ch.
-- **Body** (400, 16px, 1.6): running text. List rows in tablists use 17px / 500 for the item name.
-- **Small** (400, 14px): secondary lines, roles, stacks, the hero's fact line, legal-adjacent text.
-- **Label** (500, 13px, 1.3): small headings above lists and window-bar captions, sentence case, no tracking.
-- **Data** (JetBrains Mono 400, 13px): numbers and meta inside UI windows.
-- **Wordmark** ("IA-ZR", Host Grotesk 500): 20px / -0.03em in the nav; clamp(96px, 21vw, 300px) / 0.8 / -0.06em across the closing band.
-
-### Named Rules
-**The Mono Stays In The Window Rule.** JetBrains Mono is used only for data inside UI windows (event meta, times, step numerals). Never for headings, labels or body on the page itself.
-
-**The Sentence Case Rule.** Labels are 13px medium in sentence case with no added letter-spacing. Nothing on the page is set in tracked uppercase.
+Big numbers (hero KPI, prices) use proportional figures; table columns use tabular figures.
 
 ## Layout
 
-**Wrap.** One container: `min(100% - 2 × page gutter, 1280px)`, centred. Page gutter is 80px at 1024px and up, 48px from 640 to 1023px, 24px under 640px.
-
-**Grid.** A 12-column grid with a 24px gutter (`gap-x-6`) from 1024px up; below that everything stacks to one column with 32px (phone) to 48px row gaps. The standard two-part section is the **5/7 split**: copy in columns 1 to 5, the object (window, frame, form, chat) in columns 6 to 12. When the copy side holds only a heading pair, the lead starts at column 6 (span 6) so it shares the same seam. The founder section uses 4 + 7 starting at column 6; the footer close uses 8 + 4 (from column 9). The seam at column 6 is the page's spine.
-
-**Section box.** Every section after the hero is one box: padding-top 120px, padding-bottom 72px (phone: 96px / 48px), min-height one large viewport (`100lvh`; `100svh` at 1024px and up). Height is content-driven, never fixed. The hero is exactly `100svh` (min 640px), with its content starting 48px under the 72px nav (40px under 56px on phone).
-
-**Rhythm.** Sections alternate ground and surface bands: hero, problem (ground), services and flow (surface), cases, assistant, founder, contact (ground), close (inverse). Within a section: h2, then lead at 16px gap, then the list or object at 32 to 48px; list headings sit 40px below the lead with 12px to their list.
-
-**Lists.** Lists are ruled, not boxed: each row has a top hairline and 12px vertical padding (44 to 56px minimum row height for interactive rows).
-
-**Breakpoints.** 640px (phone gutters, stacked button rows), 1024px (12-column grid, desktop nav, 80px gutter).
-
-## Elevation & Depth
-
-Depth is tonal by default. Cards are a sand step against the band, with no border and no shadow. The only cast shadow belongs to product windows, which are meant to read as screens lifted off the page.
-
-### Shadow Vocabulary
-- **Window lift** (`box-shadow: 0 1px 0 color-mix(in oklab, #062b8a 4%, transparent), 0 24px 48px -24px color-mix(in oklab, #062b8a 28%, transparent)`): every `.window` (ops feed, flow panel, assistant chat). Cobalt-tinted, soft, falling straight down.
-
-### The Lit Frame
-The hero window sits in a frame lit from below: a radial cobalt wash (16% ink at 50% 110%) over a 55% kraft surface, 1px hairline, 20px radius, masked to fade out over its last 18%. This frame is also a WebGL window (see Components).
-
-### Named Rules
-**The Screens Float, Paper Doesn't Rule.** Only UI windows cast a shadow. Cards, tiles, inputs and bands stay flat; elevation means "this is a product screen."
-
-## Shapes
-
-Soft and consistent. Three radii: 8px for buttons, inputs, the language switch and small panels; 12px for medium panels (form success, error panels, the portrait image, feed rows); 20px for cards, windows, the lit frame and the cases frame. Icon tiles are 10px at 40px. Chips, status dots and the flow-step numerals are full pills or circles. Chat bubbles use 14px with a 4px corner on the speaker's side.
-
-Borders are always 1px hairlines in ink at 14%; frames that hold imagery (cases frame) carry one hairline and clip to 20px.
+- **Wrap:** `min(100% - 2 × gutter, 1280px)`; gutter 80px from 1024px, 48px from 640px, 24px below.
+- **Grid:** 12 columns with a 24px gutter from 1024px; one column below, no horizontal overflow from 360px.
+- **Section box:** 120px top and 72px bottom (96/48 on phones). Inner sections use content height (`!min-h-0`).
+- **Inner-page header:** night ground, nav height + 40px top, breadcrumbs with BreadcrumbList JSON-LD.
+- **Breakpoints:** 640px (stacked button rows), 768px, 1024px (12-column grid), 1360px (full desktop nav; below it the command button and the burger sheet).
 
 ## Components
 
-### Buttons
-Tonal, quiet, one pair page-wide.
-- **Shape:** gently rounded (8px), 44px tall, 24px side padding, 16px / 500 label, 8px gap to an icon.
-- **Primary:** cobalt fill, sand label. Exactly one filled action per view: "book a diagnosis" (the booking drawer).
-- **Secondary:** cobalt tint (ink 8%) with cobalt label. Every other button, including icon-only square buttons (44px, or 36 to 48px inside windows).
-- **Hover (fine pointers only):** lifts 1px; primary mixes 14% sand into the fill, secondary deepens to 14% ink. 160ms in.
-- **Active:** `translateY(1px) scale(0.985)` in 90ms.
-- **Inverse:** in the closing band the primary inverts to sand fill and cobalt label.
-- **Arrow:** primary actions and directional links carry a drawn 12px arrow whose stem grows from 60% to full width and whose head moves 2px right on hover.
-- **Rows:** 12px gap; under 640px hero and founder rows stack full width.
+- **Buttons:** 44px tall, 8px radius. Primary is turquoise with piano text, one per view; secondary is a tonal 8% wash of the current ink. Hover lifts 1px; active presses `translateY(1px) scale(0.985)`.
+- **Navigation:** fixed Negro Piano bar; links in marfil 80% with a turquoise underline that draws on hover and stays on the active route. "Servicios" opens a mega menu with the nine units (icon tile, code, name, summary). Right side: ES/EN, COP/USD, the turquoise "Solicitar diagnóstico". Below 1360px a full sheet lists every link, the units and both switches.
+- **Segmented control** (currency, case type, BI period): a pill track at 10% ink; the active item is turquoise with piano text (`seg--light` uses ink on light grounds).
+- **Price:** "Desde" and the unit in muted text, the value in ink 600, following the global COP/USD switch.
+- **Cards:** unit, need, service, client path, lab, project and package cards are paper on the ground with a 1px hairline and 20px radius; linked cards lift 2px and darken their hairline. Project cards carry a 16:10 cover that zooms 1.03 on hover.
+- **Status pills:** accent (turquoise fill, piano text) for real projects, working demos and products; outline for simulations, concepts and reference cases.
+- **Filters:** one row on a paper panel: labelled selects (44px), segmented controls and a live result count.
+- **Pricing:** packages (the featured one inverts its ground), monthly plans, and the 41-line tariff table with a sticky head.
+- **Forms:** 48px fields on paper, 8px radius, turquoise focus outline, brick error text under the field, radio "choice" pills, consent checkbox, hidden honeypot.
+- **FAQ:** native `details` rows ruled by hairlines; the chevron turns 90°.
+- **Floating assistant:** a piano pill button with a turquoise ring at the bottom right (icon only on phones) opens a dark chat panel; Escape closes it and returns focus.
 
-### Links
-Inline text links are cobalt 500 with an underline that draws left to right (1px, 0 to 100% width) on hover and on focus. Used for nav items, card CTAs, footer directory and channel actions.
+## Data visualisation
 
-### Chips
-Pills on the cobalt tint, 13px, 2 to 4px by 8 to 12px padding; an outline variant (1px hairline, no fill) marks qualification tags inside the flow window. Chips live inside windows, not on the page as eyebrows.
+- One series per chart, no legend box (the title names it); bars at most 24px thick with a 4px rounded data end, square at the baseline; hairline solid gridlines.
+- Series colour: #005C56 on light grounds (7.37:1 on paper), turquoise on dark grounds. Text always wears text tokens, never the series colour.
+- Hover and keyboard focus show a tooltip per bar (value first, label second); every chart has a table view.
+- Millions read "$ 2.293 M" in Spanish and "$2.29B" / "$187M" in English; amounts under a million are written in full.
+- Scores (security check, assessments) use a radial meter with the number as text and an accessible name ("Puntaje: 72 / 100").
+- Sample data is always labelled "Simulación · datos de ejemplo".
 
-### Cards / Containers
-- **Corner Style:** 20px.
-- **Background:** kraft surface on the ground; sand ground when placed on a surface band.
-- **Shadow Strategy:** none (tonal).
-- **Border:** none.
-- **Internal Padding:** 32px desktop, 20 to 24px phone.
+## Reference-case covers
 
-### Windows (signature)
-The product-UI container used for every "it's working" proof.
-- Paper interior, 1px hairline, 20px radius, window lift shadow, clipped.
-- **Bar:** 44px tall, 16px padding, hairline bottom, 13px / 500 muted caption; title in full ink; right side carries status (green dot + label) or a context caption. Optional three 10px ink-18% dots on the left of the ops window.
-- **Panels inside:** sand-ground panels with hairline and 12 to 14px radius; data in JetBrains Mono 13px; real logos in icon tiles.
+`scripts/build-project-covers.mjs` writes 19 SVG covers (1200×750) to `public/images/projects/`, one per reference case: a piano or marfil ground with a schematic of the case (pipeline, dashboard, radar, NFC, MGA tree…), a turquoise unit-code chip and the tag "caso demostrativo · datos de ejemplo". Real projects keep their own screenshots.
 
-### Icon Tiles
-Real full-colour tool logos (from `public/icons`) on a paper tile: 40px square, 12px radius, 1px hairline, logo at 22px; a wide variant (56px, logo 40px) for wordmark logos. Interface concepts without a brand use one line set (Lucide, 1.75 stroke) in cobalt on the same tile. Inside lists and windows tiles shrink to 32px / 8px radius (logo 18px).
+## WebGL frames
 
-### Inputs / Fields
-- **Style:** paper fill, 1px input stroke (ink 24%), 8px radius, min 48px tall, 12px by 16px padding, 16px text. Labels 14px / 500 above, 6px gap.
-- **Hover:** stroke to strong hairline. **Focus:** stroke to full cobalt plus a 2px cobalt outline at 0 offset.
-- **Error:** stroke brick at 70%, 14px brick message below.
+One transparent fixed canvas draws only inside `[data-world-frame]` elements, each with its own scissor box and optional opaque clear colour (`data-world-clear`). The hero is a dark frame with the neural core in marfil and turquoise that fades out over its lower part; the cases viewer on `/proyectos` shows the nine real projects as curved planes. Under reduced motion, save-data or no WebGL, the static screenshot shows in the same frame.
 
-### Navigation
-One fixed opaque bar, 72px (56px phone), sand ground with a hairline from first paint, identical at every scroll depth. Wordmark left; centre links at 15px with drawn underlines (1024px up, 28px gap); right: language switch (tint track, 44px), sound toggle, primary booking button. Under 1024px a 44px secondary square opens a full-screen sand sheet of 56px ruled rows in display weight.
+## Motion
 
-### Tablists (cases and flow)
-Vertical ruled lists that drive the object on the right. Inactive rows are muted and turn ink on hover; the active row is full ink. Cases mark the active row with a 20px ink rule that draws in before the name; flow steps use a 32px circular numeral that fills cobalt when active and expands its body (grid rows 0fr to 1fr, 300ms).
-
-### Inverse Band
-The closing footer is the page's only inverse section: cobalt ground, sand ink, mist secondary text, sand hairlines at 18%. It holds the close headline (8 columns) and the booking action (4 columns), the "IA-ZR" wordmark set across the wrap, then the ruled directory and legal row at 13px. All semantic tokens are reassigned inside the band so buttons, links and rules invert automatically.
-
-### WebGL Frames
-The 3D layer is a single transparent canvas that draws only inside DOM elements marked `[data-world-frame]`. Each frame measures the union of visible frames per frame and sets a scissor box to it; nothing renders elsewhere, so text is never under the scene. Two frames ship: `hero` (the lit frame: cobalt ink particles, colours #062b8a to #3253a4, normal blending, fading out over the frame's lower 30%, behind the window and never behind the headline) and `cases` (the nine case screenshots as gently curved planes that swap with a damped depth travel and a hover ripple plus slight colour split). Under reduced motion, save-data or no WebGL, the static tier shows the plain screenshot inside the same frame.
-
-### Motion
-Exponential ease-out (`cubic-bezier(0.23, 1, 0.32, 1)`) everywhere; quick in (160ms on hover), slower out (260ms). Hero entrance runs once on load: 700ms fade-up from 12px, staggered 0 / 80 / 160 / 200 / 240ms. The ops feed adds an event every 900ms and holds 2.4s, pausing off screen. Word highlight turns words from 42% to full ink as the statement crosses the screen. Booking drawer slides in from the right in 380ms. Every animation stops under `prefers-reduced-motion`.
+Exponential ease-out (`cubic-bezier(0.2, 0.8, 0.2, 1)`): 160ms in, 260ms out. Entrances run once; the mega menu and the assistant panel scale in from their origin in about 220ms. Every animation stops under `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** set every surface as an opaque sand step (ground, surface, paper) and print everything in the one cobalt.
-- **Do** put the copy in columns 1 to 5 and the object in columns 6 to 12 on a 12-column, 24px-gutter grid.
-- **Do** use the section box (120px top, 72px bottom, at least one screen tall) for every section after the hero.
-- **Do** rule lists with 1px hairlines at 14% ink instead of boxing them.
-- **Do** keep one filled primary button per view; everything else is the tonal secondary or a drawn-underline link.
-- **Do** show proof in windows: paper interior, 44px bar, 20px radius, the window lift shadow, real logos on paper tiles, data in JetBrains Mono.
-- **Do** keep WebGL inside `[data-world-frame]` boxes, drawn in cobalt with normal blending.
-- **Do** use `cubic-bezier(0.23, 1, 0.32, 1)` with 160ms in and 260ms out for state changes.
+### Do
+- Give every section a ground class and alternate them.
+- Keep one turquoise primary button per view, with piano text.
+- Use #005C56 for accent text on light grounds.
+- Label every demo, simulation and reference case honestly.
+- Keep WebGL inside its frames and their sections transparent.
 
-### Don't:
-- **Don't** use glow, glass, bloom, gradient text or a dark ground; the inverse cobalt band is the only dark surface.
-- **Don't** introduce a second accent hue; status green and brick are for state only.
-- **Don't** set JetBrains Mono outside a UI window.
-- **Don't** put a pill, eyebrow or tracked uppercase label above a headline.
-- **Don't** cast shadows on cards, tiles or inputs; only windows lift.
-- **Don't** let the WebGL scene draw outside its frame or behind any text.
-- **Don't** use radii off the 8 / 12 / 20 scale for new surfaces (the 10px icon tile and 14px chat bubble are the only fixed exceptions).
+### Don't
+- Don't set turquoise text on marfil, and never use violet.
+- Don't stack two sections with the same ground.
+- Don't put the catalogues in client bundles; pass light views.
+- Don't show figures, clients or reviews that are not in the record.
+- Don't use glow, bloom, glass or gradient text.

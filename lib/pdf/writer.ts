@@ -90,7 +90,7 @@ export class PdfPage {
     return this.height - v;
   }
 
-  text(str: string, x: number, y: number, { size = 10, font = "regular" as Font, color = [6, 43, 138] as RGB } = {}) {
+  text(str: string, x: number, y: number, { size = 10, font = "regular" as Font, color = [21, 21, 21] as RGB } = {}) {
     this.ops.push(`BT /${font === "bold" ? "F2" : "F1"} ${n(size)} Tf ${rgb(color)} rg ${n(x)} ${n(this.y(y))} Td <${hex(encodeWinAnsi(str))}> Tj ET`);
   }
 
@@ -111,7 +111,7 @@ export class PdfPage {
     this.ops.push(parts.join(" "));
   }
 
-  line(x1: number, y1: number, x2: number, y2: number, { color = [6, 43, 138] as RGB, width = 1 } = {}) {
+  line(x1: number, y1: number, x2: number, y2: number, { color = [21, 21, 21] as RGB, width = 1 } = {}) {
     this.ops.push(`${n(width)} w ${rgb(color)} RG 1 J ${n(x1)} ${n(this.y(y1))} m ${n(x2)} ${n(this.y(y2))} l S`);
   }
 

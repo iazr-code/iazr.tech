@@ -18,6 +18,45 @@ import type { NextConfig } from "next";
  *    del page.tsx ya transmite el cascarón HTML por streaming.
  * ─────────────────────────────────────────────────────────────────────────────
  */
+const isProd = process.env.NODE_ENV === "production";
+const originOf = (u?: string) => {
+  try {
+    return u ? new URL(u).origin : null;
+  } catch {
+    return null;
+  }
+};
+// Third-party origins the pages talk to, derived from their env vars so the policy follows the configuration.
+const posthogHost = originOf(process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com");
+const posthogAssets = posthogHost?.replace(/^https:\/\/(us|eu)\.i\./, "https://$1-assets.i.") ?? null;
+const bookingOrigin = originOf(process.env.NEXT_PUBLIC_BOOKING_URL);
+const list = (...xs: Array<string | null | false>) => xs.filter(Boolean).join(" ");
+
+/**
+ * Content-Security-Policy. The pages are statically prerendered, so Next.js's
+ * inline bootstrap scripts cannot carry per-request nonces: 'unsafe-inline'
+ * stays in script-src while every other directive is closed down to this
+ * origin plus the analytics and booking origins in use. Dev adds eval and
+ * websockets for Fast Refresh.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src ${list("'self'", "'unsafe-inline'", !isProd && "'unsafe-eval'", posthogAssets)}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  `connect-src ${list("'self'", posthogHost, posthogAssets, !isProd && "ws: wss:")}`,
+  `frame-src ${list("'self'", bookingOrigin)}`,
+  "frame-ancestors 'self'",
+  "media-src 'self' blob: mediastream:",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  ...(isProd ? ["upgrade-insecure-requests"] : []),
+].join("; ");
+
 const nextConfig: NextConfig = {
   // A second local server (verification, a parallel build) can use its own
   // build folder so two processes never write the same .next manifests.
@@ -33,11 +72,21 @@ const nextConfig: NextConfig = {
   // anclar el root de trazado evita el warning de inferencia de Next y hace
   // el tracing determinista en el despliegue.
   outputFileTracingRoot: __dirname,
+  // Routes renamed in the consultancy restructure keep working.
+  async redirects() {
+    return [
+      { source: "/:locale(es|en)/about", destination: "/:locale/fundador", permanent: true },
+      { source: "/:locale(es|en)/recursos", destination: "/:locale/lab", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: [
+          { key: "Content-Security-Policy", value: csp },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },

@@ -1,32 +1,42 @@
 # IA-ZR (iazr.tech) — project context
 
 ## Brand
-- Trade name: **IA-ZR (iazr.tech)**, an engineering, AI and automation agency for B2B clients in the US and LATAM.
-- Tagline: "Transformamos ideas y operaciones manuales en sistemas inteligentes que funcionan solos."
-- Founder: Iván Andrés Zúñiga Romo. Systems and Telecommunications Engineer; MBA with honours; specialist in Senior Management and in AI (UNIR).
+- Trade name: **IA-ZR — Soluciones Digitales Inteligentes (iazr.tech)**: a consulting firm for engineering, AI, data, security and management, serving companies, public bodies and professionals in Colombia, the US and LATAM.
+- Founder and director: Iván Andrés Zúñiga Romo. Systems and Telecommunications Engineer; MBA with honours; Specialist in Senior Management; Specialization in AI at UNIR in progress.
 - Channels: Instagram @iazr.tech · LinkedIn /in/iazr96 · GitHub /andreszuniga96 · WhatsApp +57 322 913 2643 · iazr.code@gmail.com.
-- Voice: the agency speaks as "we" (IA-ZR). The founder section speaks about Iván.
+- Voice: the firm speaks as "we" (IA-ZR); the founder page speaks about Iván. Partners are described by specialty, never named until the owner confirms them.
 
-## Commercial structure of the site (reference: edso-systems.com)
-1. Hero: B2B value proposition plus a live feed of operations resolved by AI (WhatsApp answered, appointment booked, 5★ review via NFC/QR, lead in the CRM).
-2. The problem, in four points: slow response, scattered data, static web presence, operational dependence on the owner.
-3. Two service tracks:
-   - 01 Ready-made product: "Ecosistema IA-ZR Control & Presencia Inteligente". WhatsApp AI agent, booking and reminders, NFC cards and stands, QR for Google reviews, landing page, mini-CRM.
-   - 02 Custom engineering: n8n automation, ERP and accounting integrations (SAP, Siigo Nube), Power BI and SQL dashboards, full-stack SaaS.
-4. End-to-end flow, in four interactive steps: contact → AI qualifies → appointment and reminder → CRM entry plus review.
-5. Case studies: the 9 real deployments in `lib/data/projects.ts`. Never invent metrics.
-6. Founder and academic backing: CV download and career timeline.
+## Business structure (single source of truth in `lib/data/*`)
+- `units.ts`: nine business units, U01–U09 (AI & automation, software, data & BI, cybersecurity, cloud/infrastructure/IoT, digital presence, business consulting, project formulation, training & mentoring), each with a scope note.
+- `servicesCatalog.ts`: 190 typed service sheets (`ServiceSheet`, id `unit/slug`), every price taken from the price list; 25 are a custom quote.
+- `pricingCatalog.ts`: 41 tariff lines, 5 monthly plans, 4 packages. COP by default; USD through `NEXT_PUBLIC_USD_COP_RATE` (default 4000). Prices are "desde" values with the standard note; never invent a price.
+- `projectsCatalog.ts`: the 9 real projects (`projects.ts`, status "En producción") plus 17 "Caso demostrativo" and 2 "Prototipo funcional", with SVG covers from `scripts/build-project-covers.mjs`. Only real projects show results; reference cases say "Impacto esperado".
+- `content.ts`: client paths, five-phase method, sectors, FAQ, IA-ZR Control, Lab modules, commercial models A/B/C, capabilities, work principles, partners note.
+- `views.ts`: light, localised views for client components. Never import the catalogues into a `"use client"` file.
+- UI copy: `lib/i18n/site-copy.ts` (Spanish defines the shape, English must match; tested). The older dictionaries (`lib/i18n/dictionaries/*`) still feed the chat, ROI, flow, palette, portal and footer.
+- Commercial models: **A** IA-ZR Control (implementation + monthly plan) · **B** projects and services to measure (per project, hour or unit, after a diagnosis) · **C** recurring plans.
 
 ## Design rules
-- Web workflow, in this order: Impeccable init → Taste art direction (wait for OK) → emil-design-eng for motion → Impeccable audit → Playwright at 1440x900 and 390x844 with 0 console errors.
-- The WebGL world must never compete with text. Only the hero and the Projects section get full 3D; elsewhere the scene fades back. No excessive neon or bloom.
-- Never use violet.
-- Every home section names its own ground (`.g-ivory`, `.g-night`, `.g-white`, `.g-sand`, `.g-engine`, `.g-slate`, `.g-poster`, `.g-deep` in `app/globals.css`) and no two consecutive sections share one; text pairs are AAA on each. Order: hero ivory, problem night, tracks white, flow sand, ROI engine, cases ivory, assistant slate, founder poster soft sand, contact white, footer deep night. Sections holding a WebGL frame (hero, cases) keep `bg-transparent`: an opaque section background hides the fixed canvas behind it.
-- Interactive demos stay honest: telemetry shows only measured or verified values, the ROI calculator shows its assumptions, the passkey portal says it is a local demo, payments go to `NEXT_PUBLIC_CHECKOUT_*` links or WhatsApp (never card fields on the site).
-- Never invent figures, reviews or clients.
+- Palette 60-30-10: Marfil Antiguo #EEE3CC (60%: grounds), Negro Piano #151515 (30%: text, structure, dark bands), Turquesa Surf #00C2B5 (10%: primary CTA fill with piano text, active states, chart highlights, focus on dark grounds). Accent **text** on light grounds is #005C56 (6.19:1 on marfil); the brief's #00857C is 3.55:1 and fails AA. Never set turquoise text on marfil (1.76:1). Never use violet.
+- Every section names its own ground (`.g-ivory`, `.g-white`, `.g-sand`, `.g-poster` light; `.g-night`, `.g-engine`, `.g-slate`, `.g-cobalt`, `.g-deep` dark, all mapped onto the marfil/piano tokens in `app/globals.css`) and no two adjacent sections share one. Home order: hero night → authority ivory → needs white → units ivory → IA-ZR Control night → client paths white → projects ivory → Lab night → method white → pricing ivory → founder poster → FAQ + diagnosis white → footer deep.
+- WebGL: one fixed canvas behind `main`, drawn only inside `[data-world-frame]`. The hero section is its own frame (`data-world-clear="#151515"`). A section that holds a frame stays transparent: any opaque ancestor hides the canvas. Only the hero and the cases viewer on `/proyectos` get the world; the Lab NFC viewer is its own small R3F canvas. No neon, no bloom.
+- Honest demos: every Lab module shows its status (Demostración funcional, Simulación, Producto disponible, Desarrollo conceptual, Caso implementado). The client portal is documented as architecture only. Payments go to `NEXT_PUBLIC_CHECKOUT_*` links or WhatsApp; never card fields on the site.
+- Never invent figures, reviews, clients or partners. Verified metrics exist only for Zolaris.
 - No ambient sound. Voice exists only inside the assistant (dictation and spoken replies), started by the visitor.
+- Web workflow: Impeccable → Taste art direction → emil-design-eng → Impeccable audit → browser at 1440x900 and 390x844 with 0 console errors.
+
+## Code conventions
+- No `src/` directory: `app/`, `components/`, `lib/`, `tests/` sit at the root.
+- React Compiler convention: no manual `useMemo`/`useCallback` (the compiler is not enabled on Next 15.5; keep code ready for it).
+- Every API route and server action validates with Zod and applies a per-IP rate limit (`lib/security/rate-limit.ts`). Secrets live only in server env vars; `NEXT_PUBLIC_*` values are public by design.
+- `/api/security-check` is anti-SSRF (`lib/security/headers-check.ts`): public http(s) on 80/443 only, every DNS answer public, socket pinned to the validated address, redirects revalidated, headers only.
+- Forms on `useActionState` return the submitted values on error, because React 19 resets the form after the action; a mounted `<select>` ignores a new `defaultValue`, so `diagnosis-form.tsx` puts selects back in an effect.
+- Edit files with the Edit tool rather than shell heredocs: scripts mangle `\n` escapes and accented text, and `lib/i18n/dictionaries/es.ts` contains non-breaking spaces (for example in "EE. UU.").
 
 ## Tech notes
 - `npm run dev` relies on `scripts/patch-next-dev-manifest.mjs` (postinstall). It makes Next 15.5's dev prerender-manifest write atomic. Without it, concurrent first requests to `/[locale]` return 500 with `SyntaxError: Unexpected end of JSON input`.
 - Do not write destructuring assignments to object members (`[s.a, s.b] = f()`): the production SWC minifier folded them to `[0,0]=` and broke the page bundle. Assign each member explicitly.
-- The service worker (`public/sw.js`) registers only in production builds; icons are rendered from `app/icon.svg` by `node scripts/build-icons.mjs`.
+- The service worker (`public/sw.js`) registers only in production builds; icons are rendered from `app/icon.svg` by `node scripts/build-icons.mjs`; reference-case covers by `node scripts/build-project-covers.mjs`.
+- `siteConfig.url` keeps only the origin of `NEXT_PUBLIC_SITE_URL` (a path such as `/es` doubled the locale in every canonical URL). A `NEXT_PUBLIC_BOOKING_URL` on the site's own origin is rejected and the booking drawer falls back to email and WhatsApp.
+- A parallel build can use `NEXT_DIST_DIR` (for example `.next-verify`); Next then adds that folder to `tsconfig.json`, so restore it with `git checkout tsconfig.json`.
+- `THREE.Clock` deprecation warnings in the console come from @react-three/fiber with three r185, not from project code.

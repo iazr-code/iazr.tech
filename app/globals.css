@@ -1,40 +1,56 @@
 /*
- * IA-ZR — design system (Vanguardia 2027: cobalt across six section grounds).
- * One system per page: one ink, one accent, one radius scale, one button pair,
- * one hairline, one section box. Tokens are written once on :root; Tailwind
- * reads them through @theme inline.
+ * IA-ZR — design system 60-30-10.
+ * Marfil Antiguo #EEE3CC is the canvas (60%), Negro Piano #151515 the
+ * structure and authority (30%), Turquesa Surf #00C2B5 the accent (10%):
+ * primary CTAs, active states, chart highlights, focus edges. Tokens are
+ * written once on :root; Tailwind reads them through @theme inline.
  */
 
 @import "tailwindcss";
 
 :root {
-  /* Section grounds (Vanguardia 2027): every section names its own ground. */
-  --c-ivory: #f7f4ed;
-  --c-white: #faf8f5;
-  --c-sand: #eae2d3;
-  --c-night: #05153f;
-  --c-engine: #081c4a;
-  --c-cobalt: #062b8a;
-  --c-signal: #8fb0ff;
-  --c-signal-dot: #5b8cff;
-  --c-live: #3d6bff;
-  --c-slate: #071330;
-  --c-deep: #040d24;
-  --c-slate-ink: #1e3a8a;
-  --c-soft-sand: #f4efe6;
+  /* Brand palette. */
+  --c-marfil: #eee3cc;
+  --c-marfil-up: #f7f1e3;
+  --c-marfil-deep: #e4d7bc;
+  --c-marfil-line: #d8c9aa;
+  --c-piano: #151515;
+  --c-piano-up: #1f1f1f;
+  --c-piano-deep: #101010;
+  --c-turquesa: #00c2b5;
+  /* Accent text on marfil: #00857C only reaches 3.5:1 there, so text uses this darker teal (6.2:1, 7.0:1 on marfil-up). */
+  --c-turquesa-ink: #005c56;
+  --c-muted-light: #4a4336;
+  --c-muted-dark: #b3aa96;
 
-  /* Default ground: ivory. A .g-* class swaps these five per section. */
-  --p-bg: var(--c-ivory);
-  --p-surface: #efe9dc;
-  --p-paper: #fcfaf6;
-  --p-ink: var(--c-cobalt);
-  --p-muted: #263f8e;
-  --p-accent: var(--c-cobalt);
-  --p-inv-bg: var(--c-cobalt);
-  --p-inv-surface: #153a90;
-  --p-inv-ink: var(--c-ivory);
-  --p-inv-muted: #c9d3ec;
-  --grid-line: rgba(6, 43, 138, 0.05);
+  /* Earlier token names, mapped onto the brand palette so every component follows it. */
+  --c-ivory: var(--c-marfil);
+  --c-white: var(--c-marfil-up);
+  --c-sand: var(--c-marfil-deep);
+  --c-soft-sand: var(--c-marfil-up);
+  --c-night: var(--c-piano);
+  --c-engine: var(--c-piano-up);
+  --c-slate: var(--c-piano);
+  --c-deep: var(--c-piano-deep);
+  --c-cobalt: var(--c-piano);
+  --c-slate-ink: var(--c-muted-light);
+  --c-signal: var(--c-turquesa);
+  --c-signal-dot: var(--c-turquesa);
+  --c-live: var(--c-turquesa);
+
+  /* Default ground: marfil. A .g-* class swaps these values per section. */
+  --p-bg: var(--c-marfil);
+  --p-surface: var(--c-marfil-up);
+  --p-paper: #fbf7ee;
+  --p-ink: var(--c-piano);
+  --p-muted: var(--c-muted-light);
+  --p-accent: var(--c-piano);
+  --p-accent-text: var(--c-turquesa-ink);
+  --p-inv-bg: var(--c-piano);
+  --p-inv-surface: var(--c-piano-up);
+  --p-inv-ink: var(--c-marfil);
+  --p-inv-muted: var(--c-muted-dark);
+  --grid-line: rgba(21, 21, 21, 0.05);
 
   --destructive: #9f2a1c;
   --success: #1c6a3e;
@@ -42,7 +58,7 @@
 }
 
 /* Semantic tokens resolve on every ground, so a section's --p-* values flow into its components. */
-:root, .g-ivory, .g-white, .g-sand, .g-night, .g-engine, .g-cobalt, .g-slate, .g-poster, .g-deep, .ground-surface, .ground-inverse {
+:root, .g-ivory, .g-white, .g-sand, .g-night, .g-engine, .g-cobalt, .g-slate, .g-poster, .g-deep, .ground-surface, .ground-inverse, .site-nav {
   --background: var(--p-bg);
   --foreground: var(--p-ink);
   --card: var(--p-surface);
@@ -56,6 +72,7 @@
   --muted: var(--p-surface);
   --muted-foreground: var(--p-muted);
   --accent: var(--p-accent);
+  --accent-text: var(--p-accent-text);
   --accent-foreground: var(--p-bg);
   --destructive-foreground: var(--p-bg);
   --border: color-mix(in oklab, var(--p-ink) 14%, transparent);
@@ -123,6 +140,10 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-turquesa: var(--c-turquesa);
+  --color-piano: var(--c-piano);
+  --color-marfil: var(--c-marfil);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -183,6 +204,7 @@
   input, textarea, select { caret-color: var(--p-ink); accent-color: var(--p-ink); }
 
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: var(--r-sm); }
+  :is(.g-night, .g-engine, .g-cobalt, .g-slate, .g-deep, .site-nav) :focus-visible { outline-color: var(--c-turquesa); }
 
   html { scrollbar-color: color-mix(in oklab, var(--p-ink) 35%, transparent) var(--p-bg); scrollbar-width: thin; }
 
@@ -211,31 +233,28 @@
   .section { min-height: calc(var(--h, 1) * 100svh); }
 }
 /*
- * Section grounds. Each sets the five --p-* values and paints itself; the
- * shared semantic rule above turns them into --background, --foreground, etc.
- * Every text pair below is AAA (7:1 or more) on its own ground.
+ * Section grounds. Light grounds (60%): marfil, marfil-up, marfil-deep. Dark
+ * grounds (30%): piano, piano-up, piano-deep. Each sets the --p-* values and
+ * paints itself; the shared semantic rule turns them into --background,
+ * --foreground, etc. Text pairs: 14.3:1 ink, 7.7:1 muted on marfil; 14.3:1
+ * ink, 7.9:1 muted, 8.2:1 turquoise on piano.
  */
 .g-ivory, .g-white, .g-sand, .g-night, .g-engine, .g-cobalt, .g-slate, .g-poster, .g-deep { background: var(--p-bg); color: var(--p-ink); }
-.g-ivory { --p-bg: var(--c-ivory); --p-surface: #efe9dc; --p-paper: #fcfaf6; --p-ink: var(--c-cobalt); --p-muted: #263f8e; --p-accent: var(--c-cobalt); }
-.g-white { --p-bg: var(--c-white); --p-surface: #f1ece3; --p-paper: #ffffff; --p-ink: var(--c-cobalt); --p-muted: #263f8e; --p-accent: var(--c-cobalt); }
-.g-sand { --p-bg: var(--c-sand); --p-surface: #f3eee4; --p-paper: #faf7f1; --p-ink: var(--c-cobalt); --p-muted: #263f8e; --p-accent: var(--c-cobalt); }
-.g-night, .g-engine, .g-cobalt, .g-slate, .g-deep, .ground-inverse { color-scheme: dark; --p-ink: var(--c-ivory); --p-accent: var(--c-signal); --grid-line: rgba(247, 244, 237, 0.06); --destructive: #ffb4a6; --success: #8fd3a8; }
-.g-night { --p-bg: var(--c-night); --p-surface: #0b2159; --p-paper: #0e2763; --p-muted: #b8c2dc; }
-.g-engine { --p-bg: var(--c-engine); --p-surface: #0d2558; --p-paper: #102b63; --p-muted: #b8c2dc; }
-.g-cobalt { --p-bg: var(--c-cobalt); --p-surface: #0f3596; --p-paper: #153a90; --p-muted: #c9d3ec; }
-/* Section 7, the assistant: night slate with the technical grid. */
-.g-slate { --p-bg: var(--c-slate); --p-surface: #0c1d47; --p-paper: #0f2352; --p-muted: #b8c2dc; }
-/* Section 8, the founder poster: soft sand, cobalt headings, slate-blue text (no black anywhere). */
-.g-poster { --p-bg: var(--c-soft-sand); --p-surface: var(--c-white); --p-paper: var(--c-white); --p-ink: var(--c-cobalt); --p-muted: var(--c-slate-ink); --p-accent: var(--c-cobalt); }
-/* Section 10, the close: deepest night, the wordmark in sand. */
-.g-deep { --p-bg: var(--c-deep); --p-surface: #0a1838; --p-paper: #0d1d44; --p-muted: #b8c2dc; }
-.g-deep .t-wordmark { color: var(--c-sand); }
-/* Legacy names kept for /about and the footer. */
-.ground-surface { --p-bg: #efe9dc; --p-surface: var(--c-ivory); background: var(--p-bg); }
-.ground-inverse {
-  --p-bg: var(--c-cobalt); --p-surface: #0f3596; --p-paper: #153a90; --p-ink: var(--c-ivory); --p-muted: #c9d3ec; --p-accent: var(--c-signal);
-  background: var(--p-bg); color: var(--p-ink); color-scheme: dark;
+.g-ivory, .g-white, .g-sand, .g-poster { --p-ink: var(--c-piano); --p-muted: var(--c-muted-light); --p-accent: var(--c-piano); --p-accent-text: var(--c-turquesa-ink); --grid-line: rgba(21, 21, 21, 0.05); }
+.g-ivory { --p-bg: var(--c-marfil); --p-surface: var(--c-marfil-up); --p-paper: #fbf7ee; }
+.g-white { --p-bg: var(--c-marfil-up); --p-surface: var(--c-marfil); --p-paper: #fffdf8; }
+.g-sand, .g-poster { --p-bg: var(--c-marfil-deep); --p-surface: var(--c-marfil-up); --p-paper: #fbf7ee; }
+.g-night, .g-engine, .g-cobalt, .g-slate, .g-deep, .ground-inverse, .site-nav {
+  color-scheme: dark; --p-ink: var(--c-marfil); --p-muted: var(--c-muted-dark); --p-accent: var(--c-turquesa); --p-accent-text: var(--c-turquesa);
+  --grid-line: rgba(238, 227, 204, 0.06); --destructive: #ffb4a6; --success: #8fd3a8;
 }
+.g-night, .g-cobalt, .g-slate, .site-nav { --p-bg: var(--c-piano); --p-surface: var(--c-piano-up); --p-paper: #262626; }
+.g-engine { --p-bg: var(--c-piano-up); --p-surface: #2a2a2a; --p-paper: #303030; }
+.g-deep { --p-bg: var(--c-piano-deep); --p-surface: var(--c-piano-up); --p-paper: #262626; }
+.g-deep .t-wordmark { color: var(--c-marfil); }
+/* Legacy names kept for older pages. */
+.ground-surface { --p-bg: var(--c-marfil-up); --p-surface: var(--c-marfil); background: var(--p-bg); }
+.ground-inverse { --p-bg: var(--c-piano); --p-surface: var(--c-piano-up); --p-paper: #262626; background: var(--p-bg); color: var(--p-ink); }
 /* The hero's architectural grid: 24px lines, 5% cobalt. */
 .arch-grid {
   background-image:
@@ -245,8 +264,8 @@
   background-position: center top;
 }
 /* Logo tiles stay on paper on dark grounds: the real logos are drawn for light. */
-:is(.g-night, .g-engine, .g-cobalt, .g-slate, .g-deep, .ground-inverse) .ic-tile { background: var(--c-ivory); border-color: transparent; }
-:is(.g-night, .g-engine, .g-cobalt, .g-slate, .g-deep, .ground-inverse) .ic-tile > svg { color: var(--c-cobalt); }
+:is(.g-night, .g-engine, .g-cobalt, .g-slate, .g-deep, .ground-inverse, .site-nav) .ic-tile { background: var(--c-marfil); border-color: transparent; }
+:is(.g-night, .g-engine, .g-cobalt, .g-slate, .g-deep, .ground-inverse, .site-nav) .ic-tile > svg { color: var(--c-piano); }
 /* The founder portrait sits on an ivory card. */
 .portrait-card { width: 100%; max-width: 320px; border-radius: var(--r-lg); background: var(--c-white); padding: 12px; border: 1px solid color-mix(in oklab, var(--c-cobalt) 12%, transparent); }
 /* Section 9: the form shell in soft sand with a defined border. */
@@ -255,7 +274,7 @@
 .console-glow { border: 1px solid color-mix(in oklab, var(--c-signal) 36%, transparent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--c-signal) 6%, transparent), 0 32px 64px -32px color-mix(in oklab, var(--c-live) 45%, transparent); }
 /* A glass card on the dark grounds. */
 .card-dark { background: color-mix(in oklab, var(--p-surface) 78%, transparent); border: 1px solid var(--line); border-radius: var(--r-lg); backdrop-filter: blur(6px); }
-.signal { color: var(--c-signal); }
+.signal { color: var(--p-accent-text); }
 
 /* ── Type ───────────────────────────────────────────────────────────────── */
 .t-h1 { font-size: var(--t-h1); line-height: 1.02; letter-spacing: -0.04em; }
@@ -281,12 +300,12 @@
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
-.btn--primary { background: var(--p-ink); color: var(--p-bg); }
+.btn--primary { background: var(--c-turquesa); color: var(--c-piano); }
 .btn--secondary { background: color-mix(in oklab, var(--foreground) 8%, transparent); color: var(--foreground); }
 .btn:active { transform: translateY(1px) scale(0.985); transition-duration: 90ms; }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-1px); transition-duration: var(--m-in); }
-  .btn--primary:hover { background: color-mix(in oklab, var(--p-ink) 86%, var(--p-bg)); }
+  .btn--primary:hover { background: color-mix(in oklab, var(--c-turquesa) 86%, var(--c-marfil)); }
   .btn--secondary:hover { background: color-mix(in oklab, var(--foreground) 14%, transparent); }
   .btn:active { transform: translateY(1px) scale(0.985); }
 }
@@ -565,7 +584,8 @@ dialog.palette[open] { animation: palette-in 200ms var(--ease-out); transform-or
 /* ── Nav ────────────────────────────────────────────────────────────────── */
 .site-nav {
   position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--nav);
-  background: color-mix(in oklab, var(--c-ivory) 94%, transparent); border-bottom: 1px solid var(--line);
+  background: color-mix(in oklab, var(--c-piano) 96%, transparent); color: var(--c-marfil);
+  border-bottom: 1px solid rgba(238, 227, 204, 0.12);
   backdrop-filter: saturate(1.2) blur(10px);
 }
 
@@ -593,6 +613,207 @@ dialog.palette[open] { animation: palette-in 200ms var(--ease-out); transform-or
 .ic-tile img { width: 22px; height: 22px; object-fit: contain; }
 .ic-tile--wide { width: 56px; }
 .ic-tile--wide img { width: 40px; }
+
+/* ══ Consultancy components ═════════════════════════════════════════════ */
+/* Every rule reads the semantic tokens of its section's ground, so a card on
+   marfil and the same card on Negro Piano both resolve their own text pairs. */
+
+/* ── Navigation links and the services mega menu ────────────────────────── */
+.nav-link {
+  position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 2px; border: 0; background: none; cursor: pointer;
+  font: 500 15px/1 var(--font-sans); color: color-mix(in oklab, var(--c-marfil) 80%, transparent); text-decoration: none;
+  transition: color var(--m-out) var(--ease-out);
+}
+.nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; border-radius: 2px; background: var(--c-turquesa);
+  transform: scaleX(0); transform-origin: left; transition: transform var(--m-out) var(--ease-out);
+}
+.nav-link--on { color: var(--c-marfil); }
+.nav-link--on::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover { color: var(--c-marfil); transition-duration: var(--m-in); }
+  .nav-link:hover::after { transform: scaleX(1); transition-duration: var(--m-in); }
+}
+.mega {
+  position: absolute; inset: 100% 0 auto 0; background: var(--c-piano-up); color: var(--c-marfil);
+  border-bottom: 1px solid rgba(238, 227, 204, 0.12); box-shadow: 0 32px 64px -32px rgba(0, 0, 0, 0.7);
+  animation: mega-in 220ms var(--ease-out); transform-origin: 50% 0;
+}
+@keyframes mega-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mega { animation: none; } }
+.mega__item {
+  display: flex; gap: 14px; height: 100%; padding: 14px; border-radius: var(--r-md); border: 1px solid transparent; color: var(--c-marfil); text-decoration: none;
+  transition: background-color var(--m-out) var(--ease-out), border-color var(--m-out) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mega__item:hover { background: rgba(238, 227, 204, 0.06); border-color: rgba(238, 227, 204, 0.14); transition-duration: var(--m-in); }
+}
+.mega__icon { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--r-md); background: color-mix(in oklab, var(--c-turquesa) 16%, transparent); color: var(--c-turquesa); }
+
+/* ── Segmented control (currency, case type) ────────────────────────────── */
+.seg { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 9999px; background: color-mix(in oklab, var(--foreground) 10%, transparent); }
+.seg__item {
+  min-width: 48px; height: 32px; padding: 0 12px; border: 0; border-radius: 9999px; background: transparent; cursor: pointer;
+  font: 500 14px/1 var(--font-sans); color: color-mix(in oklab, var(--foreground) 80%, transparent); white-space: nowrap;
+  transition: background-color var(--m-out) var(--ease-out), color var(--m-out) var(--ease-out), transform 90ms var(--ease-out);
+}
+.seg__item:active { transform: scale(0.97); }
+.seg__item[aria-checked="true"] { background: var(--c-turquesa); color: var(--c-piano); }
+.seg--light .seg__item[aria-checked="true"] { background: var(--foreground); color: var(--background); }
+@media (hover: hover) and (pointer: fine) {
+  .seg__item:not([aria-checked="true"]):hover { color: var(--foreground); background: color-mix(in oklab, var(--foreground) 8%, transparent); }
+}
+
+/* ── Price ──────────────────────────────────────────────────────────────── */
+.price { font-variant-numeric: tabular-nums; }
+.price__from, .price__unit { color: var(--muted-foreground); font-weight: 400; }
+.price__value { color: var(--foreground); font-weight: 600; }
+
+/* ── Inner-page header and breadcrumbs ──────────────────────────────────── */
+.page-header { position: relative; padding-top: calc(var(--nav) + 40px); padding-bottom: 72px; }
+@media (max-width: 639px) { .page-header { padding-top: calc(var(--nav) + 24px); padding-bottom: 48px; } }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: var(--t-small); color: var(--muted-foreground); }
+.breadcrumbs li { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.breadcrumbs a { color: var(--muted-foreground); text-decoration: none; transition: color var(--m-out) var(--ease-out); }
+.breadcrumbs a:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumbs [aria-current="page"] { max-width: 42ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--foreground); }
+
+/* ── Cards: unit, need, service, path, lab, module ──────────────────────── */
+:is(.unit-card, .need-card, .service-card, .path-card, .lab-card, .project-card) {
+  display: flex; flex-direction: column; width: 100%; height: 100%; border-radius: var(--r-lg);
+  background: var(--p-paper); border: 1px solid var(--line); color: var(--foreground); text-decoration: none;
+}
+:is(.unit-card, .need-card, .path-card, .lab-card) { padding: 24px; }
+.service-card { padding: 20px; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.unit-card, .need-card, .service-card, .path-card, .lab-card, .project-card):hover { border-color: var(--line-strong); }
+}
+.unit-card__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--c-piano); color: var(--c-turquesa); }
+:is(.g-night, .g-engine, .g-cobalt, .g-slate, .g-deep) .unit-card__icon { background: color-mix(in oklab, var(--c-turquesa) 16%, transparent); }
+.module-card { display: flex; align-items: flex-start; gap: 14px; padding: 18px; border-radius: var(--r-lg); background: var(--p-surface); border: 1px solid var(--line); }
+.module-card > span:first-child { margin-top: 8px; flex: none; }
+.module-card--light { background: var(--p-paper); }
+
+/* ── Project cards ──────────────────────────────────────────────────────── */
+.project-card { overflow: hidden; }
+.project-card__cover { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--c-piano); border-bottom: 1px solid var(--line); }
+.project-card__cover img { transition: transform 600ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .project-card:hover .project-card__cover img { transform: scale(1.03); } }
+.project-hero-image { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--c-piano); }
+
+/* ── Status pills ───────────────────────────────────────────────────────── */
+.status-pill {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border-radius: 9999px; border: 1px solid transparent;
+  background: color-mix(in oklab, var(--foreground) 8%, transparent); color: var(--foreground);
+  font-size: var(--t-label); font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap;
+}
+.status-pill--accent { background: var(--c-turquesa); color: var(--c-piano); }
+.status-pill--outline { background: transparent; border-color: var(--line-strong); }
+a.status-pill { transition: border-color var(--m-out) var(--ease-out), background-color var(--m-out) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { a.status-pill:hover { border-color: var(--foreground); } }
+
+/* ── Filters ────────────────────────────────────────────────────────────── */
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 20px; padding: 16px; border-radius: var(--r-lg); background: var(--p-paper); border: 1px solid var(--line); }
+.filter { display: flex; flex-direction: column; gap: 6px; min-width: min(100%, 220px); }
+.filter__label { font-size: var(--t-label); font-weight: 500; color: var(--muted-foreground); }
+.filter__select { height: 44px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--input); background: var(--p-bg); color: var(--foreground); font: 400 16px/1 var(--font-sans); }
+.filter__select:focus-visible { outline: 2px solid var(--c-turquesa); outline-offset: 0; border-color: var(--foreground); }
+.filter__count { margin-left: auto; align-self: center; font-size: var(--t-small); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+
+/* ── FAQ (native disclosure) ────────────────────────────────────────────── */
+.faq { border-top: 1px solid var(--line); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 0; cursor: pointer; list-style: none; font-size: 17px; font-weight: 500; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+.faq__chev { color: var(--muted-foreground); transition: transform var(--m-out) var(--ease-out), color var(--m-out) var(--ease-out); }
+.faq__item[open] .faq__chev { transform: rotate(90deg); color: var(--foreground); }
+
+/* ── Pricing: packages, plans, tariff table ─────────────────────────────── */
+.package-card, .plan-card, .plan-dark { display: flex; flex-direction: column; border-radius: var(--r-lg); border: 1px solid var(--line); }
+.package-card { padding: 24px; background: var(--p-paper); }
+.plan-card { padding: 20px; background: var(--p-paper); }
+.plan-dark { padding: 24px; background: var(--p-surface); }
+.plan-dark--featured { border-color: var(--c-turquesa); box-shadow: inset 0 0 0 1px var(--c-turquesa); }
+/* The featured package inverts its ground: Negro Piano on marfil, marfil on Negro Piano. */
+.package-card--featured {
+  background: var(--c-piano); color: var(--c-marfil); border-color: var(--c-piano);
+  --foreground: var(--c-marfil); --muted-foreground: var(--c-muted-dark); --accent-text: var(--c-turquesa); --line: rgba(238, 227, 204, 0.14);
+}
+:is(.g-night, .g-engine, .g-cobalt, .g-slate, .g-deep) .package-card--featured {
+  background: var(--c-marfil); color: var(--c-piano); border-color: var(--c-marfil);
+  --foreground: var(--c-piano); --muted-foreground: var(--c-muted-light); --accent-text: var(--c-turquesa-ink); --line: rgba(21, 21, 21, 0.14);
+}
+.tariff { overflow-x: auto; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--p-paper); }
+.tariff table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tariff th, .tariff td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.tariff thead th { position: sticky; top: 0; background: var(--p-paper); font-size: var(--t-label); font-weight: 500; color: var(--muted-foreground); }
+.tariff tbody th { font-weight: 500; }
+.tariff tbody tr:last-child > * { border-bottom: 0; }
+.tariff td:last-child { white-space: nowrap; }
+@media (max-width: 639px) { .tariff th, .tariff td { padding: 12px 14px; } .tariff td:last-child { white-space: normal; } }
+
+/* ── Method ─────────────────────────────────────────────────────────────── */
+.method { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+@media (min-width: 768px) { .method { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .method { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.method__step { display: flex; flex-direction: column; padding: 22px; border-radius: var(--r-lg); background: var(--p-paper); border: 1px solid var(--line); }
+.method__step > p:last-child { margin-top: auto; }
+.method__num { font: 500 13px/1 var(--font-mono); color: var(--accent-text); }
+
+/* ── Pillars ────────────────────────────────────────────────────────────── */
+.pillar { display: flex; flex-direction: column; padding: 22px; border-radius: var(--r-lg); background: var(--p-paper); border: 1px solid var(--line); }
+.pillar__num { font: 500 13px/1 var(--font-mono); color: var(--accent-text); }
+
+/* ── Service sheet blocks and forms ─────────────────────────────────────── */
+.sheet-block { padding: 22px; border-radius: var(--r-lg); background: var(--p-paper); border: 1px solid var(--line); }
+.sheet-aside { position: relative; padding: 22px; border-radius: var(--r-lg); background: var(--p-paper); border: 1px solid var(--line); }
+@media (min-width: 1024px) { .sheet-aside { position: sticky; top: calc(var(--nav) + 24px); } }
+.form-label { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 500; }
+.choice {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--line-strong); cursor: pointer;
+  transition: border-color var(--m-out) var(--ease-out), background-color var(--m-out) var(--ease-out);
+}
+.choice input { width: 18px; height: 18px; accent-color: var(--c-turquesa); }
+.choice:has(input:checked) { border-color: var(--foreground); background: color-mix(in oklab, var(--foreground) 6%, transparent); }
+.choice:has(input:focus-visible) { outline: 2px solid var(--c-turquesa); outline-offset: 2px; }
+.form-done { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px; border-radius: var(--r-lg); background: var(--p-paper); border: 1px solid var(--line); }
+
+/* ── Founder portrait (inner page) ──────────────────────────────────────── */
+.founder-portrait { position: relative; width: min(72vw, 320px); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 1px rgba(238, 227, 204, 0.18), 0 0 0 10px var(--c-piano-up); }
+
+/* ── Floating sales assistant ───────────────────────────────────────────── */
+.assistant-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 45;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 20px 0 16px;
+  border-radius: 9999px; border: 1px solid rgba(238, 227, 204, 0.18); background: var(--c-piano); color: var(--c-marfil);
+  font: 500 15px/1 var(--font-sans); cursor: pointer;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55), 0 0 0 4px color-mix(in oklab, var(--c-turquesa) 16%, transparent);
+  transition: transform var(--m-out) var(--ease-out), box-shadow var(--m-out) var(--ease-out);
+}
+.assistant-fab svg { color: var(--c-turquesa); }
+.assistant-fab:active { transform: scale(0.97); transition-duration: 90ms; }
+.assistant-fab:focus-visible { outline: 2px solid var(--c-turquesa); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .assistant-fab:hover { transform: translateY(-2px); transition-duration: var(--m-in); } }
+@media (max-width: 639px) { .assistant-fab { right: 16px; bottom: 16px; width: 52px; padding: 0; } }
+.assistant-panel {
+  position: fixed; right: 20px; bottom: 84px; z-index: 45; display: flex;
+  width: min(440px, calc(100vw - 40px)); height: min(640px, calc(100dvh - var(--nav) - 112px));
+  animation: assistant-in 220ms var(--ease-out); transform-origin: 100% 100%;
+}
+.assistant-panel > [data-slot="terminal-chat"] { min-height: 0 !important; height: 100%; box-shadow: 0 32px 64px -24px rgba(0, 0, 0, 0.6); }
+@keyframes assistant-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 639px) { .assistant-panel { left: 12px; right: 12px; width: auto; bottom: 80px; height: calc(100dvh - var(--nav) - 100px); } }
+@media (prefers-reduced-motion: reduce) { .assistant-panel { animation: none; } }
+
+/* ── Hero: the dark ground hands over to the WebGL frame once it draws ──── */
+html[data-world="3d"] .hero-ground[data-gl-ready] { background-color: transparent; }
+:is(.g-night, .g-engine, .g-cobalt, .g-slate, .g-deep) .lit-frame {
+  background:
+    radial-gradient(120% 90% at 50% 110%, color-mix(in oklab, var(--c-turquesa) 9%, transparent), transparent 70%),
+    color-mix(in oklab, var(--c-piano-up) 40%, transparent);
+  border-color: rgba(238, 227, 204, 0.14);
+}
 
 }
 

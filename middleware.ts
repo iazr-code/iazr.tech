@@ -17,5 +17,5 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Excluye API, assets de Next, texturas, capturas y cualquier archivo con extensión.
-  matcher: ["/((?!api|_next|textures|proyectos|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|textures|.*\\..*).*)"],
 };

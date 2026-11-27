@@ -10,6 +10,7 @@ import { openBooking } from "@/lib/booking-store";
 import { checkoutHref, type PayMethod } from "@/lib/checkout";
 import { CURRENCY_RANGES, INPUT_RANGES, computeRoi, formatMoney, formatNumber, type Currency } from "@/lib/roi";
 import { roiStore } from "@/lib/roi-store";
+import { setCurrency, useCurrency } from "@/lib/currency-store";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { on, PAGE_EVENTS } from "@/lib/events";
@@ -118,9 +119,18 @@ export function RoiSection({ t, tracks, locale }: { t: T; tracks: Dictionary["tr
   const [client, setClient] = useState("");
   const [reserve, setReserve] = useState(false);
   const [flash, setFlash] = useState(false);
+  const globalCurrency = useCurrency();
   const range = CURRENCY_RANGES[inputs.currency];
   const money = (v: number) => formatMoney(v, inputs.currency, locale);
   const pct = (v: number) => `${Math.round(v * 100)} %`;
+
+  // The calculator follows the site-wide COP/USD switch; figures the visitor gave the assistant win.
+  useEffect(() => {
+    const cur = roiStore.get();
+    if (cur.currency === globalCurrency) return;
+    if (cur.prefilledBy === "agent") setCurrency(cur.currency);
+    else roiStore.set({ currency: globalCurrency, value: CURRENCY_RANGES[globalCurrency].initial });
+  }, [globalCurrency]);
 
   // Briefly mark the panel when the assistant prefilled it.
   useEffect(() => {
@@ -239,7 +249,7 @@ export function RoiSection({ t, tracks, locale }: { t: T; tracks: Dictionary["tr
                     type="button"
                     role="radio"
                     aria-checked={inputs.currency === c}
-                    onClick={() => set({ currency: c, value: inputs.currency === c ? inputs.value : CURRENCY_RANGES[c].initial })}
+                    onClick={() => setCurrency(c)}
                     className={cn("btn !h-9 !px-3 font-mono !text-[14px]", inputs.currency === c ? "btn--primary" : "btn--secondary")}
                   >
                     {c}

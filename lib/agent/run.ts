@@ -2,10 +2,11 @@
 
 import { getLenis } from "@/components/providers/providers";
 import { openBooking } from "@/lib/booking-store";
+import { setCurrency } from "@/lib/currency-store";
 import { CURRENCY_RANGES, INPUT_RANGES, fitValue } from "@/lib/roi";
 import { roiStore } from "@/lib/roi-store";
-import { caseStore } from "@/lib/case-store";
 import type { AgentAction } from "@/lib/agent/actions";
+import type { Locale } from "@/lib/i18n/config";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(v)));
 
@@ -18,8 +19,18 @@ export function scrollToSection(id: string): void {
   else el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
-/** Carries out one action on the page. Runs after the visitor sent the message that asked for it. */
-export function runAction(action: AgentAction): void {
+/** Where an action runs: the visitor's language, the current page and the client router. */
+export type ActionContext = { locale: Locale; pathname: string; push: (href: string) => void };
+
+/** Scrolls when the section is on this page; otherwise navigates to it (the router scrolls to the hash). */
+function go(ctx: ActionContext, path: string, id: string) {
+  const target = `/${ctx.locale}${path}`;
+  if (ctx.pathname === target) scrollToSection(id);
+  else ctx.push(`${target}#${id}`);
+}
+
+/** Carries out one action. Runs after the visitor sent the message that asked for it. */
+export function runAction(action: AgentAction, ctx: ActionContext): void {
   switch (action.code) {
     case "booking":
       openBooking("assistant");
@@ -35,18 +46,23 @@ export function runAction(action: AgentAction): void {
         value: p.value ? fitValue(p.value, currency) : currency === current.currency ? current.value : CURRENCY_RANGES[currency].initial,
         prefilledBy: "agent",
       });
-      scrollToSection("roi");
+      // The site-wide switch follows the currency the visitor used.
+      setCurrency(currency);
+      go(ctx, "/lab", "roi");
       return;
     }
+    case "quote":
+      go(ctx, "/lab", "cotizador");
+      return;
     case "case":
-      caseStore.set((s) => ({ requested: action.id, nonce: s.nonce + 1 }));
-      scrollToSection("casos");
+      // Every real project has its own sheet at /proyectos/<id>.
+      ctx.push(`/${ctx.locale}/proyectos/${action.id}`);
       return;
     case "flow":
-      scrollToSection("flujo");
+      go(ctx, "/lab", "escaner");
       return;
     case "portal":
-      scrollToSection("contacto");
+      go(ctx, "/lab", "portal");
       return;
   }
 }

@@ -2,9 +2,9 @@ import type { Dictionary } from "@/lib/i18n/dictionaries/es";
 
 export const en: Dictionary = {
   meta: {
-    title: "IA-ZR | Engineering, AI & Business Automation",
+    title: "IA-ZR — Intelligent Digital Solutions | Engineering, AI and management",
     description:
-      "IA-ZR (IAZR tech) designs and builds WhatsApp AI agents, booking, CRM, n8n automation and ERP integrations for businesses and companies in the US and LATAM.",
+      "IA-ZR (IAZR tech): software engineering, artificial intelligence, data, cybersecurity, consulting and project formulation for companies, institutions and professionals in Colombia, the US and Latin America. Published reference prices.",
     aboutTitle: "Founder",
     aboutDescription:
       "Career, education and certifications of Iván Andrés Zúñiga Romo, founder of IA-ZR: systems engineer, MBA and AI specialist.",
@@ -377,19 +377,20 @@ export const en: Dictionary = {
   },
   chat: {
     title: "Ask our AI assistant",
-    description: "It answers in real time about both services, timelines and technology, with IA-ZR's own information.",
+    description: "It answers in real time about the nine service lines, reference prices, IA-ZR Control and our method.",
     knowsTitle: "It can answer about",
-    knows: ["What each service includes and who it is for", "Timelines, how we work and next steps", "Technology and the nine systems in production"],
+    knows: ["What each service includes and its reference price", "Timelines, method and next steps", "IA-ZR Control and the projects in production"],
     human: "Rather talk to a person?",
     humanCta: "Message us on WhatsApp",
     capabilities: ["Two-way voice", "Actions on the page", "Real-time answers"],
     actions: {
       booking: "Opened the diagnosis booking",
-      roi: "Took you to the ROI calculator",
-      roiPrefilled: "Prefilled the calculator with your figures",
-      case: "Showed you the production case",
-      flow: "Took you to the vision scanner",
-      portal: "Took you to the biometric portal",
+      roi: "Took you to the Lab's ROI calculator",
+      quote: "Took you to the Lab's quote builder",
+      roiPrefilled: "Prefilled the Lab's calculator with your figures",
+      case: "Took you to the project sheet",
+      flow: "Took you to the Lab's vision scanner",
+      portal: "Took you to the biometric sign-in demo",
     },
     voice: {
       mic: "Speak into the microphone",
@@ -407,12 +408,12 @@ export const en: Dictionary = {
       },
     },
     loading: "Loading assistant",
-    intro: "Ask about the IA-ZR Control ecosystem, a custom automation or a project's timeline.",
+    intro: "Ask about a service, its reference price, IA-ZR Control or how to start a project.",
     suggestions: [
-      "What does the IA-ZR Control Ecosystem include?",
+      "How much does a WhatsApp AI agent cost?",
+      "What does IA-ZR Control include?",
       "Calculate my ROI with 60 messages a day and 20 hours a week",
-      "Show me the Zolaris case",
-      "I want to book a diagnosis",
+      "I want to request a diagnosis",
     ],
     placeholder: "Type your question…",
     inputLabel: "Message for the IA-ZR assistant",

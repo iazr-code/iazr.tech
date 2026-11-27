@@ -124,20 +124,20 @@ export function NfcCard({ t }: { t: T }) {
                 <div className="min-w-0 text-left">
                   <span className="nfc-chip" aria-hidden="true" />
                   <p className="mt-3 text-base font-medium leading-tight text-[var(--c-ivory)]">{t.front}</p>
-                  <p className="mt-1 font-mono text-[13px] text-[#c9d3ec]">iazr.tech</p>
+                  <p className="mt-1 font-mono text-[13px] text-[#b3aa96]">iazr.tech</p>
                 </div>
                 <svg viewBox={`0 0 ${QR.size} ${QR.size}`} className="nfc-qr" role="img" aria-label={t.qrLabel} shapeRendering="crispEdges">
                   <rect width={QR.size} height={QR.size} fill="#ffffff" />
-                  <path d={QR.d} fill="#062b8a" />
+                  <path d={QR.d} fill="#151515" />
                 </svg>
               </div>
             </div>
             <div className="nfc-face nfc-face--back">
               <svg viewBox="0 0 320 200" className="absolute inset-0 size-full" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map((i) => (
-                  <rect key={i} x={40 + i * 9} y={22 + i * 8} width={240 - i * 18} height={118 - i * 16} rx={14 - i * 2} fill="none" stroke="#062b8a" strokeOpacity={0.28} strokeWidth="2" />
+                  <rect key={i} x={40 + i * 9} y={22 + i * 8} width={240 - i * 18} height={118 - i * 16} rx={14 - i * 2} fill="none" stroke="#151515" strokeOpacity={0.28} strokeWidth="2" />
                 ))}
-                <rect x="140" y="69" width="40" height="24" rx="4" fill="#062b8a" fillOpacity="0.85" />
+                <rect x="140" y="69" width="40" height="24" rx="4" fill="#151515" fillOpacity="0.85" />
               </svg>
               <p className="relative mt-auto text-left text-[14px] font-medium text-[var(--c-cobalt)]">{t.back}</p>
             </div>
