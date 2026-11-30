@@ -2,7 +2,8 @@ import type { Locale } from "@/lib/i18n/config";
 import type { BusinessUnitId, LocalizedString, PricingUnit, ProjectShowcaseItem, ProjectStatus, SectorId, ServiceSheet } from "@/lib/types/iazr";
 import { units } from "@/lib/data/units";
 import { services } from "@/lib/data/servicesCatalog";
-import { commercialPackages } from "@/lib/data/pricingCatalog";
+import { commercialPackages, tariffLines, unitStartingPrice } from "@/lib/data/pricingCatalog";
+import { unitHighlights } from "@/lib/data/content";
 import { SECTORS } from "@/lib/data/projectsCatalog";
 
 /**
@@ -26,6 +27,11 @@ export type ProjectView = {
   isReal: boolean;
   cover: string;
   coverAlt: string;
+  /** Quick view: the solution in one paragraph, the result line, the stack and the year. */
+  summary: string;
+  result: string;
+  tech: string[];
+  year: string;
 };
 export type Option = { value: string; label: string };
 export type OptionGroup = { label: string; options: Option[] };
@@ -78,7 +84,69 @@ export function projectView(p: ProjectShowcaseItem, locale: Locale): ProjectView
     isReal: p.isRealClientProject,
     cover: p.coverImage,
     coverAlt: p.coverAlt[locale],
+    summary: p.solution[locale],
+    result: p.resultsSummary[locale],
+    tech: p.technologies.slice(0, 5),
+    year: p.year,
   };
+}
+
+export type UnitMatrixView = {
+  id: BusinessUnitId;
+  code: string;
+  icon: string;
+  name: string;
+  short: string;
+  line: string;
+  href: string;
+  count: number;
+  fromCop: number;
+  fromUnit: PricingUnit;
+  featured: Array<{ id: string; name: string; href: string; cop: number; unit: PricingUnit }>;
+};
+
+/** The home's nine-unit matrix: short copy, entry price and three key services per unit. */
+export function unitMatrixViews(locale: Locale): UnitMatrixView[] {
+  return units.map((u) => {
+    const h = unitHighlights[u.id];
+    const from = unitStartingPrice(u.id);
+    return {
+      id: u.id,
+      code: u.code,
+      icon: u.icon,
+      name: u.name[locale],
+      short: h.short[locale],
+      line: h.line[locale],
+      href: `/${locale}/servicios/${u.slug}`,
+      count: services.filter((s) => s.unitId === u.id).length,
+      fromCop: from?.fromCop ?? 0,
+      fromUnit: from?.unit ?? "Cotización personalizada",
+      featured: h.featured
+        .map((id) => services.find((s) => s.id === id))
+        .filter((s): s is ServiceSheet => Boolean(s))
+        .map((s) => ({ id: s.id, name: s.name[locale], href: `/${locale}/servicios/${s.unitId}/${s.slug}`, cop: s.startingPriceCop, unit: s.pricingUnit })),
+    };
+  });
+}
+
+export type QuickQuoteUnit = { id: BusinessUnitId; code: string; short: string; options: Array<{ id: string; label: string; cop: number }> };
+
+/**
+ * The quick quote's three scopes per unit: the cheapest, middle and most
+ * complete project-priced lines of that unit's price list (hourly, per-unit
+ * and monthly lines are left to the full quote builder).
+ */
+export function quickQuoteUnits(locale: Locale): QuickQuoteUnit[] {
+  return units.map((u) => {
+    const lines = tariffLines.filter((t) => t.unitIds.includes(u.id) && t.unit === "Por proyecto").sort((a, b) => a.fromCop - b.fromCop);
+    const pick = lines.length >= 3 ? [lines[0], lines[Math.floor((lines.length - 1) / 2)], lines[lines.length - 1]] : lines;
+    return {
+      id: u.id,
+      code: u.code,
+      short: unitHighlights[u.id].short[locale],
+      options: pick.map((t) => ({ id: t.id, label: t.service[locale], cop: t.fromCop })),
+    };
+  });
 }
 
 export const sectorOptions = (ids: SectorId[], locale: Locale): Option[] => ids.map((id) => ({ value: id, label: SECTORS[id][locale] }));

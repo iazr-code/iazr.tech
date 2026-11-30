@@ -194,7 +194,7 @@ Every section declares its ground class; the shared rule in `app/globals.css` tu
 | `g-engine` | #1F1F1F | #EEE3CC | #B3AA96 | #00C2B5 |
 | `g-deep` (footer) | #101010 | #EEE3CC | #B3AA96 | #00C2B5 |
 
-Home order: hero night → authority ivory → needs white → units ivory → IA-ZR Control night → client paths white → projects ivory → Lab night → method white → pricing ivory → founder poster → FAQ + diagnosis white → footer deep. Inner pages open with a night header (breadcrumbs, eyebrow, h1, lead) and then alternate light grounds with at most one dark band. The cases viewer section stays transparent so the WebGL canvas shows through.
+Home order (visual first): hero night with the "explore live" bar → live studio engine → nine-unit matrix ivory → projects white → interactive method ivory → packages night → founder poster → FAQ + diagnosis CTA white → footer deep. Inner pages open with a night header (breadcrumbs, eyebrow, h1, lead) and then alternate light grounds with at most one dark band. The cases viewer section stays transparent so the WebGL canvas shows through.
 
 ## Typography
 
@@ -229,7 +229,14 @@ Big numbers (hero KPI, prices) use proportional figures; table columns use tabul
 - **Pricing:** packages (the featured one inverts its ground), monthly plans, and the 41-line tariff table with a sticky head.
 - **Forms:** 48px fields on paper, 8px radius, turquoise focus outline, brick error text under the field, radio "choice" pills, consent checkbox, hidden honeypot.
 - **FAQ:** native `details` rows ruled by hairlines; the chevron turns 90°.
-- **Floating assistant:** a piano pill button with a turquoise ring at the bottom right (icon only on phones) opens a dark chat panel; Escape closes it and returns focus.
+- **Floating assistant:** a piano pill button with a turquoise ring at the bottom right (icon only on phones) opens a dark chat panel; Escape closes it and returns focus. If its code cannot load, the panel shows a recovery message (reload or retry, plus WhatsApp and email), never a crashed page.
+- **Explore-live bar (hero):** a turquoise live dot, one 34px chip per studio demo and the command palette chip; chips scroll horizontally on phones.
+- **Live studio:** five tab buttons (56px, icon + label, turquoise underline when active) over one surface panel that mounts only the selected demo, with its honest status pill.
+- **Unit matrix:** paper tiles with a piano icon tile, the unit code, a 120×48 schematic (ink lines, one accent, CSS motion that stops under reduced motion), a short name, one line and the entry price; the chosen unit opens a Negro Piano quick-view panel (sticky on desktop, inline under the tile on phones).
+- **Method timeline:** five numbered steps on a hairline track filled in turquoise up to the active phase; the panel swaps a phase schematic, one sentence and the deliverable.
+- **Project quick view:** a native modal dialog with the cover, status, summary, result or expected impact, stack and links to the sheet and the 3D viewer.
+- **Certifications ribbon:** filter chips per issuer over a horizontally scrolling row of marfil cards with verify links.
+- **Social tiles:** inline SVG glyphs in a 36px circle (marfil on piano on light grounds, inverted on dark).
 
 ## Data visualisation
 

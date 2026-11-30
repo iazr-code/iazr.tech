@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 /**
@@ -11,6 +11,7 @@ import Image from "next/image";
  */
 export function SpotlightPortrait({ src, alt, hint }: { src: string; alt: string; hint: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -74,11 +75,20 @@ export function SpotlightPortrait({ src, alt, hint }: { src: string; alt: string
     };
   }, []);
 
+  // If the photo cannot load (offline, a server restart), show the initials on piano, never an empty black disc.
+  if (failed) {
+    return (
+      <div className="spotlight spotlight--fallback" role="img" aria-label={alt}>
+        <span>IZ</span>
+      </div>
+    );
+  }
+
   return (
     <div ref={ref} className="spotlight" title={hint}>
-      <Image src={src} alt={alt} fill sizes="(max-width: 640px) 72vw, 380px" quality={90} className="spotlight__base" />
+      <Image src={src} alt={alt} fill sizes="(max-width: 640px) 72vw, 380px" quality={90} className="spotlight__base" onError={() => setFailed(true)} />
       <span className="spotlight__tint" aria-hidden="true" />
-      <Image src={src} alt="" aria-hidden="true" fill sizes="(max-width: 640px) 72vw, 380px" quality={90} className="spotlight__colour" />
+      <Image src={src} alt="" aria-hidden="true" fill sizes="(max-width: 640px) 72vw, 380px" quality={90} className="spotlight__colour" onError={() => setFailed(true)} />
       <span className="spotlight__halo" aria-hidden="true" />
     </div>
   );

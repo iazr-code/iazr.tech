@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/data/site";
 import { Footer } from "@/components/footer";
 import { PageHeader } from "@/components/site/blocks";
 import { Diagnosis } from "@/components/site/diagnosis";
-import { BrandIcon } from "@/components/home/brand-icon";
+import { SocialTile, type SocialName } from "@/components/site/social-tile";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -29,9 +29,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
   const t = getSiteCopy(locale);
   const es = locale === "es";
-  const channels = [
+  const channels: Array<{ id: SocialName; label: string; meta: string; href: string }> = [
     { id: "whatsapp", label: "WhatsApp", meta: siteConfig.author.whatsappDisplay, href: siteConfig.socials.whatsapp },
-    { id: "gmail", label: es ? "Correo" : "Email", meta: siteConfig.author.email, href: siteConfig.socials.email },
+    { id: "email", label: es ? "Correo" : "Email", meta: siteConfig.author.email, href: siteConfig.socials.email },
     { id: "linkedin", label: "LinkedIn", meta: "/in/iazr96", href: siteConfig.socials.linkedin },
     { id: "instagram", label: "Instagram", meta: "@iazr.tech", href: siteConfig.socials.instagram },
   ];
@@ -46,7 +46,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               {channels.map((c) => (
                 <li key={c.id}>
                   <a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="channel-pill">
-                    <BrandIcon name={c.id} className="!size-9 !rounded-full" />
+                    <SocialTile name={c.id} />
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold leading-tight">{c.label}</span>
                       <span className="block truncate text-[13px] text-muted-foreground">{c.meta}</span>

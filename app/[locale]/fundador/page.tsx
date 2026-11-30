@@ -17,7 +17,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Footer } from "@/components/footer";
 import { Breadcrumbs, StatusPill } from "@/components/site/blocks";
 import { ProjectCard } from "@/components/site/project-showcase";
-import { BrandIcon } from "@/components/home/brand-icon";
+import { SocialTile, type SocialName } from "@/components/site/social-tile";
 import { CV_URL, PORTRAIT_SRC } from "@/components/home/founder";
 
 export const dynamicParams = false;
@@ -46,11 +46,11 @@ export default async function FounderPage({ params }: { params: Promise<{ locale
   const degrees = education.filter((e) => e.id === "ing-sistemas" || e.id === "magister-administracion");
   const specializations = education.filter((e) => e.id === "alta-gerencia" || e.id === "unir-ia");
   const real = projectsCatalog.filter((p) => p.isRealClientProject).slice(0, 6);
-  const links = [
+  const links: Array<{ id: SocialName; label: string; meta: string; href: string }> = [
     { id: "linkedin", label: "LinkedIn", meta: "/in/iazr96", href: siteConfig.socials.linkedin },
     { id: "github", label: "GitHub", meta: "/andreszuniga96", href: siteConfig.socials.github },
     { id: "instagram", label: "Instagram", meta: "@iazr.tech", href: siteConfig.socials.instagram },
-    { id: "gmail", label: locale === "es" ? "Correo" : "Email", meta: siteConfig.author.email, href: siteConfig.socials.email },
+    { id: "email", label: locale === "es" ? "Correo" : "Email", meta: siteConfig.author.email, href: siteConfig.socials.email },
     { id: "whatsapp", label: "WhatsApp", meta: siteConfig.author.whatsappDisplay, href: siteConfig.socials.whatsapp },
   ];
 
@@ -271,7 +271,7 @@ export default async function FounderPage({ params }: { params: Promise<{ locale
               {links.map((l) => (
                 <li key={l.id}>
                   <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="channel-pill">
-                    <BrandIcon name={l.id} className="!size-9 !rounded-full" />
+                    <SocialTile name={l.id} />
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold leading-tight">{l.label}</span>
                       <span className="block truncate text-[13px] text-muted-foreground">{l.meta}</span>

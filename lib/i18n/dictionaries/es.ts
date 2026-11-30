@@ -365,7 +365,7 @@ export const es = {
     nameLabel: "Iván Andrés Zúñiga Romo, fundador de IA-ZR",
     role: "Director Tecnológico, Arquitecto IA & Fundador",
     summary:
-      "Hablas directamente con quien diseña y construye tu sistema. Ingeniero de Sistemas y Telecomunicaciones, MBA (Mención de Honor), Especialista en Alta Gerencia e IA (UNIR). +7 años en producción, +500 talentos formados y {certs} certificaciones internacionales.",
+      "Hablas directamente con quien diseña y construye tu sistema: ingeniero, MBA con mención de honor, {certs} certificaciones internacionales y +500 talentos formados.",
     ctaCollab: "Colaborar / Agendar",
     revealHint: "Pasa el cursor o toca el retrato para verlo a color",
     channelsLabel: "Canales directos del fundador",
@@ -373,6 +373,8 @@ export const es = {
     certsLabel: "{certs} Certificaciones",
     certsMeta: "Verificables en Coursera, Huawei, Google y Microsoft",
     rolesTitle: "Cargos recientes",
+    certsTitle: "Certificaciones verificables",
+    certsAll: "Todas",
     portraitAlt: "Iván Andrés Zúñiga Romo, fundador de IA-ZR",
     ctaCv: "Descargar CV",
     ctaAbout: "Ver trayectoria completa",

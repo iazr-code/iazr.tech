@@ -193,7 +193,7 @@ export function BiDashboard({ locale }: { locale: Locale }) {
                     >
                       <span
                         className="block w-full max-w-[24px] rounded-t-[4px] transition-colors"
-                        style={{ height: `${(m.sales / top) * 100}%`, background: hover === i ? "color-mix(in oklab, var(--c-turquesa-ink) 70%, var(--c-turquesa))" : "var(--c-turquesa-ink)" }}
+                        style={{ height: `${(m.sales / top) * 100}%`, background: hover === i ? "color-mix(in oklab, var(--accent-text) 72%, var(--foreground))" : "var(--accent-text)" }}
                       />
                     </button>
                   </div>
@@ -218,7 +218,7 @@ export function BiDashboard({ locale }: { locale: Locale }) {
                     <span className="font-semibold tabular-nums">{money(c.sales)}</span>
                   </div>
                   <div className="mt-1.5 h-3 rounded-r-[4px] bg-transparent" aria-hidden="true">
-                    <div className="h-full rounded-r-[4px] bg-[var(--c-turquesa-ink)]" style={{ width: `${(c.sales / chMax) * 100}%` }} />
+                    <div className="h-full rounded-r-[4px] bg-[var(--accent-text)]" style={{ width: `${(c.sales / chMax) * 100}%` }} />
                   </div>
                 </li>
               ))}

@@ -20,7 +20,7 @@ import {
 
 import { siteConfig } from "@/lib/data/site";
 import { openBooking } from "@/lib/booking-store";
-import { emit, PAGE_EVENTS, type PageEvent } from "@/lib/events";
+import { emit, on, PAGE_EVENTS, type PageEvent } from "@/lib/events";
 import { defaultLocale, isLocale, localizedPath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
@@ -205,7 +205,12 @@ export function CommandButton({ label }: { label: string }) {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // Other parts of the page (the hero's "explore live" bar) can open the palette too.
+    const off = on(PAGE_EVENTS.palette, () => setOpen(true));
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      off();
+    };
   }, []);
 
   return (

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
@@ -14,6 +13,7 @@ import { projectView } from "@/lib/data/views";
 import { Footer } from "@/components/footer";
 import { CheckList, PageHeader, StatusPill } from "@/components/site/blocks";
 import { ProjectCard } from "@/components/site/project-showcase";
+import { SafeImage } from "@/components/site/safe-image";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         <div className="wrap grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="project-hero-image">
-              <Image src={p.coverImage} alt={p.coverAlt[locale]} fill sizes="(max-width: 1024px) 100vw, 720px" className="object-cover object-top" priority unoptimized={p.coverImage.endsWith(".svg")} />
+              <SafeImage src={p.coverImage} alt={p.coverAlt[locale]} fallbackLabel={p.name[locale]} fill sizes="(max-width: 1024px) 100vw, 720px" className="object-cover object-top" priority unoptimized={p.coverImage.endsWith(".svg")} />
             </div>
             <p className="mt-4 rounded-[var(--r-md)] border border-border p-4 text-[14px] text-muted-foreground">
               {p.isRealClientProject ? pg.projectRealNote : pg.projectDemoNote}

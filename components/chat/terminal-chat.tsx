@@ -1,5 +1,6 @@
 "use client";
 
+import "@/lib/zod-browser";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useChat } from "@ai-sdk/react";
@@ -15,6 +16,7 @@ import { runAction } from "@/lib/agent/run";
 import { on, PAGE_EVENTS } from "@/lib/events";
 import { telemetryStore } from "@/lib/telemetry-store";
 import { useVoice } from "@/components/chat/use-voice";
+import { plainText } from "@/lib/ai/plain-text";
 import { VoiceWave } from "@/components/chat/voice-wave";
 
 /**
@@ -170,7 +172,7 @@ export function TerminalChat({ dict, locale, listenOnMount = false }: { dict: Di
     if (before === "streaming" && status === "ready") {
       const last = messages[messages.length - 1];
       if (last?.role === "assistant") {
-        speak(last.parts.filter((part) => part.type === "text").map((part) => part.text).join(""));
+        speak(plainText(last.parts.filter((part) => part.type === "text").map((part) => part.text).join("")));
       }
     }
   }, [status, messages, speak]);
@@ -285,7 +287,7 @@ export function TerminalChat({ dict, locale, listenOnMount = false }: { dict: Di
                   key={message.id}
                   className="max-w-[88%] self-start whitespace-pre-wrap rounded-[14px] rounded-tl-[4px] bg-background px-3.5 py-2.5"
                 >
-                  {text}
+                  {plainText(text)}
                   {isLoading && message.id === messages[messages.length - 1]?.id ? (
                     <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse rounded-sm bg-current align-[-2px]" aria-hidden="true" />
                   ) : null}

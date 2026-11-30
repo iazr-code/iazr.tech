@@ -1,49 +1,41 @@
 import Link from "next/link";
-import { ArrowUpRight, Award } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 
-import { certificationCount, experience } from "@/lib/data/experience";
+import { certificationCount, certifications } from "@/lib/data/experience";
 import { siteConfig } from "@/lib/data/site";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { localize } from "@/lib/i18n/localized";
-import { BookingButton } from "@/components/booking/booking-button";
-import { BrandIcon } from "@/components/home/brand-icon";
 import { SpotlightPortrait } from "@/components/home/spotlight-portrait";
+import { CertRibbon, type CertGroup } from "@/components/home/cert-ribbon";
+import { SocialTile, type SocialName } from "@/components/site/social-tile";
 
 export const CV_URL = "https://drive.google.com/file/d/1uXSsTCNRBIJW5D3zHWLMhyqlnwWQ69sp/view?usp=sharing";
 /** The founder portrait (from imgact.jpeg, cropped to its circle; the original is kept in public/images). */
 export const PORTRAIT_SRC = "/images/ivan-zuniga.webp";
 
 /**
- * The founder as an interactive editorial poster on soft sand: the name set
- * across the top (IVÁN in outline, ZÚÑIGA solid), the spotlight portrait
- * overlapping its base, the role and the actions on the left, the direct
- * channels as stacked pills on the right, and a band with the three recent roles.
+ * The founder as an editorial poster on soft sand: the name set across the
+ * top (IVÁN in outline, ZÚÑIGA solid), the spotlight portrait over its base,
+ * a three-line bio with the CTAs, the direct channels drawn as inline SVG,
+ * and a filterable ribbon of verifiable certifications.
  */
 export function Founder({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.founder;
-  const roles = experience.slice(0, 3);
   const certs = String(certificationCount);
-  const channels = [
-    { id: "linkedin", icon: <BrandIcon name="linkedin" className="!size-9 !rounded-full" />, label: "LinkedIn", meta: "/in/iazr96", href: siteConfig.socials.linkedin, external: true },
-    { id: "github", icon: <BrandIcon name="github" className="!size-9 !rounded-full" />, label: "GitHub", meta: t.githubMeta, href: siteConfig.socials.github, external: true },
-    { id: "instagram", icon: <BrandIcon name="instagram" className="!size-9 !rounded-full" />, label: "Instagram", meta: "@iazr.tech", href: siteConfig.socials.instagram, external: true },
-    {
-      id: "certs",
-      icon: (
-        <span className="ic-tile !size-9 !rounded-full text-[var(--c-cobalt)]">
-          <Award className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
-        </span>
-      ),
-      label: t.certsLabel.replace("{certs}", certs),
-      meta: t.certsMeta,
-      href: `/${locale}/fundador#certificaciones`,
-      external: false,
-    },
+  const channels: Array<{ id: SocialName; label: string; meta: string; href: string }> = [
+    { id: "linkedin", label: "LinkedIn", meta: "/in/iazr96", href: siteConfig.socials.linkedin },
+    { id: "github", label: "GitHub", meta: t.githubMeta, href: siteConfig.socials.github },
+    { id: "instagram", label: "Instagram", meta: "@iazr.tech", href: siteConfig.socials.instagram },
   ];
+  const groups: CertGroup[] = certifications.map((g) => ({
+    id: g.id,
+    vendor: g.vendor,
+    credentials: g.credentials.map((c) => ({ name: c.name, issuer: c.issuer, date: c.date ? localize(c.date, locale) : undefined, verifyUrl: c.verifyUrl })),
+  }));
 
   return (
-    <section id="fundador" data-world-section="founder" className="section g-poster">
+    <section id="fundador" data-world-section="founder" className="section g-poster !min-h-0">
       <div className="wrap">
         <div className="poster">
           <h2 className="poster__name" aria-label={t.nameLabel}>
@@ -55,14 +47,15 @@ export function Founder({ dict, locale }: { dict: Dictionary; locale: Locale }) 
 
           <div className="poster__grid">
             <div className="poster__left">
-              <p className="text-[clamp(20px,0.6vw+16px,24px)] font-semibold leading-snug tracking-[-0.02em] text-[var(--c-cobalt)]">{t.role}</p>
-              <p className="mt-4 max-w-[46ch] text-[var(--c-slate-ink)]">{t.summary.replace("{certs}", certs)}</p>
+              <p className="text-[clamp(20px,0.6vw+16px,24px)] font-semibold leading-snug tracking-[-0.02em] text-[var(--c-piano)]">{t.role}</p>
+              <p className="mt-4 max-w-[46ch] text-[var(--c-muted-light)]">{t.summary.replace("{certs}", certs)}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <BookingButton source="founder" className="pill pill--solid">
-                  {t.ctaCollab}
+                <Link href={`/${locale}/fundador`} className="pill pill--solid">
+                  {t.ctaAbout}
                   <ArrowUpRight className="size-4" aria-hidden="true" />
-                </BookingButton>
+                </Link>
                 <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="pill">
+                  <Download className="size-4" aria-hidden="true" />
                   {t.ctaCv}
                 </a>
               </div>
@@ -73,51 +66,22 @@ export function Founder({ dict, locale }: { dict: Dictionary; locale: Locale }) 
             </div>
 
             <nav className="poster__right" aria-label={t.channelsLabel}>
-              {channels.map((c) =>
-                c.external ? (
-                  <a key={c.id} href={c.href} target="_blank" rel="noopener noreferrer" className="channel-pill">
-                    {c.icon}
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-semibold leading-tight">{c.label}</span>
-                      <span className="block truncate text-[13px] text-[var(--c-slate-ink)]">{c.meta}</span>
-                    </span>
-                    <ArrowUpRight className="channel-pill__arrow size-4" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <Link key={c.id} href={c.href} className="channel-pill">
-                    {c.icon}
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-semibold leading-tight">{c.label}</span>
-                      <span className="block truncate text-[13px] text-[var(--c-slate-ink)]">{c.meta}</span>
-                    </span>
-                    <ArrowUpRight className="channel-pill__arrow size-4" aria-hidden="true" />
-                  </Link>
-                )
-              )}
+              {channels.map((c) => (
+                <a key={c.id} href={c.href} target="_blank" rel="noopener noreferrer" className="channel-pill">
+                  <SocialTile name={c.id} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold leading-tight">{c.label}</span>
+                    <span className="block truncate text-[13px] text-[var(--c-muted-light)]">{c.meta}</span>
+                  </span>
+                  <ArrowUpRight className="channel-pill__arrow size-4" aria-hidden="true" />
+                </a>
+              ))}
             </nav>
           </div>
         </div>
 
         <div className="mt-14 max-lg:mt-10">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h3 className="t-label text-[var(--c-cobalt)]">{t.rolesTitle}</h3>
-            <Link href={`/${locale}/fundador`} className="link text-[var(--c-cobalt)]">
-              {t.ctaAbout}
-              <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                <path className="m-arrow__stem" d="M1 6h8" />
-                <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-              </svg>
-            </Link>
-          </div>
-          <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {roles.map((r) => (
-              <li key={r.id} className="role-card">
-                <p className="text-[13px] font-medium text-[var(--c-slate-ink)]">{localize(r.period, locale)}</p>
-                <p className="mt-2 font-semibold leading-snug text-[var(--c-cobalt)]">{localize(r.role, locale)}</p>
-                <p className="mt-1 text-[14px] text-[var(--c-slate-ink)]">{r.org}</p>
-              </li>
-            ))}
-          </ul>
+          <CertRibbon groups={groups} labels={{ title: t.certsTitle, all: t.certsAll, verify: locale === "es" ? "Verificar" : "Verify" }} />
         </div>
       </div>
     </section>

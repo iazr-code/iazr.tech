@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 import { on, PAGE_EVENTS } from "@/lib/events";
 import { scrollToSection } from "@/lib/agent/run";
 import { BrandIcon } from "@/components/home/brand-icon";
+import { ChunkBoundary } from "@/components/site/chunk-boundary";
+import { ReloadNotice } from "@/components/site/reload-notice";
 
 type Flow = Dictionary["flow"];
 
@@ -149,7 +151,11 @@ export function FlowSection({ t }: { t: Flow }) {
           </div>
         </div>
       </div>
-      {scanner ? <ScannerDialog t={t.scanner} onClose={() => setScanner(false)} /> : null}
+      {scanner ? (
+        <ChunkBoundary fallback={(error) => <ReloadNotice error={error} onClose={() => setScanner(false)} />}>
+          <ScannerDialog t={t.scanner} onClose={() => setScanner(false)} />
+        </ChunkBoundary>
+      ) : null}
     </section>
   );
 }

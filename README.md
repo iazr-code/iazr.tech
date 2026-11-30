@@ -34,7 +34,7 @@ Data lives in `lib/data/` (`units.ts`, `servicesCatalog.ts`, `pricingCatalog.ts`
 
 | Route | Content |
 | --- | --- |
-| `/[locale]` | Home: hero, credentials, needs, nine units, IA-ZR Control, client paths, projects, Lab, method, pricing, founder, FAQ and diagnosis form |
+| `/[locale]` | Home, visual first: 3D hero with an "explore live" bar, the live studio (3D NFC card, IA-ZR Control agent, security radar, BI dashboard, quick quote), the nine-unit matrix with quick view, projects with quick view, the interactive method, packages, founder with certifications, FAQ and the diagnosis CTA |
 | `/[locale]/servicios`, `/servicios/[unidad]`, `/servicios/[unidad]/[slug]` | Searchable catalogue, the nine unit pages and the 190 service sheets |
 | `/[locale]/soluciones`, `/soluciones/iazr-control` | Solutions by client type; the flagship product with plans, requirements and the portal architecture |
 | `/[locale]/proyectos`, `/proyectos/[slug]` | Filterable portfolio (unit, sector, real or reference) with the WebGL viewer of the real projects; one sheet per case |

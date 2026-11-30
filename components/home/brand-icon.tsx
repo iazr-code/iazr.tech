@@ -53,8 +53,8 @@ export function BrandIcon({ name, className, decorative = true }: { name: string
   }
   return (
     <span className={cn("ic-tile", WIDE.has(name) && "ic-tile--wide", className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- tiny local SVG logos, no optimisation needed */}
-      <img src={`/icons/${name}.svg`} alt={decorative ? "" : (NAMES[name] ?? name)} width={22} height={22} loading="lazy" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny local SVG logos (eager: they sit in first-screen windows and weigh a few KB) */}
+      <img src={`/icons/${name}.svg`} alt={decorative ? "" : (NAMES[name] ?? name)} width={22} height={22} loading="eager" decoding="async" />
     </span>
   );
 }

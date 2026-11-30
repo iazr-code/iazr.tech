@@ -1,18 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import type { ProjectView } from "@/lib/data/views";
 import { cn } from "@/lib/utils";
+import { SafeImage } from "@/components/site/safe-image";
 
 /** A project card from its light view: cover, status, unit codes, name, sector and skill. */
 export function ProjectTile({ view, cta }: { view: ProjectView; cta: string }) {
   return (
     <Link href={view.href} className="project-card lift">
       <span className="project-card__cover">
-        <Image
+        <SafeImage
           src={view.cover}
           alt={view.coverAlt}
+          fallbackLabel={view.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
           className="object-cover object-top"

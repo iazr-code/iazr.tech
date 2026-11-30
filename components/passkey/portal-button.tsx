@@ -8,6 +8,8 @@ import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { cn } from "@/lib/utils";
 import { on, PAGE_EVENTS } from "@/lib/events";
 import { scrollToSection } from "@/lib/agent/run";
+import { ChunkBoundary } from "@/components/site/chunk-boundary";
+import { ReloadNotice } from "@/components/site/reload-notice";
 
 // WebAuthn code loads only when the visitor opens the portal.
 const PasskeyDialog = dynamic(() => import("@/components/passkey/passkey-dialog").then((m) => m.PasskeyDialog), { ssr: false });
@@ -43,7 +45,11 @@ export function PortalButton({
         {variant === "button" ? <Fingerprint className="size-4" aria-hidden="true" /> : null}
         {t.open}
       </button>
-      {open ? <PasskeyDialog t={t} onClose={() => setOpen(false)} /> : null}
+      {open ? (
+        <ChunkBoundary fallback={(error) => <ReloadNotice error={error} onClose={() => setOpen(false)} />}>
+          <PasskeyDialog t={t} onClose={() => setOpen(false)} />
+        </ChunkBoundary>
+      ) : null}
     </>
   );
 }

@@ -363,7 +363,7 @@ export const en: Dictionary = {
     nameLabel: "Iván Andrés Zúñiga Romo, founder of IA-ZR",
     role: "Chief Technology Officer, AI Architect & Founder",
     summary:
-      "You talk directly to the person who designs and builds your system. Systems and Telecommunications Engineer, MBA (with honours), Specialist in Senior Management and AI (UNIR). 7+ years in production, 500+ people trained and {certs} international certifications.",
+      "You talk directly to the person who designs and builds your system: engineer, MBA with honours, {certs} international certifications and 500+ people trained.",
     ctaCollab: "Collaborate / Book",
     revealHint: "Hover or tap the portrait to see it in colour",
     channelsLabel: "The founder's direct channels",
@@ -371,6 +371,8 @@ export const en: Dictionary = {
     certsLabel: "{certs} Certifications",
     certsMeta: "Verifiable on Coursera, Huawei, Google and Microsoft",
     rolesTitle: "Recent roles",
+    certsTitle: "Verifiable certifications",
+    certsAll: "All",
     portraitAlt: "Iván Andrés Zúñiga Romo, founder of IA-ZR",
     ctaCv: "Download the CV",
     ctaAbout: "See the full career",

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { Nfc, Smartphone, X } from "lucide-react";
 
 import type { Locale } from "@/lib/i18n/config";
 import { siteConfig } from "@/lib/data/site";
@@ -16,7 +17,13 @@ const NfcViewer = dynamic(() => import("@/components/lab/nfc-viewer"), { ssr: fa
 const T = {
   es: {
     finish: "Acabado de referencia",
-    finishes: { piano: "Negro Piano mate", marfil: "Marfil", turquesa: "Turquesa", metal: "Metal cepillado" } as Record<Finish, string>,
+    finishes: { piano: "Negro Piano", marfil: "Marfil Antiguo", turquesa: "Turquesa Surf", metal: "Metal cepillado" } as Record<Finish, string>,
+    scan: "Simular escaneo",
+    detected: "Toque NFC detectado",
+    destinations: { whatsapp: "WhatsApp con el agente de IA", agenda: "Agenda de citas", review: "Reseña en Google" },
+    opens: "El teléfono abre:",
+    scanNote: "Simulación: en la tarjeta real el destino se programa en el chip y en el QR.",
+    close: "Cerrar",
     name: "Nombre en la tarjeta",
     company: "Empresa o cargo",
     hint: "Acerca tu teléfono",
@@ -31,7 +38,13 @@ const T = {
   },
   en: {
     finish: "Reference finish",
-    finishes: { piano: "Matte Piano Black", marfil: "Ivory", turquesa: "Turquoise", metal: "Brushed metal" } as Record<Finish, string>,
+    finishes: { piano: "Piano Black", marfil: "Antique Ivory", turquesa: "Surf Turquoise", metal: "Brushed metal" } as Record<Finish, string>,
+    scan: "Simulate a tap",
+    detected: "NFC tap detected",
+    destinations: { whatsapp: "WhatsApp with the AI agent", agenda: "Appointment booking", review: "Google review" },
+    opens: "The phone opens:",
+    scanNote: "Simulation: on the real card the destination is programmed in the chip and the QR.",
+    close: "Close",
     name: "Name on the card",
     company: "Company or role",
     hint: "Tap your phone",
@@ -54,6 +67,7 @@ export function NfcLab({ locale, cardCop, kitCop }: { locale: Locale; cardCop: n
   const [company, setCompany] = useState("");
   const [failed, setFailed] = useState(false);
   const [near, setNear] = useState(false);
+  const [scan, setScan] = useState<null | "whatsapp" | "agenda" | "review">(null);
   const stage = useRef<HTMLDivElement>(null);
 
   // Mount the 3D scene only when the stage approaches the viewport.
@@ -81,12 +95,39 @@ export function NfcLab({ locale, cardCop, kitCop }: { locale: Locale; cardCop: n
             <NfcViewer finish={finish} name={name} company={company} qrText={siteConfig.socials.whatsapp} hint={t.hint} label={t.label} ph={t.ph} />
           </WorldErrorBoundary>
         ) : null}
+        {scan ? (
+          <div className="nfc-scan" role="status">
+            <span className="nfc-scan__ripple" aria-hidden="true" />
+            <div className="nfc-scan__card">
+              <p className="flex items-center gap-2 text-[13px] font-medium text-[var(--c-turquesa)]">
+                <Smartphone className="size-4" aria-hidden="true" />
+                {t.detected}
+              </p>
+              <p className="mt-1 text-[14px] text-[var(--c-muted-dark)]">{t.opens}</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {(Object.keys(t.destinations) as Array<keyof typeof t.destinations>).map((d) => (
+                  <button key={d} type="button" aria-pressed={scan === d} onClick={() => setScan(d)} className="nfc-scan__dest">
+                    {t.destinations[d]}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 text-[12px] text-[var(--c-muted-dark)]">{t.scanNote}</p>
+              <button type="button" className="nfc-scan__close" onClick={() => setScan(null)} aria-label={t.close}>
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        ) : null}
+        <button type="button" className="nfc-scan__trigger" onClick={() => setScan("whatsapp")}>
+          <Nfc className="size-4" aria-hidden="true" />
+          {t.scan}
+        </button>
       </div>
       <div className="lg:col-span-5">
         <fieldset>
           <legend className="font-medium">{t.finish}</legend>
           <div className="mt-3 flex flex-wrap gap-2">
-            {(Object.keys(t.finishes) as Finish[]).map((f) => (
+            {(["piano", "marfil", "turquesa"] as Finish[]).map((f) => (
               <label key={f} className="choice">
                 <input type="radio" name="nfc-finish" checked={finish === f} onChange={() => setFinish(f)} />
                 <span>{t.finishes[f]}</span>

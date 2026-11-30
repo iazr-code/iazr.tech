@@ -339,3 +339,52 @@ export const allies = L(
   "Cuando el alcance lo requiere, IA-ZR articula aliados especializados (diseño gráfico, asesoría legal, fabricación de dispositivos NFC e infraestructura) bajo la coordinación del fundador. Cada aliado se informa en la propuesta.",
   "When the scope requires it, IA-ZR brings in specialised partners (graphic design, legal advice, NFC device manufacturing and infrastructure) under the founder's coordination. Every partner is named in the proposal."
 );
+
+/** The home matrix: a short name, one line (at most 14 words) and three key services per unit. */
+export const unitHighlights: Record<BusinessUnitId, { short: LocalizedString; line: LocalizedString; featured: [string, string, string] }> = {
+  "ia-automatizacion": {
+    short: L("IA y automatización", "AI and automation"),
+    line: L("Agentes de WhatsApp, RAG documental y flujos autónomos conectados a tu operación.", "WhatsApp agents, document RAG and autonomous workflows wired into your operation."),
+    featured: ["ia-automatizacion/agentes-ia-whatsapp", "ia-automatizacion/sistemas-rag", "ia-automatizacion/automatizacion-procesos-ia"],
+  },
+  "desarrollo-software": {
+    short: L("Software a la medida", "Custom software"),
+    line: L("Sitios, plataformas, CRM e integraciones construidos para crecer con tu negocio.", "Websites, platforms, CRM and integrations built to grow with your business."),
+    featured: ["desarrollo-software/sitios-web-corporativos", "desarrollo-software/crm-personalizado", "desarrollo-software/integraciones-sistemas"],
+  },
+  "analitica-datos-bi": {
+    short: L("Datos y BI", "Data and BI"),
+    line: L("Tableros Power BI, modelos de datos y ETL para decidir con evidencia.", "Power BI dashboards, data models and ETL to decide with evidence."),
+    featured: ["analitica-datos-bi/power-bi", "analitica-datos-bi/tableros-ejecutivos", "analitica-datos-bi/procesos-etl-elt"],
+  },
+  ciberseguridad: {
+    short: L("Ciberseguridad", "Cybersecurity"),
+    line: L("Diagnóstico, controles, copias de seguridad y cultura para proteger tu información.", "Diagnosis, controls, backups and culture to protect your information."),
+    featured: ["ciberseguridad/diagnostico-inicial-seguridad", "ciberseguridad/estrategia-copias-seguridad", "ciberseguridad/concienciacion-personal"],
+  },
+  "cloud-infraestructura-iot": {
+    short: L("Nube, infraestructura e IoT", "Cloud, infrastructure and IoT"),
+    line: L("Despliegues en la nube, CI/CD, respaldos y soluciones NFC conectadas.", "Cloud deployments, CI/CD, backups and connected NFC solutions."),
+    featured: ["cloud-infraestructura-iot/despliegue-aplicaciones", "cloud-infraestructura-iot/soluciones-nfc", "cloud-infraestructura-iot/migraciones"],
+  },
+  "presencia-digital-crecimiento": {
+    short: L("Presencia digital", "Digital presence"),
+    line: L("SEO, analítica y conversión para que te encuentren y te elijan.", "SEO, analytics and conversion so people find you and choose you."),
+    featured: ["presencia-digital-crecimiento/seo-local", "presencia-digital-crecimiento/optimizacion-conversiones", "presencia-digital-crecimiento/google-business-profile"],
+  },
+  "consultoria-empresarial": {
+    short: L("Consultoría empresarial", "Business consulting"),
+    line: L("Procesos, estrategia e indicadores para transformar la organización con método.", "Processes, strategy and indicators to transform the organisation with method."),
+    featured: ["consultoria-empresarial/diagnostico-empresarial", "consultoria-empresarial/gestion-por-procesos", "consultoria-empresarial/transformacion-digital"],
+  },
+  "formulacion-gestion-proyectos": {
+    short: L("Formulación de proyectos", "Project formulation"),
+    line: L("MGA, marco lógico, proyectos CTeI y dirección con seguimiento verificable.", "MGA, logical framework, STI projects and management with verifiable tracking."),
+    featured: ["formulacion-gestion-proyectos/metodologia-mga", "formulacion-gestion-proyectos/proyectos-ctei", "formulacion-gestion-proyectos/direccion-proyectos"],
+  },
+  "formacion-mentorias-academia": {
+    short: L("Formación y mentorías", "Training and mentoring"),
+    line: L("Talleres, mentorías y acompañamiento académico que dejan capacidad instalada.", "Workshops, mentoring and academic support that leave lasting capability."),
+    featured: ["formacion-mentorias-academia/talleres-especializados", "formacion-mentorias-academia/capacitacion-empresarial", "formacion-mentorias-academia/mentoria-power-bi"],
+  },
+};

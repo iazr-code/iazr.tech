@@ -22,7 +22,8 @@ export function ProjectShowcase({
   limit?: number;
   initialUnit?: BusinessUnitId | "all";
 }) {
-  const t = getSiteCopy(locale).common;
+  const copy = getSiteCopy(locale);
+  const t = copy.common;
   return (
     <ProjectShowcaseClient
       projects={projects.map((p) => projectView(p, locale))}
@@ -40,6 +41,12 @@ export function ProjectShowcase({
         noResults: t.noResults,
         viewAll: t.viewAll,
         viewProject: t.viewProject,
+        quickView: t.quickView,
+        close: t.close,
+        viewer3d: t.viewer3d,
+        resultReal: copy.pages.projectResults,
+        resultDemo: copy.pages.projectExpected,
+        technologies: t.technologies,
       }}
       allHref={`/${locale}/proyectos`}
       limit={limit}

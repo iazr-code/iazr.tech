@@ -10,6 +10,7 @@ export const PAGE_EVENTS = {
   scanner: "iazr:scanner",
   voice: "iazr:voice",
   portal: "iazr:portal",
+  palette: "iazr:palette",
 } as const;
 
 export type PageEvent = (typeof PAGE_EVENTS)[keyof typeof PAGE_EVENTS];

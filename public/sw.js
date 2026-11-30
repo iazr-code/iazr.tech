@@ -5,7 +5,8 @@
  *   the installed app still opens offline on pages already visited.
  * - API calls (/api/*) and other origins are never touched.
  */
-const VERSION = "iazr-v1";
+// Bumped whenever cached assets change meaning (new palette, new icons): activate() clears older caches.
+const VERSION = "iazr-v2";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const PRECACHE = ["/es", "/en"];
