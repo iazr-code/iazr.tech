@@ -4,13 +4,8 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
 import { fibonacciSphere } from "@/lib/world/neural";
-import type { StudioTab } from "@/lib/studio-store";
 import { OpsWindow } from "@/components/home/ops-window";
 import { TelemetryBar } from "@/components/home/telemetry-bar";
-import { ExploreBar } from "@/components/home/explore-bar";
-
-// The studio's demos in tab order (kept here: a server component can't read constants from a client module).
-const STUDIO_IDS: StudioTab[] = ["nfc", "agent", "security", "bi", "quote"];
 
 /** Static stand-in for the neural core (no WebGL, reduced motion): the same lattice, flattened. */
 function NeuralFallback() {
@@ -62,14 +57,6 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             {t.nav.explore}
           </Link>
         </div>
-        <div className="enter mt-6 w-full" style={{ "--d": "200ms" } as React.CSSProperties}>
-          <ExploreBar
-            label={t.home.exploreLabel}
-            commands={t.home.exploreCommands}
-            tabs={STUDIO_IDS.map((id) => ({ id, label: t.home.studioTabs[id].label }))}
-          />
-        </div>
-
         <div
           className="enter lit-frame relative mt-8 w-full min-h-[240px] flex-1 overflow-hidden max-sm:mt-6 max-sm:h-[340px] max-sm:flex-none"
           style={{

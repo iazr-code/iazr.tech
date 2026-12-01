@@ -5,6 +5,7 @@ import { services } from "@/lib/data/servicesCatalog";
 import { commercialPackages, tariffLines, unitStartingPrice } from "@/lib/data/pricingCatalog";
 import { unitHighlights } from "@/lib/data/content";
 import { SECTORS } from "@/lib/data/projectsCatalog";
+import { cityBusinesses, type CityBusinessId, type EffectVariant, type SolutionEffect } from "@/lib/data/city";
 
 /**
  * Light, localised shapes for client components. They are built on the server
@@ -160,4 +161,49 @@ export function serviceOptionGroups(locale: Locale): OptionGroup[] {
       options: services.filter((s) => s.unitId === u.id).map((s) => ({ value: s.id, label: s.name[locale] })),
     })),
   ];
+}
+
+export type CitySolutionView = {
+  id: string;
+  label: string;
+  serviceId: string;
+  unitId: BusinessUnitId;
+  href: string;
+  /** "Desde" price of the service sheet; null for a custom quote. */
+  priceCop: number | null;
+  monthly: boolean;
+  /** Prefilled WhatsApp message. */
+  brief: string;
+  effect: SolutionEffect;
+  variant?: EffectVariant;
+};
+
+export type CityBusinessView = { id: CityBusinessId; name: string; solutions: CitySolutionView[] };
+
+/** The hero city's businesses with each solution priced and linked from its service sheet. */
+export function cityView(locale: Locale): CityBusinessView[] {
+  return cityBusinesses.map((b) => ({
+    id: b.id,
+    name: b.name[locale],
+    solutions: b.solutions.map((s) => {
+      const service = services.find((x) => x.id === s.serviceId);
+      if (!service) throw new Error(`cityView: unknown service ${s.serviceId}`);
+      const label = s.label[locale];
+      return {
+        id: s.id,
+        label,
+        serviceId: s.serviceId,
+        unitId: service.unitId,
+        href: `/${locale}/servicios/${s.serviceId}`,
+        priceCop: service.tariffId === null ? null : service.startingPriceCop,
+        monthly: service.pricingUnit === "Por mes",
+        brief:
+          locale === "es"
+            ? `Hola IA-ZR, en la ciudad vi «${label}» para ${b.as.es}. Quiero saber cómo aplicarlo en mi negocio.`
+            : `Hi IA-ZR, in the city I saw "${label}" for ${b.as.en}. I'd like to know how to apply it to my business.`,
+        effect: s.effect,
+        variant: s.variant,
+      };
+    }),
+  }));
 }

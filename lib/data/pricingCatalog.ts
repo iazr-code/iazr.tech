@@ -22,7 +22,7 @@ export const tariffLines: TariffLine[] = [
   { id: "diagnostico", service: { es: "Diagnóstico tecnológico o empresarial", en: "Technology or business diagnosis" }, fromCop: 850000, unit: "Por proyecto", unitIds: U("consultoria-empresarial", "ia-automatizacion", "desarrollo-software") },
   { id: "hoja-ruta", service: { es: "Hoja de ruta de transformación digital", en: "Digital transformation roadmap" }, fromCop: 1800000, unit: "Por proyecto", unitIds: U("consultoria-empresarial") },
   { id: "mapeo-procesos", service: { es: "Mapeo y optimización de procesos", en: "Process mapping and optimisation" }, fromCop: 1200000, unit: "Por proyecto", unitIds: U("consultoria-empresarial") },
-  { id: "landing", service: { es: "Landing page", en: "Landing page" }, fromCop: 950000, unit: "Por proyecto", unitIds: U("desarrollo-software", "presencia-digital-crecimiento") },
+  { id: "landing", service: { es: "Landing page", en: "Landing page" }, fromCop: 500000, unit: "Por proyecto", unitIds: U("desarrollo-software", "presencia-digital-crecimiento") },
   { id: "sitio-corporativo", service: { es: "Sitio web corporativo", en: "Corporate website" }, fromCop: 1800000, unit: "Por proyecto", unitIds: U("desarrollo-software") },
   { id: "catalogo-digital", service: { es: "Catálogo digital", en: "Digital catalogue" }, fromCop: 2400000, unit: "Por proyecto", unitIds: U("desarrollo-software") },
   { id: "tienda-virtual", service: { es: "Tienda virtual", en: "Online store" }, fromCop: 3800000, unit: "Por proyecto", unitIds: U("desarrollo-software") },
