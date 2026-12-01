@@ -66,3 +66,5 @@ export const chatLimiter = createRateLimiter({ limit: 20, windowMs: TEN_MINUTES 
 export const contactLimiter = createRateLimiter({ limit: 3, windowMs: TEN_MINUTES });
 /** Intentos brutos del formulario (válidos o no): freno anti-spam más laxo. */
 export const contactAttemptLimiter = createRateLimiter({ limit: 20, windowMs: TEN_MINUTES });
+/** CSP violation reports: a page with a real problem sends a few; more is noise or abuse. */
+export const cspReportLimiter = createRateLimiter({ limit: 30, windowMs: TEN_MINUTES });

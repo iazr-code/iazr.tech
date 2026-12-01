@@ -26,6 +26,13 @@ const originOf = (u?: string) => {
     return null;
   }
 };
+// The site's own origin, resolved like siteConfig.url: CORS answers with it instead of Vercel's default wildcard.
+const siteOrigin =
+  originOf(process.env.NEXT_PUBLIC_SITE_URL) ??
+  originOf(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined) ??
+  "https://iazr.tech";
+// Images other origins may embed (share cards, mail clients, link previews); everything else stays same-origin.
+const publicImageSources = ["/images/:path*", "/icons/:path*", "/proyectos/:path*", "/textures/:path*", "/:locale/opengraph-image", "/:locale/twitter-image"];
 // Third-party origins the pages talk to, derived from their env vars so the policy follows the configuration.
 const posthogHost = originOf(process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com");
 const posthogAssets = posthogHost?.replace(/^https:\/\/(us|eu)\.i\./, "https://$1-assets.i.") ?? null;
@@ -55,6 +62,9 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   ...(isProd ? ["upgrade-insecure-requests"] : []),
+  // Violations reach /api/csp-report (report-uri for older browsers, report-to for the Reporting API).
+  "report-uri /api/csp-report",
+  "report-to csp-endpoint",
 ].join("; ");
 
 const nextConfig: NextConfig = {
@@ -90,13 +100,18 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          {
-            key: "Permissions-Policy",
-            value:
-              "camera=(self), microphone=(self), publickey-credentials-get=(self), publickey-credentials-create=(self), geolocation=(), payment=(), usb=()",
-          },
+          // Passkeys need no entry: publickey-credentials-get/create already default to self.
+          { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()" },
+          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+          { key: "Access-Control-Allow-Origin", value: siteOrigin },
+          { key: "Reporting-Endpoints", value: 'csp-endpoint="/api/csp-report"' },
         ],
       },
+      // Later rules override the same key: public images may be embedded by other origins.
+      ...publicImageSources.map((source) => ({
+        source,
+        headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }],
+      })),
       {
         source: "/sw.js",
         headers: [
