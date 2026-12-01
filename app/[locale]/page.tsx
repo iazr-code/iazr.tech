@@ -65,7 +65,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <JsonLd data={buildJsonLdGraph(locale)} />
       <FaqJsonLd items={homeFaqs} locale={locale} />
-      <Hero dict={dict} locale={locale} />
+      <Hero locale={locale} />
 
       <section id="estudio" className="section g-engine !min-h-0 scroll-mt-[var(--nav)]">
         <div className="wrap">

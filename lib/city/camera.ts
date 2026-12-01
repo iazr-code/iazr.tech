@@ -51,8 +51,9 @@ export function cameraBasis(position: Vec3, target: Vec3): { right: Vec3; up: Ve
 /** The whole city. Portrait screens turn the plate a little less and look down a little more. */
 export function overviewPose(aspect: number, plateHalf: number): Pose {
   const portrait = aspect < 1;
-  const target: Vec3 = [0, 0.4, portrait ? 0.6 : 0];
-  const distance = fitDistance(plateHalf * (portrait ? 1.16 : 1.26), CITY_FOV, aspect);
+  // Landscape: the target slides toward the camera so the plate sits higher, clear of the chips.
+  const target: Vec3 = portrait ? [1.3, 0.4, 2.4] : [1.1, 0.4, 1.1];
+  const distance = fitDistance(plateHalf * (portrait ? 1.06 : 1.26), CITY_FOV, aspect);
   return { position: orbit(target, distance, portrait ? 38 : 45, portrait ? 54 : 47), target };
 }
 
@@ -62,7 +63,8 @@ export function focusPose(lot: Lot, aspect: number, layout: FocusLayout): Pose {
   const radius = Math.max(lot.w, lot.d, lot.height) * 0.75 + 2.4;
   const position = orbit(base, fitDistance(radius, CITY_FOV, aspect), 42, 34);
   const { right, up } = cameraBasis(position, base);
-  const shift = radius * 0.5;
+  // The bottom sheet covers more of the frame than the side card, so the business climbs higher.
+  const shift = radius * (layout === "sheet" ? 0.85 : 0.5);
   const offset: Vec3 = layout === "side" ? [right[0] * shift, right[1] * shift, right[2] * shift] : [-up[0] * shift, -up[1] * shift, -up[2] * shift];
   return {
     position: [position[0] + offset[0], position[1] + offset[1], position[2] + offset[2]],

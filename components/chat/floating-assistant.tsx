@@ -115,6 +115,8 @@ export function FloatingAssistant({ dicts, labels }: { dicts: Record<Locale, Cha
       }),
     []
   );
+  // The city's drone (and any page part) can open the panel.
+  useEffect(() => on(PAGE_EVENTS.assistant, () => setOpen(true)), []);
   // Old links and the PWA shortcut (#asistente) open the panel.
   useEffect(() => {
     if (window.location.hash === "#asistente") setOpen(true);

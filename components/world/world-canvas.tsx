@@ -7,6 +7,7 @@ import { PerformanceMonitor } from "@react-three/drei";
 import { TIER_SETTINGS, stepTier } from "@/lib/world/quality";
 import { getTier, setTier, useTier } from "@/lib/world/tier-store";
 import { frameState, readFrames, scissorBox, visibleFrame } from "@/lib/world/frames";
+import { framePortals } from "@/lib/world/frame-portals";
 import { WorldErrorBoundary } from "@/components/world/error-boundary";
 import { WorldScenes } from "@/components/world/world-scenes";
 
@@ -98,7 +99,20 @@ function FrameRenderer() {
       const ground = f.el.dataset.worldClear;
       if (ground) gl.setClearColor(ground, 1);
       else gl.setClearColor(0x000000, 0);
-      gl.render(scene, camera);
+      const portal = framePortals.get(f.el.dataset.worldFrame ?? "");
+      if (portal) {
+        // A frame with its own scene and camera: the viewport covers the whole
+        // frame (scrolling never squashes the picture) and the scissor clips it
+        // to the part on screen.
+        gl.setViewport(f.rect.x, size.height - (f.rect.y + f.rect.h), f.rect.w, f.rect.h);
+        const toneMapping = gl.toneMapping;
+        if (portal.toneMapping !== undefined) gl.toneMapping = portal.toneMapping;
+        gl.render(portal.scene, portal.camera);
+        gl.toneMapping = toneMapping;
+        gl.setViewport(0, 0, size.width, size.height);
+      } else {
+        gl.render(scene, camera);
+      }
     }
     gl.setClearColor(0x000000, 0);
     gl.setScissorTest(false);
