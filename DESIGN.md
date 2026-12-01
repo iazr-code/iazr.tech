@@ -194,7 +194,7 @@ Every section declares its ground class; the shared rule in `app/globals.css` tu
 | `g-engine` | #1F1F1F | #EEE3CC | #B3AA96 | #00C2B5 |
 | `g-deep` (footer) | #101010 | #EEE3CC | #B3AA96 | #00C2B5 |
 
-Home order (visual first): hero night with the "explore live" bar → live studio engine → nine-unit matrix ivory → projects white → interactive method ivory → packages night → founder poster → FAQ + diagnosis CTA white → footer deep. Inner pages open with a night header (breadcrumbs, eyebrow, h1, lead) and then alternate light grounds with at most one dark band. The cases viewer section stays transparent so the WebGL canvas shows through.
+Home order (visual first): hero night with the living MiPyme city → live studio engine → nine-unit matrix ivory → projects white → interactive method ivory → packages night → founder poster → FAQ + diagnosis CTA white → footer deep. Inner pages open with a night header (breadcrumbs, eyebrow, h1, lead) and then alternate light grounds with at most one dark band. The cases viewer section stays transparent so the WebGL canvas shows through.
 
 ## Typography
 
@@ -253,7 +253,11 @@ Big numbers (hero KPI, prices) use proportional figures; table columns use tabul
 
 ## WebGL frames
 
-One transparent fixed canvas draws only inside `[data-world-frame]` elements, each with its own scissor box and optional opaque clear colour (`data-world-clear`). The hero is a dark frame with the neural core in marfil and turquoise that fades out over its lower part; the cases viewer on `/proyectos` shows the nine real projects as curved planes. Under reduced motion, save-data or no WebGL, the static screenshot shows in the same frame.
+One transparent fixed canvas draws only inside `[data-world-frame]` elements, each with its own scissor box and optional opaque clear colour (`data-world-clear`). A frame can register a portal (its own scene and camera); the renderer then draws that scene with the viewport set to the whole frame and the scissor to its visible part. The cases viewer on `/proyectos` shows the nine real projects as curved planes. Under reduced motion, save-data or no WebGL, a static image shows in the same frame.
+
+## The hero city
+
+The hero is a dark frame; the words sit in their own column (left on desktop, above on phones) and never over the city. The city is a maqueta on the piano table: marfil buildings and lots, a darker marfil street plate, graphite figurines, motos and cars, cream trees. Each of the five MiPymes has a trade silhouette (striped awning, terrace with umbrellas, clinic floors with a cross, sawtooth workshop, office tower with fins); the IA-ZR building carries a billboard that cycles the nine real projects and the agent drone circles it. Turquoise means digital only: when a business opens, its windows light up and its three solutions appear as effects (a screen, a map pin or review stars, a chart, QR or sensor pulses, chat bubbles, a shield of lines, data pulses to a cloud or along a flow, an annex rising), staggered as the camera arrives. The camera is a perspective lens (30°) with a slow idle drift and a damped flight to the business, which it shifts left of a side card or above a bottom sheet. Pins are dark pills with a hairline stem; chips are 42px pills on a fade at the bottom of the frame (left-aligned on wide frames); the panel is a marfil card (side) or sheet (phone) with label, "desde" price, a turquoise "Lo quiero" (WhatsApp with the brief) and "Ver ficha". The city lights up as businesses are transformed; at five of five a card offers the diagnosis. A pitch ball can be kicked.
 
 ## Motion
 

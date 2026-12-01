@@ -62,7 +62,8 @@ function useAppear(group: React.RefObject<Group | null>, age: React.RefObject<nu
     if (!g) return;
     const p = clamp01(age.current / duration);
     g.visible = age.current > 0;
-    g.scale.setScalar(Math.max(0.0001, easeOutBack(p)));
+    // Effects grow from 55 %, never from nothing.
+    g.scale.setScalar(0.55 + 0.45 * easeOutBack(p));
   });
 }
 
@@ -284,7 +285,7 @@ function PinFx({ position, variant, delay }: { position: V3; variant?: EffectVar
         m.quaternion.copy(camera.quaternion);
         const on = a * 1.4 > i + 0.5;
         const p = clamp01(a * 2 - i * 0.4);
-        m.scale.setScalar(Math.max(0.0001, easeOutBack(p)));
+        m.scale.setScalar(p <= 0 ? 0.0001 : 0.4 + 0.6 * easeOutBack(p));
         materials.stars[i].opacity = on ? 1 : 0.35;
         materials.stars[i].color.set(on ? CITY.turquoise : CITY.cream);
       });

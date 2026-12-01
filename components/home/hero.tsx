@@ -13,7 +13,7 @@ import { CityHud } from "@/components/home/city-hud";
  * error); lazy loading keeps it off the network everywhere else.
  */
 function CityPoster() {
-  const common = { alt: "", sizes: "(min-width: 1024px) 56vw, 100vw", quality: 70 };
+  const common = { alt: "", sizes: "(min-width: 1024px) 56vw, 100vw" };
   const {
     props: { srcSet: desktop },
   } = getImageProps({ ...common, src: "/images/ciudad-escritorio.jpg", width: 1602, height: 1656 });
@@ -24,7 +24,6 @@ function CityPoster() {
     <picture>
       <source media="(min-width: 1024px)" srcSet={desktop} />
       <source srcSet={phone} />
-      {/* eslint-disable-next-line @next/next/no-img-element -- art direction needs <picture>; getImageProps supplies the optimised sources */}
       <img {...img} alt="" loading="lazy" decoding="async" className="city-poster__img" />
     </picture>
   );

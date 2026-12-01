@@ -134,7 +134,8 @@ export function CityHud({ locale, businesses, copy, whatsapp }: { locale: Locale
   }, [goals]);
 
   const open = (id: CityBusinessId, from: HTMLElement | null) => {
-    opener.current = from;
+    // Pins are hidden from assistive tech, so focus comes back to the business's chip instead.
+    opener.current = from?.closest(".city-pins") ? (root.current?.querySelector<HTMLElement>(`.city-chip[data-id="${id}"]`) ?? null) : from;
     openCityBusiness(id);
   };
   const pinRef = (id: string) => (el: HTMLElement | null) => {
@@ -250,6 +251,7 @@ export function CityHud({ locale, businesses, copy, whatsapp }: { locale: Locale
               <button
                 key={b.id}
                 type="button"
+                data-id={b.id}
                 className={cn("city-chip", focused === b.id && "city-chip--on", transformed.includes(b.id) && "city-chip--done")}
                 aria-pressed={focused === b.id}
                 aria-label={fill(copy.open, { name: b.name })}

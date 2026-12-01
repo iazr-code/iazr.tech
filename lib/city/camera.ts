@@ -52,7 +52,7 @@ export function cameraBasis(position: Vec3, target: Vec3): { right: Vec3; up: Ve
 export function overviewPose(aspect: number, plateHalf: number): Pose {
   const portrait = aspect < 1;
   // Landscape: the target slides toward the camera so the plate sits higher, clear of the chips.
-  const target: Vec3 = portrait ? [1.3, 0.4, 2.4] : [1.1, 0.4, 1.1];
+  const target: Vec3 = portrait ? [1.6, 0.4, 3.0] : [1.1, 0.4, 1.1];
   const distance = fitDistance(plateHalf * (portrait ? 1.06 : 1.26), CITY_FOV, aspect);
   return { position: orbit(target, distance, portrait ? 38 : 45, portrait ? 54 : 47), target };
 }

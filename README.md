@@ -34,7 +34,7 @@ Data lives in `lib/data/` (`units.ts`, `servicesCatalog.ts`, `pricingCatalog.ts`
 
 | Route | Content |
 | --- | --- |
-| `/[locale]` | Home, visual first: 3D hero with an "explore live" bar, the live studio (3D NFC card, IA-ZR Control agent, security radar, BI dashboard, quick quote), the nine-unit matrix with quick view, projects with quick view, the interactive method, packages, founder with certifications, FAQ and the diagnosis CTA |
+| `/[locale]` | Home, visual first: the living MiPyme city in the hero (tap a tienda, restaurante, clínica, taller or oficina and watch three IA-ZR solutions transform it, each with its "desde" price and a WhatsApp button), the live studio (3D NFC card, IA-ZR Control agent, security radar, BI dashboard, quick quote), the nine-unit matrix with quick view, projects with quick view, the interactive method, packages, founder with certifications, FAQ and the diagnosis CTA |
 | `/[locale]/servicios`, `/servicios/[unidad]`, `/servicios/[unidad]/[slug]` | Searchable catalogue, the nine unit pages and the 190 service sheets |
 | `/[locale]/soluciones`, `/soluciones/iazr-control` | Solutions by client type; the flagship product with plans, requirements and the portal architecture |
 | `/[locale]/proyectos`, `/proyectos/[slug]` | Filterable portfolio (unit, sector, real or reference) with the WebGL viewer of the real projects; one sheet per case |
@@ -44,6 +44,7 @@ Data lives in `lib/data/` (`units.ts`, `servicesCatalog.ts`, `pricingCatalog.ts`
 | `/api/chat`, `/api/chat/model` | Sales assistant (Groq, streamed) and the active model |
 | `/api/security-check` | Public security-header check, anti-SSRF |
 | `/api/sandbox`, `/api/health` | Architecture sandbox and measured latency |
+| `/api/csp-report` | Receives Content-Security-Policy violation reports (legacy and Reporting API), logs one line each |
 
 `/[locale]/about` redirects to `/fundador` and `/[locale]/recursos` to `/lab`. The build prerenders 496 static pages.
 
@@ -63,7 +64,7 @@ Data lives in `lib/data/` (`units.ts`, `servicesCatalog.ts`, `pricingCatalog.ts`
 | Passkey sign-in | Working demo | A real WebAuthn ceremony on the device (local), plus the client-portal architecture (concept) |
 | Business assessments | Working demo | Digital maturity, AI readiness, basic security and analytics, scored 0-100 with advice |
 
-The floating assistant (every page) answers from the catalogue and can take the visitor to the ROI calculator, the quote builder, a project sheet, the scanner or the passkey demo. `Ctrl+K` / `⌘K` opens the command palette.
+The floating assistant (every page) answers from the catalogue and can take the visitor to the ROI calculator, the quote builder, a project sheet, the scanner, the passkey demo or, when they say what business they have ("tengo un restaurante"), to that business in the hero city. `Ctrl+K` / `⌘K` opens the command palette.
 
 ## Stack
 
@@ -116,8 +117,8 @@ npm run dev          # http://localhost:3000 → /es or /en
 
 ## Security
 
-- Headers (`next.config.ts`): Content-Security-Policy (self plus the PostHog and booking origins in use; `'unsafe-inline'` scripts remain because static pages cannot carry nonces), Strict-Transport-Security, Cross-Origin-Opener-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and a Permissions-Policy that allows camera, microphone and passkeys for this origin only.
-- Zod validation and per-IP rate limits: `/api/chat` 20 / 10 min · `/api/sandbox` 30 / 10 min · `/api/security-check` 10 / 10 min · diagnosis form 20 attempts and 3 valid submissions / 10 min, plus a honeypot. The store is in memory per instance (best effort on serverless).
+- Headers (`next.config.ts`): Content-Security-Policy (self plus the PostHog and booking origins in use; `'unsafe-inline'` scripts remain because static pages cannot carry nonces) reporting to `/api/csp-report`, Strict-Transport-Security, Cross-Origin-Opener-Policy, Cross-Origin-Resource-Policy (same-origin; cross-origin for public images and share cards), Access-Control-Allow-Origin set to the site origin, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and a Permissions-Policy that allows camera and microphone for this origin only (passkeys need no entry: their default is self).
+- Zod validation and per-IP rate limits: `/api/chat` 20 / 10 min · `/api/sandbox` 30 / 10 min · `/api/security-check` 10 / 10 min · `/api/csp-report` 30 / 10 min (16 KB cap) · diagnosis form 20 attempts and 3 valid submissions / 10 min, plus a honeypot. The store is in memory per instance (best effort on serverless).
 - `/api/security-check` accepts public http(s) targets on ports 80/443 only, requires every DNS answer to be public, pins the socket to the validated address, revalidates each redirect (max 3), reads headers only and times out after 6 s.
 - Keys and credentials live only in server environment variables.
 
