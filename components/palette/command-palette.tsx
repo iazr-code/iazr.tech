@@ -205,7 +205,7 @@ export function CommandButton({ label }: { label: string }) {
       }
     };
     window.addEventListener("keydown", onKey);
-    // Other parts of the page (the hero's "explore live" bar) can open the palette too.
+    // Other parts of the page can open the palette too (PAGE_EVENTS.palette).
     const off = on(PAGE_EVENTS.palette, () => setOpen(true));
     return () => {
       window.removeEventListener("keydown", onKey);

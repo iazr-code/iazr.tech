@@ -11,7 +11,7 @@ export const studioStore = createStore<{ tab: StudioTab }>({ tab: "nfc" });
 
 export const isStudioTab = (v: string): v is StudioTab => (STUDIO_TABS as readonly string[]).includes(v);
 
-/** Selects a demo and brings the studio into view (the hero's "explore live" bar uses it). */
+/** Selects a demo and brings the studio into view. */
 export function openStudio(tab: StudioTab): void {
   studioStore.set({ tab });
   scrollToSection("estudio");

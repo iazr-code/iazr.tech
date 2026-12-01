@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: "IA-ZR — Intelligent Digital Solutions | Engineering, AI and management",
     description:
-      "IA-ZR (IAZR tech): software engineering, artificial intelligence, data, cybersecurity, consulting and project formulation for companies, institutions and professionals in Colombia, the US and Latin America. Published reference prices.",
+      "IA-ZR (IAZR tech): technology and AI for small businesses and companies in Colombia, the US and Latin America. Websites, WhatsApp AI agents, data, cybersecurity, consulting and projects, with published reference prices.",
     aboutTitle: "Founder",
     aboutDescription:
       "Career, education and certifications of Iván Andrés Zúñiga Romo, founder of IA-ZR: systems engineer, MBA and AI specialist.",

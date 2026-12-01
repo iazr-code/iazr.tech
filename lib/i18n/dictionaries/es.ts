@@ -6,7 +6,7 @@ export const es = {
   meta: {
     title: "IA-ZR — Soluciones Digitales Inteligentes | Ingeniería, IA y gestión",
     description:
-      "IA-ZR (IAZR tech): ingeniería de software, inteligencia artificial, datos, ciberseguridad, consultoría y formulación de proyectos para empresas, instituciones y profesionales en Colombia, EE. UU. y Latinoamérica. Precios de referencia publicados.",
+      "IA-ZR (IAZR tech): tecnología e IA para MiPymes y empresas en Colombia, EE. UU. y Latinoamérica. Páginas web, agentes de IA para WhatsApp, datos, ciberseguridad, consultoría y proyectos, con precios de referencia publicados.",
     aboutTitle: "Fundador",
     aboutDescription:
       "Trayectoria, formación y certificaciones de Iván Andrés Zúñiga Romo, fundador de IA-ZR: ingeniero de sistemas, MBA y especialista en IA.",
