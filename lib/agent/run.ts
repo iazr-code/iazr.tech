@@ -5,6 +5,7 @@ import { openBooking } from "@/lib/booking-store";
 import { setCurrency } from "@/lib/currency-store";
 import { CURRENCY_RANGES, INPUT_RANGES, fitValue } from "@/lib/roi";
 import { roiStore } from "@/lib/roi-store";
+import { openCityBusiness } from "@/lib/city/store";
 import type { AgentAction } from "@/lib/agent/actions";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -64,5 +65,14 @@ export function runAction(action: AgentAction, ctx: ActionContext): void {
     case "portal":
       go(ctx, "/lab", "portal");
       return;
+    case "city": {
+      // On the home the city opens the business at once; elsewhere the home opens it from the hash.
+      const home = `/${ctx.locale}`;
+      if (ctx.pathname === home || ctx.pathname === `${home}/`) {
+        openCityBusiness(action.id);
+        scrollToSection("inicio");
+      } else ctx.push(`${home}#ciudad-${action.id}`);
+      return;
+    }
   }
 }

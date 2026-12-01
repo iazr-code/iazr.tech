@@ -6,7 +6,9 @@
  * receives the action codes so the model can mention what already happened.
  */
 
-export type ActionCode = "booking" | "roi" | "quote" | "case" | "flow" | "portal";
+import type { CityBusinessId } from "@/lib/data/city";
+
+export type ActionCode = "booking" | "roi" | "quote" | "case" | "flow" | "portal" | "city";
 
 export type RoiPrefill = { daily?: number; hours?: number; value?: number; currency?: "USD" | "COP" };
 
@@ -16,9 +18,21 @@ export type AgentAction =
   | { code: "quote" }
   | { code: "case"; id: string }
   | { code: "flow" }
-  | { code: "portal" };
+  | { code: "portal" }
+  | { code: "city"; id: CityBusinessId };
 
-export const ACTION_CODES: readonly ActionCode[] = ["booking", "roi", "quote", "case", "flow", "portal"];
+export const ACTION_CODES: readonly ActionCode[] = ["booking", "roi", "quote", "case", "flow", "portal", "city"];
+
+/** The hero city's businesses, by the words a visitor uses for their own (accent-folded). */
+const CITY: [RegExp, CityBusinessId][] = [
+  [/restaurante|restaurant|cafeteria|\bcafe\b|comidas rapidas|panaderia|bakery|pizzeria/, "restaurante"],
+  [/clinica|consultorio|odontolog|dental|medic|\bips\b|clinic|veterinari/, "clinica"],
+  [/taller|fabrica|planta de|manufactur|workshop|factory|carpinteria/, "taller"],
+  [/oficina|contador|contable|abogad|despacho|agencia|office|accountan|law firm|agency/, "oficina"],
+  [/tienda|minimercado|supermercado|almacen|ferreteria|drogueria|\bshop\b|\bstore\b|boutique/, "tienda"],
+];
+/** Words that make it the visitor's own business ("tengo", "mi", "somos", "I run"…). */
+const OWNS = /\b(tengo|mi|mis|nuestro|nuestra|somos|manejo|administro|soy (?:el |la )?(?:dueno|duena|gerente|propietari\w*)|i have|i own|i run|my|our|we (?:run|own|have|are))\b/;
 
 const CASES: [RegExp, string][] = [
   [/zolaris/, "zolaris"],
@@ -80,6 +94,9 @@ export function detectActions(text: string): AgentAction[] {
   else if (/\bcasos?\b|proyectos?|case stud|portfolio|projects?\b/.test(t) && /\b(ver|muestra|ensena|show|see)\b/.test(t)) actions.push({ code: "case", id: "zolaris" });
   if (/escane|escaner|camara|\bnfc\b|\bqr\b|scanner|camera/.test(t) && /\b(prob|ver|demo|try|show|muestra)/.test(t)) actions.push({ code: "flow" });
   if (/biometr|passkey|huella|face ?id|touch ?id|windows hello|webauthn|portal de clientes|client portal/.test(t)) actions.push({ code: "portal" });
+  // "Tengo un restaurante": fly to that business in the hero city. A business only mentioned opens nothing.
+  const business = OWNS.test(t) ? CITY.find(([re]) => re.test(t)) : undefined;
+  if (business) actions.push({ code: "city", id: business[1] });
   // Booking and a calculation in one message: keep both; never more than three moves at once.
   return actions.slice(0, 3);
 }

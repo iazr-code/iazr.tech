@@ -149,6 +149,7 @@ const ACTION_TEXT: Record<Locale, Record<ActionCode, string>> = {
     case: "la página llevó al visitante a la ficha del proyecto real pedido",
     flow: "la página llevó al visitante al escáner de visión con cámara del Lab",
     portal: "la página llevó al visitante a la demostración de acceso biométrico con passkey del Lab",
+    city: "la página llevó al visitante a la ciudad de la portada y abrió el negocio que dijo tener, con sus tres soluciones y sus precios «desde»",
   },
   en: {
     booking: "the booking panel opened so they can schedule a diagnosis",
@@ -157,6 +158,7 @@ const ACTION_TEXT: Record<Locale, Record<ActionCode, string>> = {
     case: "the page took the visitor to the sheet of the requested real project",
     flow: "the page took the visitor to the Lab's live-camera vision scanner",
     portal: "the page took the visitor to the Lab's biometric passkey sign-in demo",
+    city: "the page took the visitor to the city on the home page and opened the business they said they have, with its three solutions and their 'from' prices",
   },
 };
 

@@ -396,6 +396,7 @@ export const es = {
       case: "Te llevé a la ficha del proyecto",
       flow: "Te llevé al escáner de visión del Lab",
       portal: "Te llevé a la demostración de acceso biométrico",
+      city: "Te llevé a tu negocio en la ciudad",
     },
     voice: {
       mic: "Hablar por micrófono",

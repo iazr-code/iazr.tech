@@ -1,10 +1,34 @@
 import Link from "next/link";
+import { getImageProps } from "next/image";
 
 import type { Locale } from "@/lib/i18n/config";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
 import { cityView } from "@/lib/data/views";
 import { siteConfig } from "@/lib/data/site";
 import { CityHud } from "@/components/home/city-hud";
+
+/**
+ * The city's poster, rendered from the live scene (desktop and phone framings).
+ * It only shows without WebGL (static tier, reduced motion, save-data, a WebGL
+ * error); lazy loading keeps it off the network everywhere else.
+ */
+function CityPoster() {
+  const common = { alt: "", sizes: "(min-width: 1024px) 56vw, 100vw", quality: 70 };
+  const {
+    props: { srcSet: desktop },
+  } = getImageProps({ ...common, src: "/images/ciudad-escritorio.jpg", width: 1602, height: 1656 });
+  const {
+    props: { srcSet: phone, ...img },
+  } = getImageProps({ ...common, src: "/images/ciudad-movil.jpg", width: 782, height: 1184 });
+  return (
+    <picture>
+      <source media="(min-width: 1024px)" srcSet={desktop} />
+      <source srcSet={phone} />
+      {/* eslint-disable-next-line @next/next/no-img-element -- art direction needs <picture>; getImageProps supplies the optimised sources */}
+      <img {...img} alt="" loading="lazy" decoding="async" className="city-poster__img" />
+    </picture>
+  );
+}
 
 /**
  * Section 1: the MiPyme city. The section is the dark "hero" frame (the
@@ -39,7 +63,9 @@ export function Hero({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div className="city-frame enter" data-world-frame="city" data-world-clear="#151515" style={{ "--d": "220ms" } as React.CSSProperties}>
-        <div className="city-poster" aria-hidden="true" />
+        <div className="city-poster" aria-hidden="true">
+          <CityPoster />
+        </div>
         <CityHud locale={locale} businesses={cityView(locale)} copy={t.home.city} whatsapp={siteConfig.socials.whatsapp} />
       </div>
     </section>

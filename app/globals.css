@@ -1001,6 +1001,8 @@ html[data-world="3d"] [data-world-frame="cases"][data-gl-ready] .case-shot { opa
   transition: opacity 700ms var(--ease-out);
 }
 .city-frame[data-live] .city-poster { opacity: 0; }
+.city-poster__img { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+html[data-world="static"] .city-poster__img { display: block; }
 @media (min-width: 1024px) {
   .city-hero { height: 100svh; min-height: 720px; padding-top: 0; }
   .city-hero__grid { -webkit-mask-image: linear-gradient(90deg, #000 16%, transparent 50%); mask-image: linear-gradient(90deg, #000 16%, transparent 50%); }

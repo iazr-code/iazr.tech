@@ -393,6 +393,7 @@ export const en: Dictionary = {
       case: "Took you to the project sheet",
       flow: "Took you to the Lab's vision scanner",
       portal: "Took you to the biometric sign-in demo",
+      city: "Took you to your business in the city",
     },
     voice: {
       mic: "Speak into the microphone",
