@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Bot, MapPin, Play, Search } from "lucide-react";
 
 import type { Locale } from "@/lib/i18n/config";
 import { match, type SearchEntry, type SearchHit } from "@/lib/search/match";
+import { placeList, type ListPlacement } from "@/lib/search/placement";
 import { formatPrice } from "@/lib/data/pricingCatalog";
 import { useCurrency } from "@/lib/currency-store";
 import { openCityBusiness, setCityHighlight } from "@/lib/city/store";
@@ -36,6 +37,38 @@ const loadIndex = (locale: Locale) =>
 const ICON = { city: MapPin, service: Search, demo: Play } as const;
 
 /**
+ * Where the list fits from 640px up. The hero clips its overflow, so a list hanging past the hero's
+ * bottom edge loses its last rows; this picks the side with room. Phones return null and keep the
+ * CSS list: makeRoom lifts the field there instead.
+ */
+const measure = (box: HTMLElement | null): ListPlacement | null => {
+  if (!box || window.innerWidth < 640) return null;
+  const field = box.getBoundingClientRect();
+  let clip: DOMRect | null = null;
+  for (let el = box.parentElement; el && el !== document.body; el = el.parentElement) {
+    if (getComputedStyle(el).overflowY !== "visible") {
+      clip = el.getBoundingClientRect();
+      break;
+    }
+  }
+  const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav")) || 56;
+  return placeList({
+    fieldTop: field.top,
+    fieldBottom: field.bottom,
+    clipTop: clip ? clip.top : -Infinity,
+    clipBottom: clip ? clip.bottom : Infinity,
+    navBottom: nav,
+    viewport: window.innerHeight,
+    // Mirrors .hero-search__list { max-height: min(60vh, 440px) }.
+    tallest: Math.min(window.innerHeight * 0.6, 440),
+  });
+};
+
+/** Keeps the current placement when nothing changed, so scrolling does not re-render the list. */
+const keep = (next: ListPlacement | null) => (prev: ListPlacement | null) =>
+  prev && next && prev.side === next.side && prev.max === next.max ? prev : next;
+
+/**
  * "¿Qué quieres lograr?": a local, instant search over the city solutions, the
  * catalogue and the studio demos. Matching businesses light up in the 3D city
  * while the visitor types; Enter opens the best result; the last option hands
@@ -57,6 +90,7 @@ export function HeroSearch({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [placement, setPlacement] = useState<ListPlacement | null>(null);
 
   const warm = () => {
     if (!index) void loadIndex(locale).then(setIndex);
@@ -144,6 +178,25 @@ export function HeroSearch({
   const showList = open && options > 0;
   const optionId = (i: number) => `${listId}-o${i}`;
 
+  // Placed before paint, so the list never flashes on the wrong side; a scroll or resize places it again.
+  useLayoutEffect(() => {
+    if (!showList) return;
+    const update = () => setPlacement(keep(measure(boxRef.current)));
+    update();
+    let frame = 0;
+    const again = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", again, { passive: true });
+    window.addEventListener("resize", again);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", again);
+      window.removeEventListener("resize", again);
+    };
+  }, [showList]);
+
   return (
     <div className="hero-search">
       <label htmlFor={`${listId}-input`} className="hero-search__label">
@@ -201,6 +254,8 @@ export function HeroSearch({
             role="listbox"
             aria-label={copy.label}
             className="hero-search__list"
+            data-side={placement?.side}
+            style={placement ? { maxHeight: placement.max } : undefined}
           >
             {hits.map((h, i) => {
               const Icon = ICON[h.kind];

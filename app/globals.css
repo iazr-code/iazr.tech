@@ -1153,6 +1153,10 @@ html[data-world="static"] .city-poster__img { display: block; }
   animation: city-card-in 180ms var(--ease-out) both;
 }
 .hero-search__box { position: relative; }
+/* From 640px up the list opens above the field when the hero would cut it below (lib/search/placement.ts). */
+.hero-search__list[data-side="above"] { top: auto; bottom: calc(100% + 8px); }
+/* The list covers the label there; the label's descenders would peek through the 8px gap. */
+.hero-search:has(.hero-search__list[data-side="above"]) .hero-search__label { opacity: 0; }
 .hero-search__opt { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; cursor: pointer; }
 .hero-search__opt[aria-selected="true"] { background: color-mix(in oklab, var(--c-turquesa) 15%, transparent); }
 .hero-search__opt-title { display: block; font-weight: 500; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
