@@ -170,8 +170,11 @@ export function HeroSearch({
       e.preventDefault();
       choose(active);
     } else if (e.key === "Escape") {
-      if (open) setOpen(false);
-      else setQuery("");
+      // Chrome clears a search field on Escape: the first press only closes the list and keeps the words.
+      if (open && options) {
+        e.preventDefault();
+        setOpen(false);
+      } else setQuery("");
     }
   };
 
