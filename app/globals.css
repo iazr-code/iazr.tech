@@ -1198,6 +1198,95 @@ html[data-world="static"] .city-poster__img { display: block; }
   .rw__w { transition: none; }
 }
 
+/* ── Diagnóstico express: six swipeable yes/no cards on the piano table ── */
+.diag { display: flex; flex-direction: column; align-items: center; }
+.diag-deck {
+  --diag-d1: color-mix(in oklab, var(--c-marfil) 70%, var(--c-piano));
+  --diag-d2: color-mix(in oklab, var(--c-marfil) 44%, var(--c-piano));
+  position: relative; width: min(100%, 440px); height: 300px; border-radius: 24px;
+}
+.diag-deck:focus-visible { outline: 2px solid var(--c-turquesa); outline-offset: 6px; border-radius: 24px; }
+.diag-card { position: absolute; inset: 0; border-radius: 24px; background: var(--c-marfil); color: var(--c-piano); transform-origin: 50% 100%; }
+.diag-card--under { transition: transform 240ms var(--ease-out), background-color 240ms var(--ease-out); animation: diag-fade 260ms var(--ease-out); }
+.diag-card--d1 { z-index: 2; transform: translateY(14px) scale(0.95); background: var(--diag-d1); }
+.diag-card--d2 { z-index: 1; transform: translateY(28px) scale(0.9); background: var(--diag-d2); }
+/* While a card is thrown, the one beneath is already rising into its place. */
+.diag-deck[data-leaving] .diag-card--d1 { transform: none; background: var(--c-marfil); }
+.diag-deck[data-leaving] .diag-card--d2 { transform: translateY(14px) scale(0.95); background: var(--diag-d1); }
+.diag-card--top {
+  z-index: 3; padding: 22px 24px 26px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9);
+}
+.diag-card--top:active { cursor: grabbing; }
+.diag-card__body { display: flex; flex-direction: column; height: 100%; animation: diag-fade 220ms var(--ease-out); }
+@keyframes diag-fade { from { opacity: 0; } }
+.diag-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.diag-card__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--c-piano); color: var(--c-marfil); }
+.diag-card__step { font: 500 13px/1 var(--font-sans); color: var(--c-muted-light); font-variant-numeric: tabular-nums; }
+.diag-card__q { margin-top: auto; font-size: clamp(24px, 0.9vw + 19px, 32px); line-height: 1.14; letter-spacing: -0.025em; color: var(--c-piano); }
+.diag-mark {
+  position: absolute; top: 22px; z-index: 1; padding: 8px 12px; border-radius: 10px; opacity: 0; pointer-events: none;
+  font: 700 17px/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.diag-mark--yes { left: 22px; rotate: -8deg; background: var(--c-turquesa); color: var(--c-piano); }
+.diag-mark--no { right: 22px; rotate: 8deg; background: var(--c-piano); color: var(--c-marfil); }
+.diag-actions { display: flex; justify-content: center; gap: 12px; width: min(100%, 440px); margin-top: 52px; }
+.diag-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 132px; height: 52px; padding: 0 24px;
+  border-radius: 9999px; border: 1px solid transparent; font: 600 16px/1 var(--font-sans); cursor: pointer;
+  transition: background-color 160ms var(--ease-out), scale 120ms var(--ease-out); -webkit-tap-highlight-color: transparent;
+}
+.diag-btn:active { scale: 0.97; }
+.diag-btn--no { background: color-mix(in oklab, var(--c-marfil) 7%, transparent); border-color: color-mix(in oklab, var(--c-marfil) 24%, transparent); color: var(--c-marfil); }
+.diag-btn--yes { background: var(--c-turquesa); color: var(--c-piano); }
+.diag-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, 440px); min-height: 32px; margin-top: 20px; }
+.diag-dots { display: flex; align-items: center; gap: 6px; flex: none; }
+.diag-dot { width: 8px; height: 8px; border-radius: 9999px; background: color-mix(in oklab, var(--c-marfil) 20%, transparent); transition: width 260ms var(--ease-out), background-color 260ms var(--ease-out); }
+.diag-dot[data-state="done"] { background: var(--c-turquesa); }
+.diag-dot[data-state="now"] { width: 24px; background: var(--c-marfil); }
+.diag-hint { font-size: 13px; line-height: 1.35; text-align: right; color: var(--muted-foreground); }
+.diag-back, .diag-restart {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 0; border-radius: var(--r-btn); background: transparent;
+  color: var(--muted-foreground); font: 500 14px/1 var(--font-sans); cursor: pointer; transition: color 160ms var(--ease-out);
+}
+.diag-back { height: 32px; }
+.diag-restart { height: var(--btn-h); }
+@media (hover: hover) and (pointer: fine) {
+  .diag-btn--no:hover { background: color-mix(in oklab, var(--c-marfil) 13%, transparent); }
+  .diag-btn--yes:hover { background: color-mix(in oklab, var(--c-turquesa) 86%, var(--c-marfil)); }
+  .diag-back:hover, .diag-restart:hover { color: var(--foreground); }
+}
+.diag-result { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 36px; align-items: start; }
+.diag-ring { display: grid; justify-items: center; gap: 12px; }
+.diag-ring__dial { position: relative; width: 148px; height: 148px; }
+.diag-ring__dial svg { display: block; width: 100%; height: 100%; rotate: -90deg; }
+.diag-ring__track, .diag-ring__value { fill: none; stroke-width: 10; }
+.diag-ring__track { stroke: color-mix(in oklab, var(--c-marfil) 12%, transparent); }
+.diag-ring__value { stroke: var(--c-turquesa); stroke-linecap: round; transition: stroke-dashoffset 1100ms var(--ease-out) 120ms; }
+.diag-ring__num { position: absolute; inset: 0; display: grid; place-items: center; font: 500 38px/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.diag-ring__cap { font-size: 13px; line-height: 1.35; text-align: center; color: var(--muted-foreground); }
+.diag-route { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.diag-route__item {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 16px 12px 12px;
+  border-radius: 14px; background: var(--p-surface); border: 1px solid var(--line);
+  animation: diag-row-in 420ms var(--ease-out) both; animation-delay: calc(160ms + var(--i, 0) * 80ms);
+}
+@keyframes diag-row-in { from { opacity: 0; translate: 0 10px; } }
+.diag-route__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--c-turquesa); color: var(--c-piano); }
+@media (max-width: 639px) {
+  .diag-deck { height: 280px; }
+  .diag-btn { flex: 1; min-width: 0; }
+  .diag-result { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .diag-ring { grid-template-columns: 112px minmax(0, 1fr); justify-items: start; align-items: center; gap: 16px; }
+  .diag-ring__dial { width: 112px; height: 112px; }
+  .diag-ring__num { font-size: 30px; }
+  .diag-ring__cap { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diag-card--under, .diag-card__body, .diag-route__item { animation: none; }
+  .diag-card--under, .diag-ring__value { transition: none; }
+}
+
 
 
 /* Skip link, visible state only. Unlayered on purpose: it must win over the layered not-sr-only (position: static). */

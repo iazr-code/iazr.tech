@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { projectsCatalog } from "@/lib/data/projectsCatalog";
 import { faqs, methodology } from "@/lib/data/content";
 import { tariffById } from "@/lib/data/pricingCatalog";
-import { quickQuoteUnits, unitMatrixViews } from "@/lib/data/views";
+import { diagnosticView, quickQuoteUnits, unitMatrixViews } from "@/lib/data/views";
 import { siteConfig } from "@/lib/data/site";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Footer } from "@/components/footer";
@@ -20,6 +20,7 @@ import { Founder } from "@/components/home/founder";
 import { Studio } from "@/components/home/studio";
 import { UnitsMatrix } from "@/components/home/units-matrix";
 import { MethodTimeline } from "@/components/home/method-timeline";
+import { SwipeDiagnostic } from "@/components/home/swipe-diagnostic";
 import { FaqJsonLd, FaqList, SectionHead } from "@/components/site/blocks";
 import { PackagesGrid, PricingNote } from "@/components/site/pricing";
 import { ProjectShowcase } from "@/components/site/project-showcase";
@@ -28,7 +29,8 @@ import { SocialTile } from "@/components/site/social-tile";
 /**
  * Home per locale (SSG), visual first: the 3D hero, the live studio (five
  * working demos), the nine-unit matrix, the project showcase, the interactive
- * method, packages, the founder and a short FAQ with the diagnosis CTA. The
+ * method, packages, the founder, the express check (six swipeable cards that
+ * end in a priced digital route) and a short FAQ with the diagnosis CTA. The
  * full depth lives on the unit, service and project sheets. Consecutive
  * sections never share a ground.
  */
@@ -157,6 +159,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <Founder dict={dict} locale={locale} />
+
+      <section id="diagnostico-express" className="section g-night !min-h-0 scroll-mt-[var(--nav)]">
+        <div className="wrap grid grid-cols-1 items-center gap-x-10 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHead eyebrow={h.diagnosticEyebrow} title={h.diagnosticTitle} lead={h.diagnosticLead} />
+          </div>
+          <div className="lg:col-span-7">
+            <SwipeDiagnostic locale={locale} questions={diagnosticView(locale)} copy={h.diagnostic} whatsapp={siteConfig.socials.whatsapp} />
+          </div>
+        </div>
+      </section>
 
       <section id="contacto" className="section g-white !min-h-0">
         <div className="wrap grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-12">

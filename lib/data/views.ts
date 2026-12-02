@@ -7,6 +7,7 @@ import { unitHighlights } from "@/lib/data/content";
 import { SECTORS } from "@/lib/data/projectsCatalog";
 import { cityBusinesses, type CityBusinessId, type EffectVariant, type SolutionEffect } from "@/lib/data/city";
 import type { SearchEntry } from "@/lib/search/match";
+import { DIAGNOSTIC, type Answer, type DiagnosticIcon } from "@/lib/diagnostic";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
 
 /**
@@ -261,4 +262,37 @@ export function searchView(locale: Locale): SearchEntry[] {
     tab,
   }));
   return [...city, ...catalogue, ...demos];
+}
+
+export type DiagnosticQuestionView = {
+  id: string;
+  question: string;
+  gapWhen: Answer;
+  serviceId: string;
+  label: string;
+  priority: number;
+  icon: DiagnosticIcon;
+  href: string;
+  priceCop: number | null;
+  monthly: boolean;
+};
+
+/** The express diagnostic's six cards, each with the price and sheet of the service that closes its gap. */
+export function diagnosticView(locale: Locale): DiagnosticQuestionView[] {
+  return DIAGNOSTIC.map((q) => {
+    const s = services.find((x) => x.id === q.serviceId);
+    if (!s) throw new Error(`diagnosticView: unknown service ${q.serviceId}`);
+    return {
+      id: q.id,
+      question: q.question[locale],
+      gapWhen: q.gapWhen,
+      serviceId: q.serviceId,
+      label: q.label[locale],
+      priority: q.priority,
+      icon: q.icon,
+      href: `/${locale}/servicios/${q.serviceId}`,
+      priceCop: s.tariffId === null ? null : s.startingPriceCop,
+      monthly: s.pricingUnit === "Por mes",
+    };
+  });
 }
