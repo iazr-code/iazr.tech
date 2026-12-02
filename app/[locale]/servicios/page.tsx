@@ -11,6 +11,8 @@ import { Footer } from "@/components/footer";
 import { PageHeader } from "@/components/site/blocks";
 import { PricingNote } from "@/components/site/pricing";
 import { ServiceCatalog } from "@/components/site/service-catalog";
+import { ServiceConstellation } from "@/components/site/service-constellation";
+import { constellationView } from "@/lib/data/views";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -31,7 +33,9 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   return (
     <>
       <JsonLd data={buildCatalogSchema(locale)} />
-      <PageHeader locale={locale} crumbs={[{ label: t.nav.services }]} eyebrow="U01 — U09" title={t.pages.servicesTitle} lead={t.pages.servicesLead} />
+      <PageHeader locale={locale} crumbs={[{ label: t.nav.services }]} eyebrow="U01 — U09" title={t.pages.servicesTitle} lead={t.pages.servicesLead}>
+        <ServiceConstellation locale={locale} {...constellationView(locale)} copy={t.pages.constellation} />
+      </PageHeader>
       <section className="section g-ivory !min-h-0 !pt-14">
         <div className="wrap">
           <PricingNote locale={locale} />

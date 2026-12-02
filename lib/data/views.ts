@@ -8,6 +8,7 @@ import { SECTORS } from "@/lib/data/projectsCatalog";
 import { cityBusinesses, type CityBusinessId, type EffectVariant, type SolutionEffect } from "@/lib/data/city";
 import type { SearchEntry } from "@/lib/search/match";
 import { DIAGNOSTIC, type Answer, type DiagnosticIcon } from "@/lib/diagnostic";
+import { OBJECTIVES, objectiveUnits, placeUnits } from "@/lib/constellation";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
 
 /**
@@ -295,4 +296,49 @@ export function diagnosticView(locale: Locale): DiagnosticQuestionView[] {
       monthly: s.pricingUnit === "Por mes",
     };
   });
+}
+
+export type PriceCadence = "month" | "hour" | "unit" | null;
+const cadence = (u: PricingUnit): PriceCadence => (u === "Por mes" ? "month" : u === "Por hora" ? "hour" : u === "Por unidad" ? "unit" : null);
+
+export type ConstellationServiceView = { id: string; name: string; href: string; priceCop: number | null; per: PriceCadence; x: number; y: number };
+export type ConstellationUnitView = {
+  id: BusinessUnitId;
+  code: string;
+  name: string;
+  icon: string;
+  href: string;
+  x: number;
+  y: number;
+  label: { x: number; y: number };
+  services: ConstellationServiceView[];
+};
+export type ObjectiveView = { id: string; label: string; units: BusinessUnitId[]; services: string[] };
+
+/** The /servicios map: the nine units placed around the core, every service as a satellite, and the six objectives. */
+export function constellationView(locale: Locale): { units: ConstellationUnitView[]; objectives: ObjectiveView[] } {
+  const grouped = units.map((u) => services.filter((s) => s.unitId === u.id));
+  const placed = placeUnits(grouped.map((g) => g.length));
+  return {
+    units: units.map((u, i) => ({
+      id: u.id,
+      code: u.code,
+      name: unitHighlights[u.id].short[locale],
+      icon: u.icon,
+      href: `/${locale}/servicios/${u.slug}`,
+      x: placed[i].x,
+      y: placed[i].y,
+      label: placed[i].label,
+      services: grouped[i].map((s, j) => ({
+        id: s.id,
+        name: s.name[locale],
+        href: `/${locale}/servicios/${s.unitId}/${s.slug}`,
+        priceCop: s.tariffId === null ? null : s.startingPriceCop,
+        per: cadence(s.pricingUnit),
+        x: placed[i].satellites[j].x,
+        y: placed[i].satellites[j].y,
+      })),
+    })),
+    objectives: OBJECTIVES.map((o) => ({ id: o.id, label: o.label[locale], units: objectiveUnits(o), services: o.services })),
+  };
 }
