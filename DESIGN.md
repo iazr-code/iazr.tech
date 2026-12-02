@@ -194,7 +194,7 @@ Every section declares its ground class; the shared rule in `app/globals.css` tu
 | `g-engine` | #1F1F1F | #EEE3CC | #B3AA96 | #00C2B5 |
 | `g-deep` (footer) | #101010 | #EEE3CC | #B3AA96 | #00C2B5 |
 
-Home order (visual first): hero night with the living MiPyme city → live studio engine → nine-unit matrix ivory → projects white → interactive method ivory → packages night → founder poster → FAQ + diagnosis CTA white → footer deep. Inner pages open with a night header (breadcrumbs, eyebrow, h1, lead) and then alternate light grounds with at most one dark band. The cases viewer section stays transparent so the WebGL canvas shows through.
+Home order (visual first): hero night with the living MiPyme city → live studio engine → nine-unit matrix ivory → projects white → interactive method ivory → packages night → founder poster → express check night → FAQ + diagnosis CTA white → footer deep. Inner pages open with a night header (breadcrumbs, eyebrow, h1, lead) and then alternate light grounds with at most one dark band. The cases viewer section stays transparent so the WebGL canvas shows through.
 
 ## Typography
 
@@ -237,6 +237,10 @@ Big numbers (hero KPI, prices) use proportional figures; table columns use tabul
 - **Project quick view:** a native modal dialog with the cover, status, summary, result or expected impact, stack and links to the sheet and the 3D viewer.
 - **Certifications ribbon:** filter chips per issuer over a horizontally scrolling row of marfil cards with verify links.
 - **Social tiles:** inline SVG glyphs in a 36px circle (marfil on piano on light grounds, inverted on dark).
+- **Hero search ("¿Qué quieres lograr?"):** a 56px pill field under the lead with a turquoise focus ring; a piano list of up to five results (city solutions first, then service sheets and studio demos) with their "desde" price, and a last row that hands the question to the agent; matching businesses get turquoise pins and pulse rings in the city. Suggestion chips sit below. On phones the price drops under the title and the field lifts so the list fits.
+- **Express check:** six marfil cards stacked three deep on the piano table; drag (with SÍ/NO stamps), flick, the No/Sí pills or the arrow keys answer, and the card beneath rises while the answered one is thrown. Dots and "Atrás" sit under the buttons. The result: an orientative maturity ring, three solutions with icon, "desde" price and sheet link, WhatsApp with every answer, the diagnosis link and "Volver a empezar".
+- **Service map (`/servicios` header):** a marfil IA-ZR core with a slow turquoise ring, nine unit nodes (piano disc, icon, code) on an ellipse, one-line labels on small piano chips toward the core, and 190 satellites in two staggered rows on each unit's arc. Hovering or focusing a unit turns it turquoise, draws its spoke and arc and lists its services beside the map (below on phones); objective chips light matching units and satellites and dim the rest. Phones: the first tap previews, the second opens; chips scroll in one row.
+- **Human · Machine switch (footer):** a two-option pill whose thumb slides; "Máquina" opens the `/llms.txt` text in a terminal dialog (three dots, mono text with turquoise headings) that types itself in, with "Copiar texto" and "Abrir /llms.txt".
 
 ## Data visualisation
 
@@ -262,6 +266,8 @@ The hero is a dark frame; the words sit in their own column (left on desktop, ab
 ## Motion
 
 Exponential ease-out (`cubic-bezier(0.2, 0.8, 0.2, 1)`): 160ms in, 260ms out. Entrances run once; the mega menu and the assistant panel scale in from their origin in about 220ms. Every animation stops under `prefers-reduced-motion`.
+
+The motion layer: each page rises in over 300ms; a 2px turquoise bar runs at the top while a route loads; on fine pointers a turquoise label follows the cursor over media and cards ("Ver", "Abrir", "Arrastrar") and primary buttons pull up to 6px toward it; section titles reveal word by word as they enter. Thrown and returning cards use `cubic-bezier(0.32, 0.72, 0, 1)` (300ms out, 420ms back).
 
 ## Do's and Don'ts
 

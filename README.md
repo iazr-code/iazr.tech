@@ -34,8 +34,10 @@ Data lives in `lib/data/` (`units.ts`, `servicesCatalog.ts`, `pricingCatalog.ts`
 
 | Route | Content |
 | --- | --- |
-| `/[locale]` | Home, visual first: the living MiPyme city in the hero (tap a tienda, restaurante, clínica, taller or oficina and watch three IA-ZR solutions transform it, each with its "desde" price and a WhatsApp button), the live studio (3D NFC card, IA-ZR Control agent, security radar, BI dashboard, quick quote), the nine-unit matrix with quick view, projects with quick view, the interactive method, packages, founder with certifications, FAQ and the diagnosis CTA |
-| `/[locale]/servicios`, `/servicios/[unidad]`, `/servicios/[unidad]/[slug]` | Searchable catalogue, the nine unit pages and the 190 service sheets |
+| `/[locale]` | Home, visual first: the living MiPyme city in the hero (tap a tienda, restaurante, clínica, taller or oficina and watch three IA-ZR solutions transform it, each with its "desde" price and a WhatsApp button) with the "¿Qué quieres lograr?" search that lights the matching businesses, the live studio (3D NFC card, IA-ZR Control agent, security radar, BI dashboard, quick quote), the nine-unit matrix with quick view, projects with quick view, the interactive method, packages, founder with certifications, the express check (six swipeable cards that end in a priced digital route), FAQ and the diagnosis CTA |
+| `/[locale]/servicios`, `/servicios/[unidad]`, `/servicios/[unidad]/[slug]` | The service map (core, nine units, 190 services, six objectives) over the searchable catalogue, the nine unit pages and the 190 service sheets |
+| `/llms.txt` | The firm for AI agents (llmstxt.org), built from the catalogues at build time; the footer's "Humano · Máquina" switch shows it |
+| `/[locale]/search-index` | Static JSON index for the hero search (city solutions, service sheets, studio demos) |
 | `/[locale]/soluciones`, `/soluciones/iazr-control` | Solutions by client type; the flagship product with plans, requirements and the portal architecture |
 | `/[locale]/proyectos`, `/proyectos/[slug]` | Filterable portfolio (unit, sector, real or reference) with the WebGL viewer of the real projects; one sheet per case |
 | `/[locale]/tarifario` | Packages, monthly plans and the 41-line price list |
@@ -46,7 +48,7 @@ Data lives in `lib/data/` (`units.ts`, `servicesCatalog.ts`, `pricingCatalog.ts`
 | `/api/sandbox`, `/api/health` | Architecture sandbox and measured latency |
 | `/api/csp-report` | Receives Content-Security-Policy violation reports (legacy and Reporting API), logs one line each |
 
-`/[locale]/about` redirects to `/fundador` and `/[locale]/recursos` to `/lab`. The build prerenders 496 static pages.
+`/[locale]/about` redirects to `/fundador` and `/[locale]/recursos` to `/lab`. The build prerenders 499 static pages.
 
 ## IAZR Lab
 
@@ -124,7 +126,7 @@ npm run dev          # http://localhost:3000 → /es or /en
 
 ## SEO and GEO
 
-Per-locale metadata with canonical and `hreflang` (`es`, `en`, `x-default`), generated share images, `sitemap.xml` (482 URLs: every route in both languages), `robots.txt`, and JSON-LD: Organization, ProfessionalService with the nine-unit OfferCatalog, Person (founder, 15 certifications), WebSite, BreadcrumbList on inner pages, Service and Offer on each sheet, OfferCatalog on `/servicios` and `/tarifario`, FAQPage on the home and `/faq`.
+Per-locale metadata with canonical and `hreflang` (`es`, `en`, `x-default`), generated share images, `sitemap.xml` (482 URLs: every route in both languages), `robots.txt`, and JSON-LD: Organization, ProfessionalService with the nine-unit OfferCatalog, Person (founder, 15 certifications), WebSite, BreadcrumbList on inner pages, Service and Offer on each sheet, OfferCatalog on `/servicios` and `/tarifario`, FAQPage on the home and `/faq`. `/llms.txt` gives AI agents the units, key services with their prices, plans, packages, real projects and channels in plain Markdown.
 
 ## Notes for contributors
 
