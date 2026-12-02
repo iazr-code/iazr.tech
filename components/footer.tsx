@@ -7,6 +7,7 @@ import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
 import { InstallButton } from "@/components/pwa/install-button";
 import { PortalButton } from "@/components/passkey/portal-button";
+import { MachineMode } from "@/components/site/machine-mode";
 
 /**
  * The close on Negro Piano: the brand line and the main action, the name set
@@ -51,6 +52,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <Link href={`${home}/diagnostico`} className="btn btn--primary max-sm:w-full">
               {t.nav.cta}
             </Link>
+            <MachineMode copy={t.common.machine} />
           </div>
         </div>
         <p aria-hidden="true" className="t-wordmark mt-12 select-none font-display font-medium max-sm:mt-8">

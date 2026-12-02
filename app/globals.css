@@ -1407,6 +1407,55 @@ html[data-world="static"] .city-poster__img { display: block; }
   .cst-spoke, .cst-link, .cst-sat, .cst__core, .cst__core::after, .cst-label, .cst-node, .cst-tip { animation: none; }
 }
 
+/* ── Human / machine mode: the footer switch and the llms.txt terminal ── */
+.mm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mm__label { font: 500 13px/1 var(--font-sans); color: var(--muted-foreground); }
+.mm-switch {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; align-items: center; height: 36px; padding: 3px;
+  border-radius: 9999px; border: 1px solid color-mix(in oklab, var(--c-marfil) 22%, transparent); background: transparent; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mm-switch__opt { position: relative; z-index: 1; padding: 0 14px; text-align: center; font: 500 13px/28px var(--font-sans); color: color-mix(in oklab, var(--c-marfil) 72%, transparent); transition: color 200ms var(--ease-out); }
+.mm-switch__opt--on { color: var(--c-piano); }
+.mm-switch__thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 9999px; background: var(--c-marfil);
+  transition: translate 280ms cubic-bezier(0.32, 0.72, 0, 1), background-color 200ms var(--ease-out), scale 120ms var(--ease-out);
+}
+.mm-switch__thumb[data-on] { translate: 100% 0; background: var(--c-turquesa); }
+.mm-switch:active .mm-switch__thumb { scale: 0.97; }
+.mm-term {
+  width: min(100% - 32px, 820px); max-width: none; max-height: min(100dvh - 48px, 760px); margin: auto; padding: 0;
+  flex-direction: column; overflow: hidden; border-radius: 16px; border: 1px solid rgba(238, 227, 204, 0.16);
+  background: #0c0c0c; color: var(--c-marfil); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+.mm-term[open] { display: flex; animation: mm-in 240ms var(--ease-out); }
+.mm-term::backdrop { background: rgba(10, 10, 10, 0.62); backdrop-filter: blur(4px); }
+@keyframes mm-in { from { opacity: 0; translate: 0 10px; scale: 0.985; } }
+.mm-term__bar { flex: none; display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 8px 0 16px; border-bottom: 1px solid rgba(238, 227, 204, 0.1); }
+.mm-term__dots { display: flex; gap: 6px; }
+.mm-term__dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(238, 227, 204, 0.18); }
+.mm-term__dots i:first-child { background: var(--c-turquesa); }
+.mm-term__title { flex: 1; font: 500 13px/1 var(--font-mono); letter-spacing: 0.02em; color: rgba(238, 227, 204, 0.72); }
+.mm-term__close { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--c-marfil); cursor: pointer; transition: background-color 160ms var(--ease-out); }
+.mm-term__note { flex: none; padding: 14px 18px 0; font-size: 14px; line-height: 1.5; color: var(--c-muted-dark); }
+.mm-term__body {
+  flex: 1; min-height: 0; overflow: auto; margin: 12px 0 0; padding: 4px 18px 18px; scrollbar-width: thin;
+  font: 400 12.5px/1.65 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: rgba(238, 227, 204, 0.86);
+}
+.mm-line--h { color: var(--c-turquesa); font-weight: 600; }
+.mm-line--q { color: var(--c-muted-dark); }
+.mm-line--li { color: var(--c-marfil); }
+.mm-term__caret { display: inline-block; width: 8px; height: 1.1em; vertical-align: text-bottom; background: var(--c-turquesa); animation: mm-blink 1s steps(1) infinite; }
+@keyframes mm-blink { 50% { opacity: 0; } }
+.mm-term__actions { flex: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 18px; border-top: 1px solid rgba(238, 227, 204, 0.1); }
+.mm-term .btn:disabled { opacity: 0.5; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .mm-term__close:hover { background: rgba(238, 227, 204, 0.08); } }
+@media (max-width: 639px) { .mm-term__actions .btn { flex: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .mm-term[open], .mm-term__caret { animation: none; }
+  .mm-switch__thumb { transition: none; }
+}
+
 
 
 /* Skip link, visible state only. Unlayered on purpose: it must win over the layered not-sr-only (position: static). */
