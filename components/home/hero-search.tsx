@@ -1,0 +1,265 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Bot, MapPin, Play, Search } from "lucide-react";
+
+import type { Locale } from "@/lib/i18n/config";
+import { match, type SearchEntry, type SearchHit } from "@/lib/search/match";
+import { formatPrice } from "@/lib/data/pricingCatalog";
+import { useCurrency } from "@/lib/currency-store";
+import { openCityBusiness, setCityHighlight } from "@/lib/city/store";
+import { isStudioTab, openStudio } from "@/lib/studio-store";
+import { askAssistant } from "@/lib/assistant-store";
+import { emit, PAGE_EVENTS } from "@/lib/events";
+import { cn } from "@/lib/utils";
+
+export type HeroSearchCopy = {
+  label: string;
+  placeholder: string;
+  suggestions: string[];
+  ask: string;
+  none: string;
+  from: string;
+  custom: string;
+  perMonth: string;
+  go: string;
+};
+
+const indexes: Partial<Record<Locale, Promise<SearchEntry[]>>> = {};
+/** The index loads once per locale, on the first keystroke or focus. */
+const loadIndex = (locale: Locale) =>
+  (indexes[locale] ??= fetch(`/${locale}/search-index`)
+    .then((r) => (r.ok ? (r.json() as Promise<SearchEntry[]>) : []))
+    .catch(() => []));
+
+const ICON = { city: MapPin, service: Search, demo: Play } as const;
+
+/**
+ * "¿Qué quieres lograr?": a local, instant search over the city solutions, the
+ * catalogue and the studio demos. Matching businesses light up in the 3D city
+ * while the visitor types; Enter opens the best result; the last option hands
+ * the question to the assistant. An accessible combobox (arrows, Enter, Esc).
+ */
+export function HeroSearch({
+  locale,
+  copy,
+}: {
+  locale: Locale;
+  copy: HeroSearchCopy;
+}) {
+  const router = useRouter();
+  const currency = useCurrency();
+  const listId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [index, setIndex] = useState<SearchEntry[] | null>(null);
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+
+  const warm = () => {
+    if (!index) void loadIndex(locale).then(setIndex);
+  };
+
+  const hits: SearchHit[] =
+    index && query.trim().length >= 2 ? match(query, index) : [];
+  const options = query.trim().length >= 2 ? hits.length + 1 : 0;
+
+  // Matching businesses light up in the city while the visitor types.
+  useEffect(() => {
+    const ids = [
+      ...new Set(
+        hits
+          .filter((h) => h.kind === "city" && h.business)
+          .map((h) => h.business!),
+      ),
+    ].slice(0, 3);
+    setCityHighlight(ids);
+  });
+  useEffect(() => () => setCityHighlight([]), []);
+
+  const price = (h: SearchHit) =>
+    h.kind === "demo"
+      ? ""
+      : h.priceCop === null
+        ? copy.custom
+        : `${copy.from} ${formatPrice(h.priceCop, currency, locale)}${h.monthly ? ` ${copy.perMonth}` : ""}`;
+
+  const choose = (i: number) => {
+    const hit = hits[i];
+    setOpen(false);
+    if (!hit) {
+      askAssistant(query);
+      emit(PAGE_EVENTS.assistant);
+      return;
+    }
+    if (hit.kind === "city" && hit.business) {
+      openCityBusiness(hit.business);
+      const frame = document.querySelector(".city-frame");
+      if (frame && frame.getBoundingClientRect().top > window.innerHeight * 0.5)
+        frame.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
+    if (hit.kind === "demo" && hit.tab && isStudioTab(hit.tab)) {
+      openStudio(hit.tab);
+      return;
+    }
+    router.push(hit.href);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown" && options) {
+      e.preventDefault();
+      setOpen(true);
+      setActive((a) => (a + 1) % options);
+    } else if (e.key === "ArrowUp" && options) {
+      e.preventDefault();
+      setOpen(true);
+      setActive((a) => (a - 1 + options) % options);
+    } else if (e.key === "Enter" && options) {
+      e.preventDefault();
+      choose(active);
+    } else if (e.key === "Escape") {
+      if (open) setOpen(false);
+      else setQuery("");
+    }
+  };
+
+  const showList = open && options > 0;
+  const optionId = (i: number) => `${listId}-o${i}`;
+
+  return (
+    <div className="hero-search">
+      <label htmlFor={`${listId}-input`} className="hero-search__label">
+        {copy.label}
+      </label>
+      <div className="hero-search__box">
+        <div className="hero-search__field">
+          <Search
+            className="size-[18px] shrink-0 opacity-70"
+            aria-hidden="true"
+          />
+          <input
+            ref={inputRef}
+            id={`${listId}-input`}
+            type="search"
+            role="combobox"
+            aria-expanded={showList}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={showList ? optionId(active) : undefined}
+            autoComplete="off"
+            enterKeyHint="search"
+            className="hero-search__input"
+            placeholder={copy.placeholder}
+            value={query}
+            maxLength={120}
+            onFocus={() => {
+              warm();
+              setOpen(true);
+            }}
+            onBlur={() => window.setTimeout(() => setOpen(false), 120)}
+            onChange={(e) => {
+              warm();
+              setQuery(e.target.value);
+              setActive(0);
+              setOpen(true);
+            }}
+            onKeyDown={onKeyDown}
+          />
+          <button
+            type="button"
+            className="hero-search__go"
+            aria-label={copy.go}
+            disabled={!options}
+            onClick={() => choose(active)}
+          >
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        {showList ? (
+          <ul
+            id={listId}
+            role="listbox"
+            aria-label={copy.label}
+            className="hero-search__list"
+          >
+            {hits.map((h, i) => {
+              const Icon = ICON[h.kind];
+              return (
+                <li
+                  key={h.id}
+                  id={optionId(i)}
+                  role="option"
+                  aria-selected={i === active}
+                  className="hero-search__opt"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onMouseEnter={() => setActive(i)}
+                  onClick={() => choose(i)}
+                >
+                  <span
+                    className={cn(
+                      "hero-search__icon",
+                      h.kind === "city" && "hero-search__icon--city",
+                    )}
+                  >
+                    <Icon className="size-3.5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="hero-search__opt-title">{h.title}</span>
+                    {h.sub ? (
+                      <span className="hero-search__opt-sub">{h.sub}</span>
+                    ) : null}
+                  </span>
+                  <span className="hero-search__price">{price(h)}</span>
+                </li>
+              );
+            })}
+            <li
+              id={optionId(hits.length)}
+              role="option"
+              aria-selected={active === hits.length}
+              className="hero-search__opt hero-search__opt--ask"
+              onMouseDown={(e) => e.preventDefault()}
+              onMouseEnter={() => setActive(hits.length)}
+              onClick={() => choose(hits.length)}
+            >
+              <span className="hero-search__icon">
+                <Bot className="size-3.5" aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="hero-search__opt-title">
+                  {copy.ask.replace("{q}", query.trim())}
+                </span>
+                {hits.length === 0 && index ? (
+                  <span className="hero-search__opt-sub">{copy.none}</span>
+                ) : null}
+              </span>
+              <span />
+            </li>
+          </ul>
+        ) : null}
+      </div>
+
+      <div className="hero-search__chips">
+        {copy.suggestions.map((s) => (
+          <button
+            key={s}
+            type="button"
+            className="hero-search__chip"
+            onClick={() => {
+              warm();
+              setQuery(s);
+              setActive(0);
+              setOpen(true);
+              inputRef.current?.focus();
+            }}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

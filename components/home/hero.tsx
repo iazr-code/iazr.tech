@@ -6,6 +6,7 @@ import { getSiteCopy } from "@/lib/i18n/site-copy";
 import { cityView } from "@/lib/data/views";
 import { siteConfig } from "@/lib/data/site";
 import { CityHud } from "@/components/home/city-hud";
+import { HeroSearch } from "@/components/home/hero-search";
 
 /**
  * The city's poster, rendered from the live scene (desktop and phone framings).
@@ -48,6 +49,9 @@ export function Hero({ locale }: { locale: Locale }) {
         <p className="enter t-lead mt-5" style={{ "--d": "80ms" } as React.CSSProperties}>
           {t.home.heroLead}
         </p>
+        <div className="enter" style={{ "--d": "120ms" } as React.CSSProperties}>
+          <HeroSearch locale={locale} copy={t.home.search} />
+        </div>
         <div className="enter btn-row btn-row--stack mt-7" style={{ "--d": "160ms" } as React.CSSProperties}>
           <Link href={`/${locale}/diagnostico`} className="btn btn--primary">
             {t.nav.cta}

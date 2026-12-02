@@ -6,6 +6,8 @@ import { commercialPackages, tariffLines, unitStartingPrice } from "@/lib/data/p
 import { unitHighlights } from "@/lib/data/content";
 import { SECTORS } from "@/lib/data/projectsCatalog";
 import { cityBusinesses, type CityBusinessId, type EffectVariant, type SolutionEffect } from "@/lib/data/city";
+import type { SearchEntry } from "@/lib/search/match";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
 
 /**
  * Light, localised shapes for client components. They are built on the server
@@ -206,4 +208,57 @@ export function cityView(locale: Locale): CityBusinessView[] {
       };
     }),
   }));
+}
+
+const STUDIO_TAB_IDS = ["nfc", "agent", "security", "bi", "quote"] as const;
+
+/**
+ * The hero search index: the 15 city solutions (they light up the city), the
+ * 190 catalogue services and the five studio demos. Served as static JSON per
+ * locale (app/[locale]/search-index) and loaded when the visitor first types.
+ */
+export function searchView(locale: Locale): SearchEntry[] {
+  const byId = new Map(services.map((s) => [s.id, s]));
+  const unitShort = (id: BusinessUnitId) => unitHighlights[id].short[locale];
+  const price = (s: ServiceSheet) => (s.tariffId === null ? null : s.startingPriceCop);
+  const city: SearchEntry[] = cityBusinesses.flatMap((b) =>
+    b.solutions.map((sol) => {
+      const s = byId.get(sol.serviceId);
+      if (!s) throw new Error(`searchView: unknown service ${sol.serviceId}`);
+      return {
+        id: `city/${b.id}/${sol.id}`,
+        kind: "city" as const,
+        title: sol.label[locale],
+        keywords: `${b.name[locale]} ${s.name[locale]} ${s.shortDescription[locale]}`,
+        href: `/${locale}#ciudad-${b.id}`,
+        priceCop: price(s),
+        monthly: s.pricingUnit === "Por mes",
+        sub: b.name[locale],
+        business: b.id,
+      };
+    })
+  );
+  const catalogue: SearchEntry[] = services.map((s) => ({
+    id: `svc/${s.id}`,
+    kind: "service" as const,
+    title: s.name[locale],
+    keywords: `${unitShort(s.unitId)} ${s.shortDescription[locale]}`,
+    href: `/${locale}/servicios/${s.id}`,
+    priceCop: price(s),
+    monthly: s.pricingUnit === "Por mes",
+    sub: unitShort(s.unitId),
+  }));
+  const tabs = getSiteCopy(locale).home.studioTabs;
+  const demos: SearchEntry[] = STUDIO_TAB_IDS.map((tab) => ({
+    id: `demo/${tab}`,
+    kind: "demo" as const,
+    title: tabs[tab].label,
+    keywords: tabs[tab].line,
+    href: `/${locale}#estudio-${tab}`,
+    priceCop: null,
+    monthly: false,
+    sub: locale === "es" ? "Demo en vivo" : "Live demo",
+    tab,
+  }));
+  return [...city, ...catalogue, ...demos];
 }

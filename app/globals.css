@@ -1130,6 +1130,49 @@ html[data-world="static"] .city-poster__img { display: block; }
   .city-hint, .city-toast { animation: none; }
 }
 
+/* ── Hero search: "¿Qué quieres lograr?" ─────────────────────────────── */
+.hero-search { position: relative; margin-top: 24px; max-width: 34rem; }
+.hero-search__label { display: block; margin-bottom: 8px; font: 500 13px/1 var(--font-sans); color: color-mix(in oklab, var(--c-marfil) 72%, transparent); }
+.hero-search__field {
+  display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 7px 0 16px; border-radius: 9999px;
+  color: var(--c-marfil); background: color-mix(in oklab, var(--c-marfil) 7%, var(--c-piano));
+  border: 1px solid color-mix(in oklab, var(--c-marfil) 22%, transparent);
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.hero-search__field:focus-within { border-color: var(--c-turquesa); box-shadow: 0 0 0 3px color-mix(in oklab, var(--c-turquesa) 26%, transparent); }
+.hero-search__input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; color: var(--c-marfil); font: 400 16px/1 var(--font-sans); }
+.hero-search__input::placeholder { color: color-mix(in oklab, var(--c-marfil) 52%, transparent); }
+.hero-search__input::-webkit-search-cancel-button { display: none; }
+.hero-search__go { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--c-turquesa); color: var(--c-piano); cursor: pointer; transition: scale 120ms var(--ease-out), opacity 160ms; }
+.hero-search__go:disabled { opacity: 0.45; cursor: default; }
+.hero-search__go:not(:disabled):active { scale: 0.95; }
+.hero-search__list {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30; max-height: min(60vh, 440px); overflow: auto; padding: 6px;
+  border-radius: var(--r-lg); background: var(--c-piano); color: var(--c-marfil);
+  border: 1px solid color-mix(in oklab, var(--c-marfil) 16%, transparent); box-shadow: 0 26px 52px -22px rgba(0, 0, 0, 0.8);
+  animation: city-card-in 180ms var(--ease-out) both;
+}
+.hero-search__box { position: relative; }
+.hero-search__opt { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; cursor: pointer; }
+.hero-search__opt[aria-selected="true"] { background: color-mix(in oklab, var(--c-turquesa) 15%, transparent); }
+.hero-search__opt-title { display: block; font-weight: 500; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hero-search__opt-sub { display: block; margin-top: 2px; font-size: 12px; color: color-mix(in oklab, var(--c-marfil) 60%, transparent); }
+.hero-search__price { font-size: 12px; white-space: nowrap; color: color-mix(in oklab, var(--c-marfil) 82%, transparent); font-variant-numeric: tabular-nums; }
+.hero-search__icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in oklab, var(--c-marfil) 9%, transparent); color: var(--c-marfil); }
+.hero-search__icon--city { background: var(--c-turquesa); color: var(--c-piano); }
+.hero-search__opt--ask { border-top: 1px solid color-mix(in oklab, var(--c-marfil) 10%, transparent); border-radius: 0 0 12px 12px; margin-top: 4px; }
+.hero-search__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.hero-search__chip {
+  height: 32px; padding: 0 12px; border-radius: 9999px; cursor: pointer;
+  border: 1px solid color-mix(in oklab, var(--c-marfil) 20%, transparent); background: transparent;
+  color: color-mix(in oklab, var(--c-marfil) 84%, transparent); font: 500 13px/1 var(--font-sans);
+  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), scale 120ms var(--ease-out);
+}
+.hero-search__chip:active { scale: 0.97; }
+@media (hover: hover) and (pointer: fine) { .hero-search__chip:hover { border-color: var(--c-turquesa); color: var(--c-marfil); } }
+.city-pin--match .city-pin__label { background: var(--c-turquesa); color: var(--c-piano); border-color: var(--c-turquesa); }
+@media (max-width: 639px) { .hero-search__chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .hero-search__chip { flex: none; } }
+
 /* ── Motion layer: page entrance, navigation progress, cursor label, title reveal ── */
 .page-enter { animation: page-enter 300ms var(--ease-out) both; }
 @keyframes page-enter { from { opacity: 0; transform: translateY(10px); } }

@@ -18,7 +18,7 @@ import { worldAnchors } from "./anchors";
 import { CityStatic } from "./city-static";
 import { CityLife } from "./city-life";
 import { CityBillboard } from "./city-billboard";
-import { CityEffects } from "./city-effects";
+import { CityEffects, CityHighlight } from "./city-effects";
 
 const layout = cityLayout();
 /** Below this frame width the panel is a bottom sheet, so the camera lifts the business instead of pushing it left. */
@@ -159,6 +159,7 @@ function CityWorld({ camera, tier, shadows }: { camera: PerspectiveCamera; tier:
       <CityBillboard position={city.billboard} tier={tier} />
       <CityLife layout={layout} tier={tier} />
       <CityEffects layout={layout} />
+      <CityHighlight layout={layout} />
     </>
   );
 }

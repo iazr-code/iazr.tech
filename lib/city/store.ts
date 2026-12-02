@@ -14,9 +14,17 @@ export type CityState = {
   goals: number;
   /** Incremented by the kick button; the scene kicks once per increment. */
   kicks: number;
+  /** Businesses the hero search matches: the scene rings them, the pins turn turquoise. */
+  highlight: CityBusinessId[];
 };
 
-export const cityStore = createStore<CityState>({ focused: null, transformed: [], goals: 0, kicks: 0 });
+export const cityStore = createStore<CityState>({ focused: null, transformed: [], goals: 0, kicks: 0, highlight: [] });
+
+export function setCityHighlight(ids: CityBusinessId[]): void {
+  const now = cityStore.get().highlight;
+  if (now.length === ids.length && now.every((id, i) => id === ids[i])) return;
+  cityStore.set({ highlight: ids });
+}
 
 export function openCityBusiness(id: CityBusinessId): void {
   cityStore.set((s) => ({ focused: id, transformed: s.transformed.includes(id) ? s.transformed : [...s.transformed, id] }));

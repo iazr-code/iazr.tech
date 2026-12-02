@@ -834,3 +834,40 @@ export function CityEffects({ layout }: { layout: CityLayout }) {
   );
 }
 
+
+/* ── Search highlight: a turquoise ring pulsing around each business the hero search matches ── */
+
+function HighlightRing({ lot }: { lot: Lot }) {
+  const pulse = useRef<Mesh>(null);
+  const time = useRef(0);
+  const [materials] = useState(() => ({
+    pulse: new MeshBasicMaterial({ color: CITY.turquoise, toneMapped: false, transparent: true, side: DoubleSide, depthWrite: false }),
+    steady: new MeshBasicMaterial({ color: CITY.turquoise, toneMapped: false, transparent: true, opacity: 0.55, side: DoubleSide, depthWrite: false }),
+  }));
+  const [geo] = useState(() => new RingGeometry(0.93, 1, 56));
+  const r = Math.max(lot.w, lot.d) * 0.78;
+  useFrame((_, delta) => {
+    time.current += Math.min(delta, 0.05);
+    const ph = (time.current * 0.9) % 1;
+    const m = pulse.current;
+    if (m) m.scale.setScalar(r * (1 + ph * 0.4));
+    materials.pulse.opacity = 0.85 * (1 - ph);
+  });
+  return (
+    <group position={[lot.x, GROUND + 0.03, lot.z]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh geometry={geo} material={materials.steady} scale={r} />
+      <mesh ref={pulse} geometry={geo} material={materials.pulse} />
+    </group>
+  );
+}
+
+export function CityHighlight({ layout }: { layout: CityLayout }) {
+  const ids = useCity((s) => s.highlight);
+  return (
+    <>
+      {ids.map((id) => (
+        <HighlightRing key={id} lot={layout.lots[id]} />
+      ))}
+    </>
+  );
+}

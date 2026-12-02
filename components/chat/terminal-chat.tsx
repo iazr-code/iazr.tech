@@ -17,6 +17,8 @@ import { on, PAGE_EVENTS } from "@/lib/events";
 import { telemetryStore } from "@/lib/telemetry-store";
 import { useVoice } from "@/components/chat/use-voice";
 import { plainText } from "@/lib/ai/plain-text";
+import { useStore } from "@/lib/store";
+import { assistantStore } from "@/lib/assistant-store";
 import { VoiceWave } from "@/components/chat/voice-wave";
 
 /**
@@ -51,6 +53,15 @@ export function TerminalChat({ dict, locale, listenOnMount = false }: { dict: Di
 
   // El input es estado local del componente (el hook v4 no lo gestiona).
   const [input, setInput] = useState("");
+  const inputEl = useRef<HTMLInputElement>(null);
+  // A question handed over by another part of the page (the hero search) arrives as a draft.
+  const draft = useStore(assistantStore, (s) => s.draft);
+  useEffect(() => {
+    if (!draft) return;
+    setInput(draft);
+    assistantStore.set({ draft: "" });
+    inputEl.current?.focus();
+  }, [draft]);
   const isLoading = status === "submitted" || status === "streaming";
 
   // Page actions the agent ran, keyed by the index of the visitor message that asked for them.
@@ -359,6 +370,7 @@ export function TerminalChat({ dict, locale, listenOnMount = false }: { dict: Di
           </button>
         ) : null}
         <input
+          ref={inputEl}
           value={input}
           onChange={(event) => setInput(event.target.value)}
           maxLength={2000}

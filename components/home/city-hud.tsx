@@ -54,6 +54,7 @@ export function CityHud({ locale, businesses, copy, whatsapp }: { locale: Locale
   const focused = useCity((s) => s.focused);
   const transformed = useCity((s) => s.transformed);
   const goals = useCity((s) => s.goals);
+  const highlight = useCity((s) => s.highlight);
   const currency = useCurrency();
   const root = useRef<HTMLDivElement>(null);
   const pins = useRef(new Map<string, HTMLElement>());
@@ -160,7 +161,7 @@ export function CityHud({ locale, businesses, copy, whatsapp }: { locale: Locale
               ref={pinRef(b.id)}
               type="button"
               tabIndex={-1}
-              className={cn("city-pin", transformed.includes(b.id) && "city-pin--done")}
+              className={cn("city-pin", transformed.includes(b.id) && "city-pin--done", highlight.includes(b.id) && "city-pin--match")}
               onClick={(e) => open(b.id, e.currentTarget)}
             >
               <span className="city-pin__label">
