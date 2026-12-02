@@ -215,7 +215,7 @@ const es = {
     servicesSearch: "Buscar un servicio",
     constellation: {
       goals: "¿Qué quieres lograr?",
-      intro: "Toca una unidad o elige un objetivo: aquí aparecen sus servicios con el precio de entrada.",
+      intro: "Elige una unidad o un objetivo: aquí aparecen sus servicios con el precio de entrada.",
       stats: "{units} unidades · {services} servicios",
       count: "{n} servicios",
       matches: "{n} servicios para este objetivo",
@@ -617,7 +617,7 @@ const en: SiteCopy = {
     servicesSearch: "Search a service",
     constellation: {
       goals: "What do you want to achieve?",
-      intro: "Tap a unit or pick a goal: its services show up here with their entry price.",
+      intro: "Pick a unit or a goal: its services show up here with their entry price.",
       stats: "{units} units · {services} services",
       count: "{n} services",
       matches: "{n} services for this goal",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CENTER, MAP, OBJECTIVES, SATELLITE_ROWS, SPREAD, UNIT_RING, objectiveUnits, placeUnits } from "@/lib/constellation";
+import { CENTER, MAP, MAP_NAMES, NODE_RADIUS, OBJECTIVES, SATELLITE_ROWS, SPREAD, UNIT_RING, objectiveUnits, placeUnits } from "@/lib/constellation";
 import { constellationView } from "@/lib/data/views";
 import { serviceById, services } from "@/lib/data/servicesCatalog";
 import { units } from "@/lib/data/units";
@@ -37,10 +37,19 @@ describe("service constellation", () => {
     expect(placed.reduce((n, u) => n + u.satellites.length, 0)).toBe(services.length);
   });
 
-  it("sets each label between its node and the core, inside the map", () => {
+  it("anchors each label just off its node, on the core's side, inside the map", () => {
     for (const u of placed) {
       expect(inside(u.label, 40)).toBe(true);
+      expect(Math.hypot(u.label.x - u.x, u.label.y - u.y)).toBeGreaterThan(NODE_RADIUS);
       expect(Math.hypot(u.label.x - CENTER.x, u.label.y - CENTER.y)).toBeLessThan(Math.hypot(u.x - CENTER.x, u.y - CENTER.y));
+    }
+    // The ring reads clockwise from the top: under, under, beside ×2, over ×2, beside ×2, under.
+    expect(placed.map((u) => u.label.anchor)).toEqual(["below", "below", "end", "end", "above", "above", "start", "start", "below"]);
+  });
+
+  it("gives every unit a one-line map name", () => {
+    for (const u of units) {
+      for (const name of [MAP_NAMES[u.id].es, MAP_NAMES[u.id].en]) expect(name.length, u.id).toBeLessThanOrEqual(20);
     }
   });
 

@@ -52,6 +52,7 @@ export function HeroSearch({
   const currency = useCurrency();
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<SearchEntry[] | null>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -59,6 +60,21 @@ export function HeroSearch({
 
   const warm = () => {
     if (!index) void loadIndex(locale).then(setIndex);
+  };
+
+  // On a phone the list needs room under the field: once the keyboard is up, lift the field toward the top.
+  const makeRoom = () => {
+    window.setTimeout(() => {
+      const box = boxRef.current;
+      if (!box || window.innerWidth >= 640) return;
+      const viewport = window.visualViewport?.height ?? window.innerHeight;
+      const r = box.getBoundingClientRect();
+      // The list is at most min(52svh, 420px) tall (see .hero-search__list), 8px under the field.
+      if (viewport - r.bottom >= Math.min(window.innerHeight * 0.52, 420) + 16) return;
+      const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav")) || 56;
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollBy({ top: r.top - nav - 16, behavior: calm ? "auto" : "smooth" });
+    }, 300);
   };
 
   const hits: SearchHit[] =
@@ -133,7 +149,7 @@ export function HeroSearch({
       <label htmlFor={`${listId}-input`} className="hero-search__label">
         {copy.label}
       </label>
-      <div className="hero-search__box">
+      <div ref={boxRef} className="hero-search__box">
         <div className="hero-search__field">
           <Search
             className="size-[18px] shrink-0 opacity-70"
@@ -157,6 +173,7 @@ export function HeroSearch({
             onFocus={() => {
               warm();
               setOpen(true);
+              makeRoom();
             }}
             onBlur={() => window.setTimeout(() => setOpen(false), 120)}
             onChange={(e) => {

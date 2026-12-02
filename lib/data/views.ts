@@ -8,7 +8,7 @@ import { SECTORS } from "@/lib/data/projectsCatalog";
 import { cityBusinesses, type CityBusinessId, type EffectVariant, type SolutionEffect } from "@/lib/data/city";
 import type { SearchEntry } from "@/lib/search/match";
 import { DIAGNOSTIC, type Answer, type DiagnosticIcon } from "@/lib/diagnostic";
-import { OBJECTIVES, objectiveUnits, placeUnits } from "@/lib/constellation";
+import { MAP_NAMES, OBJECTIVES, objectiveUnits, placeUnits, type LabelAnchor } from "@/lib/constellation";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
 
 /**
@@ -306,11 +306,13 @@ export type ConstellationUnitView = {
   id: BusinessUnitId;
   code: string;
   name: string;
+  /** One line, for the map label. */
+  mapName: string;
   icon: string;
   href: string;
   x: number;
   y: number;
-  label: { x: number; y: number };
+  label: { x: number; y: number; anchor: LabelAnchor };
   services: ConstellationServiceView[];
 };
 export type ObjectiveView = { id: string; label: string; units: BusinessUnitId[]; services: string[] };
@@ -324,6 +326,7 @@ export function constellationView(locale: Locale): { units: ConstellationUnitVie
       id: u.id,
       code: u.code,
       name: unitHighlights[u.id].short[locale],
+      mapName: MAP_NAMES[u.id][locale],
       icon: u.icon,
       href: `/${locale}/servicios/${u.slug}`,
       x: placed[i].x,

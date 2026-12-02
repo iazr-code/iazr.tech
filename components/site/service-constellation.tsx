@@ -187,8 +187,14 @@ export function ServiceConstellation({
           </span>
 
           {units.map((u, i) => (
-            <span key={u.id} className={cn("cst-label", active === u.id && "cst-label--on")} style={{ left: px(u.label.x), top: py(u.label.y), "--i": i } as React.CSSProperties} aria-hidden="true">
-              {u.name}
+            <span
+              key={u.id}
+              className={cn("cst-label", active === u.id && "cst-label--on")}
+              data-anchor={u.label.anchor}
+              style={{ left: px(u.label.x), top: py(u.label.y), "--i": i } as React.CSSProperties}
+              aria-hidden="true"
+            >
+              {u.mapName}
             </span>
           ))}
 

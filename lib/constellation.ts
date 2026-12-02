@@ -19,11 +19,36 @@ export const SATELLITE_ROWS = [
 ] as const;
 /** A unit's satellites spread this many degrees either side of its angle. */
 export const SPREAD = 16;
-/** Labels sit inward from the node, toward the core. */
-const LABEL_OFFSET = { x: 62, y: 54 } as const;
+/** A node's radius in map units (60px at full size), plus the gap to its label. */
+export const NODE_RADIUS = 30;
+const LABEL_GAP = NODE_RADIUS + 9;
 
 export type Point = { x: number; y: number };
-export type UnitPlacement = Point & { angle: number; label: Point; satellites: Point[] };
+/** Which edge of the label touches the point: under, over, or beside the node, always on the core's side. */
+export type LabelAnchor = "below" | "above" | "end" | "start";
+export type UnitPlacement = Point & { angle: number; label: Point & { anchor: LabelAnchor }; satellites: Point[] };
+
+/** One-line names for the map labels; the panel uses the full short name. */
+export const MAP_NAMES: Record<BusinessUnitId, LocalizedString> = {
+  "ia-automatizacion": { es: "IA y automatización", en: "AI & automation" },
+  "desarrollo-software": { es: "Software", en: "Software" },
+  "analitica-datos-bi": { es: "Datos y BI", en: "Data & BI" },
+  ciberseguridad: { es: "Ciberseguridad", en: "Cybersecurity" },
+  "cloud-infraestructura-iot": { es: "Nube e IoT", en: "Cloud & IoT" },
+  "presencia-digital-crecimiento": { es: "Presencia digital", en: "Digital presence" },
+  "consultoria-empresarial": { es: "Consultoría", en: "Consulting" },
+  "formulacion-gestion-proyectos": { es: "Formulación", en: "Projects" },
+  "formacion-mentorias-academia": { es: "Formación", en: "Training" },
+};
+
+/** Top and upper diagonals label under the node, the bottom over it, the sides beside it. */
+function labelFor(node: Point, angle: number): Point & { anchor: LabelAnchor } {
+  const s = Math.sin(rad(angle));
+  const c = Math.cos(rad(angle));
+  if (s < -0.6) return { x: node.x, y: round(node.y + LABEL_GAP), anchor: "below" };
+  if (s > 0.8) return { x: node.x, y: round(node.y - LABEL_GAP), anchor: "above" };
+  return c > 0 ? { x: round(node.x - LABEL_GAP), y: node.y, anchor: "end" } : { x: round(node.x + LABEL_GAP), y: node.y, anchor: "start" };
+}
 
 const round = (n: number) => Math.round(n * 10) / 10;
 const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -38,10 +63,7 @@ export function placeUnits(counts: number[]): UnitPlacement[] {
   return counts.map((n, i) => {
     const angle = -90 + i * step;
     const node = onEllipse(angle, UNIT_RING);
-    const label = {
-      x: round(node.x - Math.cos(rad(angle)) * LABEL_OFFSET.x),
-      y: round(node.y - Math.sin(rad(angle)) * LABEL_OFFSET.y),
-    };
+    const label = labelFor(node, angle);
     const perRow = [Math.ceil(n / 2), Math.floor(n / 2)];
     const satellites = Array.from({ length: n }, (_, j) => {
       const row = j % 2;

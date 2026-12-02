@@ -49,7 +49,8 @@ export function Hero({ locale }: { locale: Locale }) {
         <p className="enter t-lead mt-5" style={{ "--d": "80ms" } as React.CSSProperties}>
           {t.home.heroLead}
         </p>
-        <div className="enter" style={{ "--d": "120ms" } as React.CSSProperties}>
+        {/* Its own layer above the buttons: the open result list overlaps them, and each .enter makes a stacking context. */}
+        <div className="enter relative z-10" style={{ "--d": "120ms" } as React.CSSProperties}>
           <HeroSearch locale={locale} copy={t.home.search} />
         </div>
         <div className="enter btn-row btn-row--stack mt-7" style={{ "--d": "160ms" } as React.CSSProperties}>
