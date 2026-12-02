@@ -13,6 +13,8 @@ import { WorldMount } from "@/components/world/world-mount";
 import { BookingDrawer } from "@/components/booking/booking-drawer";
 import { PwaBoot } from "@/components/pwa/install-button";
 import { FloatingAssistant } from "@/components/chat/floating-assistant";
+import { InteractionLayer } from "@/components/site/interaction-layer";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 
 import "./globals.css";
@@ -138,6 +140,7 @@ export default function RootLayout({
             {/* Mundo 3D persistente: un único Canvas fijo detrás del contenido. */}
             <WorldMount />
             <Hud />
+            <InteractionLayer labels={{ es: getSiteCopy("es").common.cursor, en: getSiteCopy("en").common.cursor }} />
             <main id="main" className="relative z-10">
               {children}
             </main>

@@ -27,6 +27,7 @@ const es = {
     servicesMenu: "Abrir el menú de servicios",
   },
   common: {
+    cursor: { view: "Ver", open: "Abrir", drag: "Arrastrar" },
     from: "Desde",
     perUnit: "Unidad de cobro",
     customQuote: "Cotización personalizada",
@@ -367,6 +368,7 @@ const en: SiteCopy = {
     servicesMenu: "Open the services menu",
   },
   common: {
+    cursor: { view: "View", open: "Open", drag: "Drag" },
     from: "From",
     perUnit: "Billing unit",
     customQuote: "Custom quote",

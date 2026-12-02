@@ -8,7 +8,7 @@ import { SafeImage } from "@/components/site/safe-image";
 /** A project card from its light view: cover, status, unit codes, name, sector and skill. */
 export function ProjectTile({ view, cta }: { view: ProjectView; cta: string }) {
   return (
-    <Link href={view.href} className="project-card lift">
+    <Link href={view.href} className="project-card lift" data-cursor="view">
       <span className="project-card__cover">
         <SafeImage
           src={view.cover}

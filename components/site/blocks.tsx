@@ -10,6 +10,7 @@ import { serviceView } from "@/lib/data/views";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Price } from "@/components/site/price";
+import { RevealWords } from "@/components/site/reveal-words";
 import { ServiceTile } from "@/components/site/service-tile";
 import { UnitIcon } from "@/components/site/unit-icon";
 
@@ -82,7 +83,7 @@ export function SectionHead({ eyebrow, title, lead, className, id }: { eyebrow?:
     <div className={cn("max-w-[64ch]", className)}>
       {eyebrow ? <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-accent-text">{eyebrow}</p> : null}
       <h2 id={id} className={cn("t-h2", eyebrow && "mt-3")}>
-        {title}
+        <RevealWords text={title} />
       </h2>
       {lead ? <p className="t-lead mt-4">{lead}</p> : null}
     </div>
@@ -94,7 +95,7 @@ export function UnitCard({ unit, locale }: { unit: BusinessUnit; locale: Locale 
   const t = getSiteCopy(locale).common;
   const from = unitStartingPrice(unit.id);
   return (
-    <Link href={`/${locale}/servicios/${unit.slug}`} className="unit-card lift">
+    <Link href={`/${locale}/servicios/${unit.slug}`} className="unit-card lift" data-cursor="open">
       <span className="flex items-center justify-between gap-3">
         <span className="unit-card__icon">
           <UnitIcon icon={unit.icon} />

@@ -296,7 +296,8 @@
   transition:
     background-color var(--m-out) var(--ease-out),
     color var(--m-out) var(--ease-out),
-    transform var(--m-out) var(--ease-out);
+    transform var(--m-out) var(--ease-out),
+    translate 260ms var(--ease-out);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
@@ -1127,6 +1128,31 @@ html[data-world="static"] .city-poster__img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .city-panel, .city-done { animation: city-fade-in 160ms linear both; }
   .city-hint, .city-toast { animation: none; }
+}
+
+/* ── Motion layer: page entrance, navigation progress, cursor label, title reveal ── */
+.page-enter { animation: page-enter 300ms var(--ease-out) both; }
+@keyframes page-enter { from { opacity: 0; transform: translateY(10px); } }
+.route-progress {
+  position: fixed; inset: 0 0 auto 0; z-index: 90; height: 2px; pointer-events: none;
+  background: var(--c-turquesa); transform-origin: 0 50%; transform: scaleX(0); opacity: 0;
+}
+.route-progress[data-state="loading"] { opacity: 1; transform: scaleX(0.84); transition: transform 2.6s cubic-bezier(0.08, 0.7, 0.2, 1), opacity 120ms linear; }
+.route-progress[data-state="done"] { opacity: 0; transform: scaleX(1); transition: transform 220ms var(--ease-out), opacity 260ms linear 160ms; }
+.cursor-label {
+  position: fixed; left: 0; top: 0; z-index: 85; pointer-events: none;
+  padding: 7px 11px; border-radius: 9999px; background: var(--c-turquesa); color: var(--c-piano);
+  font: 600 12px/1 var(--font-sans); white-space: nowrap; transform: translate3d(-100px, -100px, 0);
+  opacity: 0; scale: 0.86; transition: opacity 160ms var(--ease-out), scale 160ms var(--ease-out);
+}
+.cursor-label[data-on] { opacity: 1; scale: 1; }
+[data-magnetic] { transition: translate 260ms var(--ease-out); }
+.rw__w { display: inline-block; transition: opacity 420ms var(--ease-out), translate 560ms var(--ease-out); transition-delay: calc(var(--i, 0) * 45ms); }
+.rw[data-state="pending"] .rw__w { opacity: 0; translate: 0 0.38em; }
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
+  .route-progress { display: none; }
+  .rw__w { transition: none; }
 }
 
 
